@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mafia — مافيا
 
-## Getting Started
+A multiplayer **Mafia** party game for phones: four ways to play, fifteen roles plus the Lovers status, a narrator, and full **Arabic (RTL) and English** support.
 
-First, run the development server:
+لعبة **مافيا** جماعية للهواتف: أربعة أنماط لعب، خمسة عشر دوراً إضافةً إلى حالة العشّاق، راوٍ صوتي، ودعم كامل للعربية والإنجليزية.
+
+| | |
+|---|---|
+| **Stack** | Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind CSS 4 · Supabase (Postgres, RLS, Realtime) · Vercel |
+| **Game engine** | Pure TypeScript state machine in `src/engine` (no I/O, fully unit-tested) |
+| **Security model** | Server-authoritative: every client gets a view built for exactly what it may know |
+
+## Game modes
+
+1. **One phone (pass-and-play)**: one device is passed around. Each player sees their card and acts in private.
+2. **Automatic director**: every player uses their own phone. A separate screen (TV or tablet) narrates and runs the game, so nobody has to sit out.
+3. **Player host**: every player uses their own phone. The host also plays and controls the flow (start, pause, advance), but never sees hidden information.
+4. **Human moderator**: an external moderator has full control: manual, random or mixed role assignment, a live dashboard, kill/revive, and tie resolution.
+
+## Features
+
+- **Roles**
+  - 15 roles: Mafia, Mafia Boss, Framer, Hypnotist, Citizen, Detective, Doctor, Guard, Witch, Sniper, Avenger, Spy, Mayor, Jester and Survivor.
+  - **Lovers** is a *status*: lovers keep their own roles and factions, can be on opposite sides, and die together.
+  - See [docs/ROLE_SYSTEM.md](docs/ROLE_SYSTEM.md).
+- **Settings and balancing**
+  - Configurable rules with presets: Classic, Beginner, Advanced, Chaos and Custom.
+  - A live balance check that gives warnings and recommended role setups.
+- **Phases**
+  - Full phase flow: Role reveal → Night → Morning → Discussion → Accusation → Defense → Voting → Elimination → Game over.
+  - Server-authoritative timers.
+- **Voting**
+  - Secret or public voting.
+  - Tie rules: re-vote, new defense, no elimination, random, or the moderator decides.
+- **Narrator and alerts**
+  - Uploaded custom clips, then optional server text-to-speech, then the device's own voice.
+  - Subtitles, mute and volume controls.
+  - Vibration alerts that fall back to a sound or a screen flash.
+- **Joining rooms**
+  - Join by QR code, invitation link (an HMAC token) or room code.
+  - Rejoin codes let a player move to another device.
+  - Automatic reconnection.
+- **How to play**
+  - A guide with a page for every role.
+  - Device settings: sound, narrator, vibration, motion and keep-awake.
+
+## Quick start
 
 ```bash
+npm install
+cp .env.example .env.local          # fill in the Supabase values
+node scripts/generate-server-key.mjs # prints MAFIA_SERVER_KEY + the SQL to register it
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apply `supabase/migrations/*.sql` to your Supabase project, then run the SQL printed by the key script. The full guide is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run lint` | ESLint (Next.js + React hooks rules) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Vitest: engine, security, i18n, schemas, crypto |
+| `node scripts/smoke-test.mjs <url>` | End-to-end API test: plays a full game against a running deployment |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
+- [ARCHITECTURE](docs/ARCHITECTURE.md): layers, data flow, realtime and timers
+- [DATABASE_SCHEMA](docs/DATABASE_SCHEMA.md): tables, functions and RLS
+- [GAME_RULES](docs/GAME_RULES.md): phases, voting, ties and win conditions
+- [ROLE_SYSTEM](docs/ROLE_SYSTEM.md): roles, factions, statuses and how to add a role
+- [SECURITY](docs/SECURITY.md): threat model and anti-cheat
+- [DEPLOYMENT](docs/DEPLOYMENT.md): Supabase and Vercel setup
+- [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md): milestones and status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Card art
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The card images in `public/assets/cards` were supplied with the project and converted to WebP by `scripts/convert-cards.mjs`.

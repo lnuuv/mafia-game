@@ -1,0 +1,21 @@
+/** Public surface of the game engine. */
+export * from './types';
+export * from './settings';
+export * from './errors';
+export * from './rng';
+export * from './permissions';
+export * from './presets';
+export * from './balance';
+export { applyCommand } from './commands';
+export type { GameCommand, GameCommandType, ApplyResult } from './commands';
+export { createGame } from './game';
+export type { CreateGameInput } from './game';
+export { buildView, buildPublicView, buildPrivateView } from './views';
+export type { GameView, PublicView, PrivateView, AdminView, PlayerPublicView } from './views';
+export type { ActionOption } from './roles/handler-types';
+export { ROLE_REGISTRY, getRole, factionForRole } from './roles/registry';
+export type { RoleDefinition } from './roles/registry';
+export { STATUS_REGISTRY } from './statuses';
+export { TRANSITIONS, canTransition, timerExpired } from './phases';
+export { buildRolePool, validateAssignments } from './distribution';
+export type { AssignmentIssue } from './distribution';

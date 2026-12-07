@@ -1,0 +1,1117 @@
+{
+  "meta": {
+    "title": "Mafia — The City Never Sleeps",
+    "description": "A multiplayer Mafia party game for phones: four play modes, fifteen roles, a narrator and full Arabic and English support."
+  },
+  "common": {
+    "appName": "Mafia",
+    "back": "Back",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "share": "Share",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "yes": "Yes",
+    "no": "No",
+    "next": "Next",
+    "done": "Done",
+    "leave": "Leave",
+    "on": "On",
+    "off": "Off",
+    "seconds": "{n} s",
+    "none": "None",
+    "you": "you",
+    "host": "Host",
+    "players": "Players",
+    "round": "Round {n}",
+    "alive": "Alive",
+    "dead": "Dead",
+    "language": "Language",
+    "offline": "Connection lost — reconnecting…",
+    "online": "Online",
+    "away": "Away",
+    "skip": "Skip",
+    "home": "Home",
+    "unknown": "Unknown",
+    "playerCount": "{count} players",
+    "seat": "Seat {n}"
+  },
+  "home": {
+    "kicker": "A game of lies, loyalty and survival",
+    "title": "MAFIA",
+    "subtitle": "When night falls, the city's secrets wake up. Find the mafia before they find you.",
+    "create": "Create a room",
+    "join": "Join a room",
+    "howToPlay": "How to play",
+    "settings": "Settings",
+    "recent": "Your recent rooms",
+    "resume": "Return",
+    "forget": "Forget",
+    "modesTitle": "Four ways to play"
+  },
+  "modes": {
+    "single_device": {
+      "name": "One phone",
+      "short": "Pass-and-play",
+      "desc": "One phone is passed around the table. Each player sees their card and acts in private, then hides the screen and passes it on."
+    },
+    "auto_director": {
+      "name": "Automatic director",
+      "short": "A phone each + director screen",
+      "desc": "Every player uses their own phone. A separate device (tablet or TV) narrates and runs the game automatically — nobody has to sit out."
+    },
+    "player_host": {
+      "name": "Player host",
+      "short": "A phone each, host plays too",
+      "desc": "Every player uses their own phone. The host also plays and can start, pause and advance phases — but sees no hidden information."
+    },
+    "moderator": {
+      "name": "Human moderator",
+      "short": "A phone each + moderator",
+      "desc": "An external moderator runs the game with full control: assigns roles manually or randomly, sees everything and settles disputes."
+    }
+  },
+  "create": {
+    "title": "Create a room",
+    "chooseMode": "Choose how you will play",
+    "details": "Room details",
+    "roomName": "Room name",
+    "roomNameDefault": "Mafia night",
+    "hostName": "Your name",
+    "hostNameHint": "You will also play in this room.",
+    "controllerHint": "This device becomes the {role}. Players join with their own phones.",
+    "deviceHint": "This phone will be passed around. You will add the players' names in the lobby.",
+    "submit": "Create room",
+    "creating": "Creating…"
+  },
+  "join": {
+    "title": "Join a room",
+    "code": "Room code",
+    "codePlaceholder": "e.g. K7MP2Q",
+    "scan": "Scan QR code",
+    "scanHint": "Point the camera at the QR code on the host's screen.",
+    "find": "Find room",
+    "name": "Your name",
+    "namePlaceholder": "How others will see you",
+    "submit": "Join",
+    "joining": "Joining…",
+    "invitedTo": "You are invited to",
+    "roomInfo": "{mode} · {count} of {max} players",
+    "inviteRequired": "This room accepts players by invitation link or QR code only.",
+    "locked": "This room is locked by the host.",
+    "inGame": "A game is in progress. If you were already playing, use your rejoin code.",
+    "singleDevice": "This room is played on one phone — there is nothing to join.",
+    "rejoinTitle": "Already in this room on another device?",
+    "rejoinHint": "Enter your name and the 6-character rejoin code shown on your old device.",
+    "rejoinCode": "Rejoin code",
+    "rejoin": "Rejoin",
+    "cameraDenied": "Camera access was denied. Type the code instead.",
+    "noCamera": "No camera is available on this device.",
+    "invalidQr": "That QR code is not a room invitation.",
+    "scanUnsupported": "QR scanning is not supported in this browser. Type the code instead."
+  },
+  "invite": {
+    "title": "Invitation",
+    "invalid": "This invitation link is invalid or has been replaced."
+  },
+  "lobby": {
+    "title": "Lobby",
+    "code": "Room code",
+    "invite": "Invite players",
+    "inviteHint": "Players scan this code or open the link to join.",
+    "copyLink": "Copy link",
+    "newLink": "New link",
+    "newLinkConfirm": "Create a new invitation link? The old link and QR code stop working.",
+    "joinByCode": "Allow joining with the room code",
+    "lock": "Lock room (no new players)",
+    "playersTitle": "Players ({count})",
+    "waitingPlayers": "Waiting for players to join…",
+    "kick": "Remove",
+    "kickConfirm": "Remove {name} from the room?",
+    "addPlayer": "Add player",
+    "addPlayerPlaceholder": "Player name",
+    "removePlayer": "Remove",
+    "start": "Start game",
+    "starting": "Starting…",
+    "needPlayers": "At least {min} players are needed.",
+    "fixErrors": "Fix the setup errors first.",
+    "waitingHost": "Waiting for the host to start the game…",
+    "waitingModerator": "Waiting for the moderator to start the game…",
+    "you": "You",
+    "rejoinTitle": "Your rejoin code",
+    "rejoinHint": "To continue on another device, enter your name and this code there.",
+    "leave": "Leave room",
+    "leaveConfirm": "Leave this room?",
+    "closeConfirm": "You are the host. Leaving closes the room for everyone. Continue?",
+    "settings": "Game settings",
+    "summary": "Game setup",
+    "roleSetupHidden": "The role setup is secret in this game.",
+    "controller": {
+      "device": "Shared phone",
+      "director": "Director screen",
+      "moderator": "Moderator"
+    },
+    "finishedTitle": "Game over",
+    "rematch": "Play again",
+    "backToLobby": "Back to lobby",
+    "renamed": "Room renamed"
+  },
+  "balance": {
+    "title": "Balance check",
+    "verdict": {
+      "balanced": "Balanced",
+      "town_favored": "Favors the town",
+      "mafia_favored": "Favors the mafia",
+      "invalid": "Not playable"
+    },
+    "range": "Good for {min}–{max} players",
+    "counts": "{mafia} mafia · {town} town · {independent} independent",
+    "issues": {
+      "too_few_players": "At least {min} players are required.",
+      "too_many_players": "At most {max} players are allowed.",
+      "too_many_roles": "{roles} roles are configured for {players} players. Remove some roles.",
+      "too_few_roles": "Only {roles} roles for {players} players. Add roles or enable auto-fill with citizens.",
+      "duplicate_unique": "{role} can appear only once.",
+      "role_needs_players": "{role} is recommended for {min}+ players.",
+      "no_mafia": "There must be at least one mafia member.",
+      "mafia_majority": "The mafia would start with a majority — the game would end immediately.",
+      "mafia_heavy": "The mafia is {percent}% of the players — very hard for the town.",
+      "mafia_light": "The mafia is only {percent}% of the players — easy for the town.",
+      "many_killers": "{killers} killing roles — the game may end very fast.",
+      "no_investigator": "No investigator (Detective or Spy). The town will rely on discussion only.",
+      "boss_without_detective": "The Mafia Boss's disguise only matters if there is a Detective.",
+      "deceiver_without_investigator": "The Framer has nobody to fool without a Detective or Spy.",
+      "lovers_small_game": "Lovers are recommended for 6+ players.",
+      "many_independents": "{count} independent roles — wins may feel random.",
+      "town_favored": "This setup favors the town (score {score}).",
+      "mafia_favored": "This setup favors the mafia (score {score})."
+    },
+    "recommend": "Use recommended roles"
+  },
+  "settings": {
+    "title": "Game settings",
+    "presets": "Presets",
+    "presetHint": "A preset replaces the current rules. Changing any rule switches to Custom.",
+    "presetConfirm": "Apply the {preset} preset? Your current changes will be replaced.",
+    "preset": {
+      "classic": "Classic",
+      "beginner": "Beginner",
+      "advanced": "Advanced",
+      "chaos": "Chaos",
+      "custom": "Custom"
+    },
+    "presetDesc": {
+      "classic": "Mafia, Detective and Doctor with familiar rules.",
+      "beginner": "Few roles, longer discussions, open setup.",
+      "advanced": "More special roles and tighter timers.",
+      "chaos": "Many roles, lovers and surprises.",
+      "custom": "Your own combination."
+    },
+    "sections": {
+      "roles": "Roles",
+      "distribution": "Role distribution",
+      "lovers": "Lovers",
+      "night": "Night",
+      "day": "Day & accusations",
+      "voting": "Voting",
+      "timers": "Timers",
+      "announcements": "Announcements",
+      "roleRules": "Role rules",
+      "win": "Victory",
+      "notifications": "Alerts & narrator",
+      "clips": "Custom narrator clips"
+    },
+    "rolesTotal": "{roles} roles for {players} players",
+    "autoFillNote": "{n} citizens will be added automatically.",
+    "timerOff": "No timer",
+    "nightOrder": "Night order",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "readOnly": "Only the host can change the settings.",
+    "fields": {
+      "maxPlayers": {
+        "label": "Maximum players"
+      },
+      "autoFillCitizens": {
+        "label": "Fill empty seats with citizens"
+      },
+      "distribution": {
+        "label": "How roles are given",
+        "options": {
+          "random": "Random",
+          "manual": "Manual (moderator)",
+          "mixed": "Mixed (random, then edit)"
+        }
+      },
+      "factionOverride": {
+        "label": "{role} plays for"
+      },
+      "lovers_enabled": {
+        "label": "Use lovers",
+        "hint": "Two random players are secretly linked."
+      },
+      "lovers_dieTogether": {
+        "label": "Lovers die together"
+      },
+      "lovers_knowEachOther": {
+        "label": "Lovers know each other"
+      },
+      "lovers_allowCrossFaction": {
+        "label": "Lovers may be from different factions"
+      },
+      "lovers_sharedVictory": {
+        "label": "A lover wins when their partner wins"
+      },
+      "lovers_winIfLastTwo": {
+        "label": "Lovers win if they are the last two alive"
+      },
+      "night_flow": {
+        "label": "Night flow",
+        "options": {
+          "sequential": "Role by role (classic)",
+          "simultaneous": "Everyone at once (faster)"
+        }
+      },
+      "night_fakeStepSeconds": {
+        "label": "Length of steps for dead roles (s)",
+        "hint": "Steps of dead roles still run, so nobody can tell who is dead."
+      },
+      "night_investigationTiming": {
+        "label": "Investigation results",
+        "options": {
+          "immediate": "Immediately",
+          "morning": "In the morning"
+        }
+      },
+      "day_accusationEnabled": {
+        "label": "Accusation phase"
+      },
+      "day_defenseEnabled": {
+        "label": "Defense speeches"
+      },
+      "day_accusationThreshold": {
+        "label": "Accusations needed for trial"
+      },
+      "day_noAccusation": {
+        "label": "If nobody is accused",
+        "options": {
+          "skip_to_night": "Go to night",
+          "vote_all": "Vote among everyone"
+        }
+      },
+      "voting_mode": {
+        "label": "Voting",
+        "options": {
+          "secret": "Secret",
+          "public": "Public"
+        }
+      },
+      "voting_tieBehavior": {
+        "label": "On a tie",
+        "options": {
+          "no_elimination": "Nobody is eliminated",
+          "revote": "Vote again",
+          "defense_again": "New defense, then vote",
+          "moderator": "Moderator decides",
+          "random": "Random among the tied"
+        }
+      },
+      "voting_allowAbstain": {
+        "label": "Allow abstaining"
+      },
+      "voting_rule": {
+        "label": "To be eliminated",
+        "options": {
+          "plurality": "Most votes",
+          "majority": "More than half of the votes"
+        }
+      },
+      "voting_maxRevotes": {
+        "label": "Maximum re-votes"
+      },
+      "voting_deadCanVote": {
+        "label": "Dead players can vote"
+      },
+      "timers_roleReveal": {
+        "label": "Role reveal"
+      },
+      "timers_nightStep": {
+        "label": "Each night step"
+      },
+      "timers_night": {
+        "label": "Whole night (simultaneous)"
+      },
+      "timers_morning": {
+        "label": "Morning announcement"
+      },
+      "timers_discussion": {
+        "label": "Discussion"
+      },
+      "timers_accusation": {
+        "label": "Accusations"
+      },
+      "timers_defense": {
+        "label": "Defense (each)"
+      },
+      "timers_voting": {
+        "label": "Voting"
+      },
+      "timers_elimination": {
+        "label": "Result announcement"
+      },
+      "announcements_revealOnDeath": {
+        "label": "When a player dies, reveal",
+        "options": {
+          "none": "Nothing",
+          "faction": "Their faction",
+          "role": "Their role"
+        }
+      },
+      "announcements_announceCause": {
+        "label": "Announce the cause of death"
+      },
+      "announcements_revealRoleSetup": {
+        "label": "Show which roles are in the game"
+      },
+      "announcements_endGameReveal": {
+        "label": "At the end",
+        "options": {
+          "all": "Reveal every card",
+          "none": "Reveal only the winner"
+        }
+      },
+      "announcements_notifySaved": {
+        "label": "Tell players they were saved"
+      },
+      "mafia_killParticipants": {
+        "label": "Who chooses the mafia's victim",
+        "options": {
+          "all_mafia_faction": "Every mafia member",
+          "core_only": "Mafia and Boss only"
+        }
+      },
+      "mafia_knowTeammates": {
+        "label": "Mafia members know each other"
+      },
+      "mafia_tieBreak": {
+        "label": "If the mafia disagree",
+        "options": {
+          "boss": "The Boss decides",
+          "random": "Random",
+          "no_kill": "Nobody dies"
+        }
+      },
+      "detective_resultMode": {
+        "label": "The Detective learns",
+        "options": {
+          "faction": "Mafia or not",
+          "role": "The exact role"
+        }
+      },
+      "detective_bossAppearsInnocent": {
+        "label": "The Boss appears innocent"
+      },
+      "doctor_canSelfHeal": {
+        "label": "Doctor may save themself"
+      },
+      "doctor_selfHealLimit": {
+        "label": "Self-saves allowed"
+      },
+      "doctor_canRepeatTarget": {
+        "label": "Doctor may save the same player twice in a row"
+      },
+      "guard_canSelfProtect": {
+        "label": "Guard may protect themself"
+      },
+      "guard_canRepeatTarget": {
+        "label": "Guard may protect the same player twice in a row"
+      },
+      "guard_blocksPoison": {
+        "label": "Guard also blocks poison"
+      },
+      "witch_healUses": {
+        "label": "Healing potions"
+      },
+      "witch_poisonUses": {
+        "label": "Poison potions"
+      },
+      "witch_bothSameNight": {
+        "label": "Both potions in the same night"
+      },
+      "witch_canSelfHeal": {
+        "label": "Witch may heal themself"
+      },
+      "witch_seesVictim": {
+        "label": "Witch sees the mafia's victim"
+      },
+      "sniper_shots": {
+        "label": "Sniper bullets"
+      },
+      "sniper_bypassesProtection": {
+        "label": "Sniper ignores protection"
+      },
+      "avenger_uses": {
+        "label": "Avenger strikes"
+      },
+      "avenger_guiltPenalty": {
+        "label": "If the Avenger kills a town member",
+        "options": {
+          "none": "Nothing happens",
+          "lose_ability": "Loses the ability",
+          "die": "Dies of guilt"
+        }
+      },
+      "spy_mode": {
+        "label": "The Spy learns",
+        "options": {
+          "tracker": "Who their target visited",
+          "mafia_target": "Whether the target is the mafia's victim",
+          "role_peek": "The target's role"
+        }
+      },
+      "deceiver_frameDuration": {
+        "label": "A frame lasts",
+        "options": {
+          "night": "One night",
+          "permanent": "The whole game"
+        }
+      },
+      "hypnotist_blocksVoteNextDay": {
+        "label": "Hypnotized players cannot vote the next day"
+      },
+      "hypnotist_notifyTarget": {
+        "label": "Tell the hypnotized player"
+      },
+      "hypnotist_canRepeatTarget": {
+        "label": "Hypnotist may pick the same player twice in a row"
+      },
+      "mayor_voteWeight": {
+        "label": "Mayor's vote counts as"
+      },
+      "jester_endsGame": {
+        "label": "The game ends when the Jester wins"
+      },
+      "survivor_mustBeAliveAtEnd": {
+        "label": "Survivor must be alive at the end"
+      },
+      "win_mafiaWinsAtParity": {
+        "label": "Mafia wins when equal in number to the rest"
+      },
+      "notifications_vibration": {
+        "label": "Vibrate when it's your turn"
+      },
+      "notifications_visual": {
+        "label": "Flash the screen when it's your turn"
+      },
+      "notifications_sound": {
+        "label": "Play a sound when it's your turn"
+      },
+      "audio_narratorEnabled": {
+        "label": "Narrator voice"
+      },
+      "audio_includeNames": {
+        "label": "Narrator says player names"
+      },
+      "audio_useCustomClips": {
+        "label": "Use uploaded clips"
+      }
+    }
+  },
+  "clips": {
+    "hint": "Upload your own recordings (MP3, OGG, WAV, M4A, WebM · max 1 MB). A clip replaces the voice for that moment.",
+    "event": "Moment",
+    "language": "Language",
+    "any": "Any language",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "play": "Play",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this clip?",
+    "empty": "No clips uploaded yet.",
+    "chooseFile": "Choose an audio file"
+  },
+  "phases": {
+    "LOBBY": "Lobby",
+    "ROLE_DISTRIBUTION": "Role distribution",
+    "ROLE_REVEAL": "Role reveal",
+    "NIGHT": "Night",
+    "MORNING": "Morning",
+    "DISCUSSION": "Discussion",
+    "ACCUSATION": "Accusations",
+    "DEFENSE": "Defense",
+    "VOTING": "Voting",
+    "ELIMINATION": "Verdict",
+    "GAME_OVER": "Game over"
+  },
+  "phaseHints": {
+    "ROLE_DISTRIBUTION": "The moderator is preparing the roles.",
+    "ROLE_REVEAL": "Look at your card in secret.",
+    "NIGHT": "Close your eyes. Night roles act in turn.",
+    "MORNING": "The city wakes up to the news.",
+    "DISCUSSION": "Talk, question and bluff. Who is lying?",
+    "ACCUSATION": "Name the players you suspect.",
+    "DEFENSE": "The accused speak in their own defense.",
+    "VOTING": "Vote to eliminate a suspect.",
+    "ELIMINATION": "The town has spoken.",
+    "GAME_OVER": "The game is over."
+  },
+  "game": {
+    "paused": "Paused",
+    "timeLeft": "Time left",
+    "noTimer": "No time limit",
+    "yourRole": "Your role",
+    "tapToReveal": "Tap the card to reveal your role",
+    "tapToHide": "Tap to hide",
+    "ready": "I've seen my role",
+    "readyDone": "Ready. Waiting for the others…",
+    "readyCount": "{ready} of {total} ready",
+    "faction": "Faction",
+    "teammates": "Your mafia partners",
+    "loverIs": "You are in love with {name}. If one of you dies, the other dies of heartbreak.",
+    "youAreLover": "You are one of the lovers.",
+    "deadBanner": "You are dead. Watch in silence — no hints!",
+    "spectator": "You are watching this game.",
+    "nightSleep": "Close your eyes…",
+    "nightSleepHint": "Keep your phone face-down until you feel it vibrate.",
+    "nightStep": "Now awake: {step}",
+    "nightStepHidden": "The night roles are awake.",
+    "yourTurn": "Your turn",
+    "chooseTarget": "Choose a player",
+    "noTarget": "Nobody",
+    "submit": "Confirm",
+    "skipAction": "Do nothing tonight",
+    "submitted": "Done. Close your eyes.",
+    "usesLeft": "{n} left",
+    "noUses": "No uses left",
+    "abilityLost": "You lost your ability.",
+    "mafiaVotes": "Mafia votes",
+    "victimHint": "Tonight's victim: {name}",
+    "noVictimYet": "The mafia have not chosen yet.",
+    "deathsTitle": "Last night…",
+    "noDeaths": "Nobody died last night.",
+    "diedHow": {
+      "mafia": "killed by the mafia",
+      "sniper": "shot by the sniper",
+      "vigilante": "struck by the avenger",
+      "poison": "poisoned",
+      "vote": "eliminated by vote",
+      "heartbreak": "died of a broken heart",
+      "guilt": "died of guilt",
+      "moderator": "removed by the moderator"
+    },
+    "wasRole": "was {role}",
+    "wasFaction": "was {faction}",
+    "accuse": "Accuse",
+    "withdraw": "Withdraw",
+    "accusedBy": "{n} accusations",
+    "yourAccusation": "You accuse {name}",
+    "threshold": "{n} accusations put a player on trial.",
+    "nominate": "Put on trial",
+    "unnominate": "Remove",
+    "onTrial": "On trial",
+    "defendant": "Now defending",
+    "defenseQueue": "Next: {names}",
+    "vote": "Vote",
+    "voteFor": "Vote for {name}?",
+    "abstain": "Abstain",
+    "youVoted": "You voted for {name}.",
+    "youAbstained": "You abstained.",
+    "cannotVote": "You cannot vote this round.",
+    "votedCount": "{voted} of {total} have voted",
+    "voteWeight": "Your vote counts {n}×.",
+    "ballot": "Ballot {n}",
+    "liveVotes": "Votes so far",
+    "eliminated": "{name} is eliminated",
+    "noElimination": "Nobody is eliminated",
+    "tie": "Tie between {names}",
+    "awaitingModerator": "The moderator will break the tie.",
+    "outcomes": {
+      "eliminated": "Eliminated",
+      "no_majority": "No majority",
+      "tie_no_elimination": "Tie — nobody leaves",
+      "tie_revote": "Tie — vote again",
+      "tie_defense": "Tie — new defense",
+      "tie_moderator": "Tie — the moderator decides",
+      "tie_random": "Tie — chosen at random",
+      "no_votes": "No votes"
+    },
+    "tallyVotes": "{n} votes",
+    "abstentions": "{n} abstained",
+    "inboxTitle": "Private messages",
+    "inbox": {
+      "investigation_mafia": "{name} is MAFIA.",
+      "investigation_not_mafia": "{name} is not mafia.",
+      "investigation_role": "{name} is {role}.",
+      "investigation_blocked": "Your investigation of {name} failed — you were hypnotized.",
+      "spy_visited": "{name} visited: {targets}.",
+      "spy_stayed": "{name} stayed home.",
+      "spy_role": "{name} is {role}.",
+      "spy_target_yes": "The mafia targeted {name} tonight.",
+      "spy_target_no": "The mafia chose no target tonight.",
+      "spy_blocked": "Your watch on {name} failed — you were hypnotized.",
+      "hypnotized": "You were hypnotized last night — your ability had no effect.",
+      "saved": "Someone saved your life last night.",
+      "ability_lost": "You have lost your ability.",
+      "out_of_uses": "You have used up your ability."
+    },
+    "log": {
+      "moderator_kill": "{name} was removed by the moderator.",
+      "moderator_revive": "{name} was brought back by the moderator.",
+      "jester_win": "{name} was the Jester — and wins!",
+      "heartbreak": "{name} died of a broken heart."
+    },
+    "controls": {
+      "title": "Game controls",
+      "advance": "Next",
+      "advanceHint": "End this phase now",
+      "pause": "Pause",
+      "resume": "Resume",
+      "end": "End game",
+      "endConfirm": "End the game for everyone? There will be no winner."
+    },
+    "won": "You won!",
+    "lost": "You lost.",
+    "winnersTitle": "Winners",
+    "finalReveal": "All cards",
+    "endedBy": {
+      "town": "The town wins",
+      "mafia": "The mafia wins",
+      "jester": "The Jester wins",
+      "lovers": "The lovers win",
+      "draw": "Draw",
+      "aborted": "Game ended"
+    },
+    "endedByDesc": {
+      "town": "Every member of the mafia has been eliminated.",
+      "mafia": "The mafia now control the city.",
+      "jester": "The Jester tricked the town into voting them out.",
+      "lovers": "Only the lovers are left standing.",
+      "draw": "Nobody survived.",
+      "aborted": "The game was stopped before the end."
+    },
+    "winReason": {
+      "faction": "faction victory",
+      "jester": "jester",
+      "survivor": "survived",
+      "lovers": "lovers"
+    },
+    "peek": "My card",
+    "players": "Players",
+    "aliveCount": "{n} alive",
+    "nobody": "Nobody"
+  },
+  "pass": {
+    "passTo": "Pass the phone to",
+    "iAm": "I am {name} — show me",
+    "privacy": "Make sure nobody else can see the screen.",
+    "hideAndPass": "Hide and pass the phone",
+    "nothingTonight": "You have nothing to do tonight.",
+    "nothingHint": "Pretend to think for a moment so nobody can guess your role.",
+    "continue": "Continue",
+    "progress": "{index} of {total}",
+    "voteTitle": "Secret vote"
+  },
+  "director": {
+    "title": "Director",
+    "narration": "Narrator",
+    "players": "Players",
+    "waitingJoin": "Scan to join",
+    "startHint": "Start the game when everyone has joined."
+  },
+  "moderator": {
+    "title": "Moderator dashboard",
+    "tabs": {
+      "game": "Game",
+      "players": "Players",
+      "night": "Night",
+      "day": "Day",
+      "log": "Log"
+    },
+    "assignTitle": "Assign roles",
+    "assignHint": "Edit roles and factions, then confirm. Players see their card only after you confirm.",
+    "randomOnly": "Distribution is set to Random. You can re-shuffle, then confirm.",
+    "randomize": "Shuffle roles",
+    "confirmRoles": "Confirm roles",
+    "confirmRolesConfirm": "Lock the roles and start the reveal?",
+    "role": "Role",
+    "faction": "Faction",
+    "statuses": "Statuses",
+    "lovers": "Lovers",
+    "loverA": "First lover",
+    "loverB": "Second lover",
+    "noLovers": "No lovers",
+    "issues": {
+      "unassigned": "Some players have no role.",
+      "duplicate_unique": "{role} is assigned more than once.",
+      "no_mafia": "Nobody is in the mafia.",
+      "mafia_majority": "The mafia would start with a majority.",
+      "lovers_missing": "Lovers are enabled but not linked."
+    },
+    "kill": "Kill",
+    "killConfirm": "Kill {name}? This is announced as a moderator decision.",
+    "revive": "Revive",
+    "reviveConfirm": "Bring {name} back to life?",
+    "nightActions": "Night actions",
+    "noActions": "No actions yet.",
+    "mafiaVotes": "Mafia votes",
+    "step": "Step",
+    "done": "done",
+    "waitingFor": "Waiting for",
+    "fakeStep": "(no living actors — fake step)",
+    "votes": "Votes",
+    "resolveTie": "Break the tie",
+    "noElimination": "Nobody is eliminated",
+    "pendingWin": "Winner decided: {result} (shown after the announcement)",
+    "inbox": "Private results",
+    "uses": "Uses",
+    "abilityLost": "ability lost",
+    "nominateHint": "Tap players to put them on trial.",
+    "setLovers": "Link lovers"
+  },
+  "factions": {
+    "mafia": "Mafia",
+    "town": "Town",
+    "independent": "Independent"
+  },
+  "statuses": {
+    "lover": {
+      "name": "Lover",
+      "desc": "Linked to another player. If one lover dies, the other dies too. Each keeps their own role and faction."
+    },
+    "protected": {
+      "name": "Protected",
+      "desc": "Shielded from attacks tonight by the Doctor or the Guard."
+    },
+    "hypnotized": {
+      "name": "Hypnotized",
+      "desc": "Their night ability fails tonight (and optionally their vote tomorrow)."
+    },
+    "framed": {
+      "name": "Framed",
+      "desc": "Looks like mafia to the Detective while the frame lasts."
+    },
+    "cursed": {
+      "name": "Cursed",
+      "desc": "Reserved for future roles."
+    }
+  },
+  "actions": {
+    "hypnotize": "Hypnotize",
+    "mafia_kill": "Choose the victim",
+    "frame": "Frame",
+    "snipe": "Shoot",
+    "vigilante_kill": "Strike",
+    "guard": "Protect",
+    "heal": "Save",
+    "witch_heal": "Healing potion",
+    "witch_poison": "Poison potion",
+    "investigate": "Investigate",
+    "spy": "Watch"
+  },
+  "roles": {
+    "mafia": {
+      "name": "Mafia",
+      "tagline": "Silent, loyal, deadly.",
+      "ability": "Each night the mafia wake up together and agree on one victim.",
+      "goal": "Eliminate the town until the mafia equal or outnumber everyone else.",
+      "tips": "Blend in during the day. Defend each other without being obvious."
+    },
+    "mafia_boss": {
+      "name": "Mafia Boss",
+      "tagline": "The head of the family.",
+      "ability": "Takes part in the mafia's kill and breaks ties between mafia members. Appears innocent to the Detective (configurable).",
+      "goal": "Same as the mafia.",
+      "tips": "Use your clean record — a Detective may vouch for you."
+    },
+    "deceiver": {
+      "name": "Framer",
+      "tagline": "Truth is whatever you make it.",
+      "ability": "Each night frames a player so the Detective sees them as mafia.",
+      "goal": "Same as the mafia.",
+      "tips": "Frame loud town players so the Detective turns on their allies."
+    },
+    "hypnotist": {
+      "name": "Hypnotist",
+      "tagline": "Sleep… deeper…",
+      "ability": "Wakes first each night and hypnotizes a player: their night ability fails (and optionally they cannot vote the next day).",
+      "goal": "Wins with their faction (mafia by default, configurable).",
+      "tips": "Block the Doctor or Detective at the right moment."
+    },
+    "citizen": {
+      "name": "Citizen",
+      "tagline": "The heart of the town.",
+      "ability": "No night ability. Your weapons are your eyes, your words and your vote.",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Watch who defends whom. Votes tell stories."
+    },
+    "detective": {
+      "name": "Detective",
+      "tagline": "Every lie leaves a trace.",
+      "ability": "Each night investigates one player and learns whether they are mafia (or their exact role, configurable).",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Reveal what you know at the right time — the mafia will hunt you."
+    },
+    "doctor": {
+      "name": "Doctor",
+      "tagline": "Not on my watch.",
+      "ability": "Each night chooses a player to save from being killed. Self-saves are limited.",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Guess who the mafia fear most."
+    },
+    "guard": {
+      "name": "Guard",
+      "tagline": "A wall in the dark.",
+      "ability": "Each night protects a player from attacks (optionally poison too). Cannot protect the same player twice in a row by default.",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Rotate your protection to stay unpredictable."
+    },
+    "witch": {
+      "name": "Witch",
+      "tagline": "One cure. One curse.",
+      "ability": "Owns one healing potion and one poison for the whole game. May see the mafia's victim before deciding.",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Save the heal for a key player; keep the poison for a sure suspect."
+    },
+    "sniper": {
+      "name": "Sniper",
+      "tagline": "One bullet. No second chances.",
+      "ability": "Has a limited number of bullets (default 1) to kill a player at night.",
+      "goal": "Wins with their faction (town by default, configurable).",
+      "tips": "Wait until you are sure — a wasted shot helps the mafia."
+    },
+    "avenger": {
+      "name": "Avenger",
+      "tagline": "Justice in your own hands.",
+      "ability": "May strike down a player at night (limited uses). Killing a town member has a price (configurable).",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Strike only when the evidence is strong."
+    },
+    "spy": {
+      "name": "Spy",
+      "tagline": "Seen, never noticed.",
+      "ability": "Each night watches a player: who they visited, whether they are the mafia's target or their role (configurable).",
+      "goal": "Wins with their faction (town by default, configurable).",
+      "tips": "Watch the quiet players — killers move at night."
+    },
+    "mayor": {
+      "name": "Mayor",
+      "tagline": "The voice of the city.",
+      "ability": "No night ability, but their vote counts double (configurable).",
+      "goal": "Eliminate every member of the mafia.",
+      "tips": "Your vote can decide a trial — the mafia know it too."
+    },
+    "jester": {
+      "name": "Jester",
+      "tagline": "The last laugh is mine.",
+      "ability": "No night ability.",
+      "goal": "Get yourself voted out by the town. If that happens, you win.",
+      "tips": "Look suspicious — but not too obviously."
+    },
+    "survivor": {
+      "name": "Survivor",
+      "tagline": "Whoever wins, I live.",
+      "ability": "No night ability.",
+      "goal": "Be alive when the game ends, whichever side wins.",
+      "tips": "Make friends on both sides and stay out of the spotlight."
+    },
+    "lovers": {
+      "name": "The Lovers",
+      "tagline": "Bound until death.",
+      "ability": "A status, not a role: two players are secretly linked. They keep their own roles and factions.",
+      "goal": "Each lover keeps their own goal. If one dies, the other dies of heartbreak. Shared victory is optional.",
+      "tips": "Protect your partner — even if they are on the other side."
+    }
+  },
+  "steps": {
+    "hypnotist": "Hypnotist",
+    "mafia": "Mafia",
+    "deceiver": "Framer",
+    "sniper": "Sniper",
+    "avenger": "Avenger",
+    "guard": "Guard",
+    "doctor": "Doctor",
+    "witch": "Witch",
+    "detective": "Detective",
+    "spy": "Spy",
+    "all": "Night roles"
+  },
+  "narrator": {
+    "game_start": "Welcome to the city. The game begins.",
+    "role_reveal": "Everyone, look at your card in secret.",
+    "pass_phone": "Pass the phone to {name}.",
+    "pass_phone_anon": "Pass the phone to the next player.",
+    "night_start": "Night falls on the city. Everyone, close your eyes.",
+    "step_wake": {
+      "hypnotist": "Hypnotist, open your eyes and choose who to hypnotize.",
+      "mafia": "Mafia, open your eyes and choose your victim.",
+      "deceiver": "Framer, open your eyes and choose who to frame.",
+      "sniper": "Sniper, open your eyes. Will you shoot tonight?",
+      "avenger": "Avenger, open your eyes. Will you strike tonight?",
+      "guard": "Guard, open your eyes and choose who to protect.",
+      "doctor": "Doctor, open your eyes and choose who to save.",
+      "witch": "Witch, open your eyes. Will you use a potion?",
+      "detective": "Detective, open your eyes and choose who to investigate.",
+      "spy": "Spy, open your eyes and choose who to watch.",
+      "all": "Those with a night ability, wake up and act."
+    },
+    "step_sleep": {
+      "hypnotist": "Hypnotist, close your eyes.",
+      "mafia": "Mafia, close your eyes.",
+      "deceiver": "Framer, close your eyes.",
+      "sniper": "Sniper, close your eyes.",
+      "avenger": "Avenger, close your eyes.",
+      "guard": "Guard, close your eyes.",
+      "doctor": "Doctor, close your eyes.",
+      "witch": "Witch, close your eyes.",
+      "detective": "Detective, close your eyes.",
+      "spy": "Spy, close your eyes.",
+      "all": "Close your eyes."
+    },
+    "morning": "The sun rises. Everyone, open your eyes.",
+    "deaths": "Last night we lost {names}.",
+    "deaths_anon": "Someone did not survive the night.",
+    "no_deaths": "A quiet night. Nobody died.",
+    "discussion_start": "Discuss. Who among you is lying?",
+    "accusation_start": "Time to accuse. Name your suspects.",
+    "defense_start": "{name}, make your defense.",
+    "defense_start_anon": "The accused may now defend themselves.",
+    "voting_start": "Cast your votes.",
+    "vote_eliminated": "The town has decided. {name} is eliminated.",
+    "vote_eliminated_anon": "The town has decided. A player is eliminated.",
+    "vote_none": "The town could not decide. Nobody is eliminated.",
+    "vote_tie": "It's a tie.",
+    "revote": "Vote again.",
+    "game_over": {
+      "town": "The town wins! The mafia has been defeated.",
+      "mafia": "The mafia has taken over the city.",
+      "jester": "The Jester fooled you all!",
+      "lovers": "Love conquers all. The lovers win.",
+      "draw": "Nobody is left. It's a draw.",
+      "aborted": "The game has ended."
+    },
+    "paused": "The game is paused.",
+    "resumed": "The game resumes."
+  },
+  "prefs": {
+    "title": "Settings",
+    "subtitle": "Saved on this device only.",
+    "language": "Language",
+    "sound": "Sound",
+    "volume": "Volume",
+    "mute": "Mute everything",
+    "narratorHere": "Narrator on this device",
+    "narratorHereOptions": {
+      "auto": "Automatic",
+      "on": "Always",
+      "off": "Never"
+    },
+    "narratorHereHint": "Automatic: the narrator speaks on the director, moderator, shared phone or host device only, so voices don't overlap.",
+    "voice": "Narrator voice",
+    "voiceOptions": {
+      "auto": "Best available",
+      "browser": "Device voice",
+      "server": "Online voice (if configured)"
+    },
+    "vibration": "Vibration",
+    "alertSound": "Alert sound",
+    "flash": "Screen flash",
+    "test": "Test",
+    "testNarrator": "Test the narrator",
+    "testVibration": "Test vibration",
+    "noVibration": "This device cannot vibrate — a sound and a flash will be used instead.",
+    "reducedMotion": "Reduce animations",
+    "keepAwake": "Keep the screen on during games"
+  },
+  "guide": {
+    "title": "How to play",
+    "intro": "Mafia is a social deduction game. A secret mafia hides among the townspeople. At night the mafia kill; during the day everyone debates and votes to eliminate a suspect. Lie, deduce and survive.",
+    "goalTitle": "The goal",
+    "goalTown": "Town: find and eliminate every member of the mafia.",
+    "goalMafia": "Mafia: eliminate townspeople until you are as many as everyone else.",
+    "goalIndependent": "Independents: each has a personal goal (the Jester wants to be voted out, the Survivor wants to survive).",
+    "flowTitle": "How a round works",
+    "flow": {
+      "reveal": "Role reveal — everyone secretly looks at their card.",
+      "night": "Night — everyone closes their eyes. Roles with a night ability wake one by one and act on their phone.",
+      "morning": "Morning — the narrator announces who died during the night.",
+      "discussion": "Discussion — talk, accuse, defend and bluff.",
+      "accusation": "Accusations — players name suspects. Enough accusations put a player on trial.",
+      "defense": "Defense — each accused player gets time to speak.",
+      "voting": "Voting — everyone votes (secretly or openly). The player with the most votes is eliminated.",
+      "end": "The cycle repeats until one side wins."
+    },
+    "modesTitle": "Game modes",
+    "rolesTitle": "Roles",
+    "rolesHint": "Tap a card to read the full description.",
+    "statusesTitle": "Statuses",
+    "statusesIntro": "A status is an extra condition on a player. It never replaces their role or faction.",
+    "votingTitle": "Voting and ties",
+    "voting": "Votes can be secret or public. The Mayor's vote may count double. On a tie the game can re-vote, hold a new defense, eliminate nobody, pick at random or let the moderator decide — the host chooses in the settings.",
+    "deathTitle": "Death",
+    "death": "Dead players stay silent and watch. Depending on the settings, their role or faction is revealed. A lover's death takes their partner too.",
+    "fairTitle": "Fair play",
+    "fair": "Never show your screen, never peek, and never talk once you're dead. The server keeps every secret: your phone only ever receives what you are allowed to know.",
+    "backToGuide": "All roles",
+    "abilityTitle": "Ability",
+    "goalRoleTitle": "Goal",
+    "tipsTitle": "Tips",
+    "nightStepTitle": "Night turn",
+    "noNightStep": "Does not wake at night.",
+    "defaultFaction": "Default faction",
+    "unique": "Only one per game",
+    "minPlayers": "Recommended from {n} players"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "notFoundTitle": "Lost in the city",
+    "notFound": "This page does not exist.",
+    "roomGone": "This room no longer exists or the code is wrong.",
+    "goHome": "Back to the main menu",
+    "ROOM_NOT_FOUND": "Room not found. Check the code.",
+    "ROOM_LOCKED": "This room is locked.",
+    "ROOM_FULL": "This room is full.",
+    "ROOM_IN_GAME": "A game is in progress.",
+    "NAME_TAKEN": "That name is already taken in this room.",
+    "UNAUTHORIZED": "You are not a member of this room.",
+    "FORBIDDEN": "You are not allowed to do that.",
+    "RATE_LIMITED": "Too many attempts. Wait a moment.",
+    "CONFLICT": "Someone else acted at the same moment. Try again.",
+    "INVALID_INPUT": "Please check what you entered.",
+    "NOT_CONFIGURED": "The server is not configured yet.",
+    "SERVER_ERROR": "Server error. Try again.",
+    "INVITE_INVALID": "This invitation is invalid. Ask the host for a new one.",
+    "BALANCE_ERRORS": "The game setup has errors.",
+    "TOO_FEW_PLAYERS": "Not enough players.",
+    "TOO_MANY_PLAYERS": "Too many players.",
+    "REJOIN_FAILED": "Name or rejoin code is wrong.",
+    "FILE_TOO_LARGE": "The file is too large (max 1 MB).",
+    "UNSUPPORTED_FILE": "This audio format is not supported.",
+    "TTS_UNAVAILABLE": "The online voice is not available.",
+    "INVALID_PHASE": "That is not possible in this phase.",
+    "NOT_ALLOWED": "That is not allowed.",
+    "INVALID_TARGET": "You cannot choose that player.",
+    "ALREADY_SUBMITTED": "You have already acted.",
+    "NOT_ALIVE": "Dead players cannot act.",
+    "NO_USES_LEFT": "No uses left.",
+    "INVALID_TRANSITION": "That step is not possible now.",
+    "INVALID_CONFIG": "The configuration is invalid.",
+    "NOT_FOUND": "Not found.",
+    "PAUSED": "The game is paused.",
+    "INVALID_ACTION": "Invalid action.",
+    "NOT_YOUR_TURN": "It's not your turn.",
+    "GAME_OVER": "The game is over.",
+    "NETWORK": "No connection. Check your internet."
+  },
+  "left": {
+    "title": "You left the room",
+    "kicked": "You are no longer in this room.",
+    "closed": "The host closed this room."
+  }
+}
