@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useNative } from '@/client/native';
 import { setPrefs, usePrefs } from '@/client/prefs';
 import { Countdown, cx } from '../ui';
 import { useRoomCtx } from './context';
@@ -12,10 +13,13 @@ export function GameHeader({ onPeek }: { onPeek?: () => void }) {
   const tg = useTranslations('game');
   const tc = useTranslations('common');
   const prefs = usePrefs();
+  const native = useNative();
   if (!pub) return null;
+  // The Android app shows its own banner while the phone has no network.
+  const showOffline = !online && !(native && !navigator.onLine);
   return (
     <header className="sticky top-0 z-30 border-b border-gold/10 bg-night/85 backdrop-blur-md">
-      {!online && (
+      {showOffline && (
         <div role="status" className="bg-blood/80 px-4 py-1 text-center text-xs font-semibold text-white">
           {tc('offline')}
         </div>

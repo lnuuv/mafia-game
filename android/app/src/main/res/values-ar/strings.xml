@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مافيا</string>
+
+    <string name="offline_title">لا يوجد اتصال</string>
+    <string name="offline_body">تحتاج مافيا إلى الإنترنت للوصول إلى لعبتك. تحقّق من الواي فاي أو بيانات الجوال — سيعود التطبيق للاتصال تلقائياً.</string>
+    <string name="error_title">تعذّر تحميل اللعبة</string>
+    <string name="error_body">لم يستجب الخادم. مقعدك محفوظ؛ حاول مجدداً بعد لحظات.</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="offline_banner">لا يوجد اتصال — جارٍ إعادة الاتصال…</string>
+
+    <string name="leave_title">مغادرة شاشة اللعبة؟</string>
+    <string name="leave_body">ستستمر اللعبة. يمكنك العودة إليها من الشاشة الرئيسية.</string>
+    <string name="leave">مغادرة</string>
+    <string name="stay">البقاء</string>
+
+    <string name="share_invite">مشاركة الدعوة</string>
+    <string name="no_app_for_link">لا يوجد تطبيق على هذا الهاتف يمكنه فتح هذا الرابط.</string>
+
+    <string name="scan_title">امسح رمز QR للغرفة</string>
+    <string name="scan_hint">وجّه الكاميرا نحو رمز QR على شاشة المضيف.</string>
+    <string name="scan_close">إغلاق</string>
+    <string name="scan_torch">المصباح</string>
+    <string name="camera_needed">تحتاج مافيا إلى الكاميرا فقط لقراءة رمز QR للغرفة.</string>
+    <string name="camera_blocked">الوصول إلى الكاميرا مغلق لتطبيق مافيا. فعّله من الإعدادات للمسح، أو اكتب رمز الغرفة بدلاً من ذلك.</string>
+    <string name="camera_allow">السماح بالكاميرا</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="camera_unavailable">تعذّر تشغيل الكاميرا.</string>
+</resources>

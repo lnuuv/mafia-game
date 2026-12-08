@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The web app's noir palette (src/app/globals.css). -->
+<resources>
+    <color name="night">#FF060508</color>
+    <color name="coal">#FF0E0C10</color>
+    <color name="ink">#FFF3E9D2</color>
+    <color name="muted">#FFA99F8B</color>
+    <color name="gold">#FFD4AF37</color>
+    <color name="gold_light">#FFF1D98A</color>
+    <color name="scrim">#B3000000</color>
+    <color name="ic_launcher_background">#FF060508</color>
+</resources>

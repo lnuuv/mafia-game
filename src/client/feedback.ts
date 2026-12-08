@@ -1,5 +1,6 @@
 'use client';
 
+import { getNative } from './native';
 import { getPrefs } from './prefs';
 
 let audioCtx: AudioContext | null = null;
@@ -51,6 +52,9 @@ export function chime(): void {
 }
 
 export function canVibrate(): boolean {
+  // The Android app polyfills navigator.vibrate everywhere; it reports whether there is a vibrator.
+  const native = getNative();
+  if (native) return native.capabilities.vibrate === true;
   return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 }
 

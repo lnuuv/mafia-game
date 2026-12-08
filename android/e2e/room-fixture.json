@@ -1,0 +1,581 @@
+{
+ "inGame": {
+  "serverNow": 1796718004535,
+  "room": {
+   "code": "K7MP2Q",
+   "name": "Test room",
+   "mode": "auto_director",
+   "status": "in_game",
+   "locked": true,
+   "allowJoinByCode": false,
+   "channel": "e2e-channel",
+   "gameNumber": 1,
+   "settings": {
+    "version": 1,
+    "preset": "classic",
+    "maxPlayers": 16,
+    "roles": {
+     "mafia": 1,
+     "mafia_boss": 0,
+     "deceiver": 0,
+     "hypnotist": 0,
+     "citizen": 0,
+     "detective": 1,
+     "doctor": 1,
+     "guard": 0,
+     "witch": 0,
+     "sniper": 0,
+     "avenger": 0,
+     "spy": 0,
+     "mayor": 0,
+     "jester": 0,
+     "survivor": 0
+    },
+    "autoFillCitizens": true,
+    "distribution": "random",
+    "factionOverrides": {},
+    "lovers": {
+     "enabled": false,
+     "dieTogether": true,
+     "knowEachOther": true,
+     "allowCrossFaction": true,
+     "sharedVictory": false,
+     "winIfLastTwo": false
+    },
+    "timers": {
+     "roleReveal": null,
+     "nightStep": 30,
+     "night": 90,
+     "morning": 12,
+     "discussion": 180,
+     "accusation": 60,
+     "defense": 45,
+     "voting": 45,
+     "elimination": 10
+    },
+    "night": {
+     "flow": "sequential",
+     "order": [
+      "hypnotist",
+      "mafia",
+      "deceiver",
+      "sniper",
+      "avenger",
+      "guard",
+      "doctor",
+      "witch",
+      "detective",
+      "spy"
+     ],
+     "fakeStepSeconds": 8,
+     "investigationTiming": "immediate"
+    },
+    "day": {
+     "accusationEnabled": true,
+     "defenseEnabled": true,
+     "accusationThreshold": 1,
+     "noAccusation": "skip_to_night"
+    },
+    "voting": {
+     "mode": "secret",
+     "tieBehavior": "revote",
+     "allowAbstain": true,
+     "rule": "plurality",
+     "maxRevotes": 1,
+     "deadCanVote": false
+    },
+    "announcements": {
+     "revealOnDeath": "role",
+     "announceCause": false,
+     "revealRoleSetup": true,
+     "endGameReveal": "all",
+     "notifySaved": false
+    },
+    "roleRules": {
+     "mafia": {
+      "killParticipants": "all_mafia_faction",
+      "knowTeammates": true,
+      "tieBreak": "boss"
+     },
+     "detective": {
+      "resultMode": "faction",
+      "bossAppearsInnocent": true
+     },
+     "doctor": {
+      "canSelfHeal": true,
+      "selfHealLimit": 1,
+      "canRepeatTarget": false
+     },
+     "guard": {
+      "canSelfProtect": false,
+      "canRepeatTarget": false,
+      "blocksPoison": true
+     },
+     "witch": {
+      "healUses": 1,
+      "poisonUses": 1,
+      "bothSameNight": false,
+      "canSelfHeal": true,
+      "seesVictim": true
+     },
+     "sniper": {
+      "shots": 1,
+      "bypassesProtection": false
+     },
+     "avenger": {
+      "uses": 1,
+      "guiltPenalty": "die"
+     },
+     "spy": {
+      "mode": "tracker"
+     },
+     "deceiver": {
+      "frameDuration": "night"
+     },
+     "hypnotist": {
+      "blocksVoteNextDay": false,
+      "notifyTarget": true,
+      "canRepeatTarget": false
+     },
+     "mayor": {
+      "voteWeight": 2
+     },
+     "jester": {
+      "endsGame": false
+     },
+     "survivor": {
+      "mustBeAliveAtEnd": true
+     }
+    },
+    "win": {
+     "mafiaWinsAtParity": true
+    },
+    "notifications": {
+     "vibration": true,
+     "visual": true,
+     "sound": false
+    },
+    "audio": {
+     "narratorEnabled": true,
+     "includeNames": true,
+     "useCustomClips": true
+    }
+   },
+   "roleSetupHidden": true,
+   "balance": null,
+   "invitePath": null
+  },
+  "me": {
+   "memberId": "p4",
+   "kind": "player",
+   "name": "P4",
+   "isHost": false,
+   "language": "en",
+   "rejoinCode": "ABCD-EFGH",
+   "canManage": false
+  },
+  "members": [
+   {
+    "id": "p1",
+    "kind": "player",
+    "name": "P1",
+    "isHost": true,
+    "seat": 0,
+    "online": true
+   },
+   {
+    "id": "p2",
+    "kind": "player",
+    "name": "P2",
+    "isHost": false,
+    "seat": 1,
+    "online": true
+   },
+   {
+    "id": "p3",
+    "kind": "player",
+    "name": "P3",
+    "isHost": false,
+    "seat": 2,
+    "online": true
+   },
+   {
+    "id": "p4",
+    "kind": "player",
+    "name": "P4",
+    "isHost": false,
+    "seat": 3,
+    "online": true
+   },
+   {
+    "id": "p5",
+    "kind": "player",
+    "name": "P5",
+    "isHost": false,
+    "seat": 4,
+    "online": true
+   }
+  ],
+  "game": {
+   "viewer": "player",
+   "permissions": [
+    "play.self"
+   ],
+   "public": {
+    "gameId": "g1",
+    "mode": "auto_director",
+    "phase": "NIGHT",
+    "round": 1,
+    "status": "active",
+    "paused": false,
+    "timer": {
+     "endsAt": 1700000030050,
+     "durationMs": 30000,
+     "pausedRemainingMs": null
+    },
+    "players": [
+     {
+      "id": "p1",
+      "name": "P1",
+      "seat": 1,
+      "alive": true,
+      "isHost": false,
+      "ready": true,
+      "voted": false
+     },
+     {
+      "id": "p2",
+      "name": "P2",
+      "seat": 2,
+      "alive": true,
+      "isHost": false,
+      "ready": true,
+      "voted": false
+     },
+     {
+      "id": "p3",
+      "name": "P3",
+      "seat": 3,
+      "alive": true,
+      "isHost": false,
+      "ready": true,
+      "voted": false
+     },
+     {
+      "id": "p4",
+      "name": "P4",
+      "seat": 4,
+      "alive": true,
+      "isHost": false,
+      "ready": true,
+      "voted": false
+     },
+     {
+      "id": "p5",
+      "name": "P5",
+      "seat": 5,
+      "alive": true,
+      "isHost": false,
+      "ready": true,
+      "voted": false
+     }
+    ],
+    "roleSetup": [
+     {
+      "roleId": "mafia",
+      "count": 1
+     },
+     {
+      "roleId": "citizen",
+      "count": 2
+     },
+     {
+      "roleId": "detective",
+      "count": 1
+     },
+     {
+      "roleId": "doctor",
+      "count": 1
+     }
+    ],
+    "loversEnabled": false,
+    "night": {
+     "stepId": "mafia",
+     "stepIndex": 0,
+     "stepCount": 3
+    },
+    "day": null,
+    "log": [],
+    "narration": {
+     "seq": 2,
+     "cues": [
+      {
+       "key": "night_start"
+      },
+      {
+       "key": "step_wake",
+       "step": "mafia"
+      }
+     ]
+    },
+    "win": null,
+    "finalReveal": null,
+    "pass": null,
+    "rules": {
+     "votingMode": "secret",
+     "allowAbstain": true,
+     "nightFlow": "sequential",
+     "revealOnDeath": "role",
+     "accusationEnabled": true,
+     "defenseEnabled": true,
+     "narratorEnabled": true,
+     "includeNames": true,
+     "useCustomClips": true,
+     "vibration": true,
+     "visualAlerts": true,
+     "soundAlerts": false
+    }
+   },
+   "me": {
+    "playerId": "p4",
+    "name": "P4",
+    "role": "citizen",
+    "faction": "town",
+    "alive": true,
+    "statuses": [],
+    "loverId": null,
+    "teammates": null,
+    "ready": true,
+    "night": null,
+    "vote": null,
+    "accusation": null,
+    "inbox": [],
+    "actionRequired": false,
+    "won": null
+   },
+   "holder": null,
+   "admin": null
+  },
+  "gameVersion": 3
+ },
+ "lobby": {
+  "serverNow": 1796718004535,
+  "room": {
+   "code": "K7MP2Q",
+   "name": "Test room",
+   "mode": "auto_director",
+   "status": "lobby",
+   "locked": false,
+   "allowJoinByCode": false,
+   "channel": "e2e-channel",
+   "gameNumber": 1,
+   "settings": {
+    "version": 1,
+    "preset": "classic",
+    "maxPlayers": 16,
+    "roles": {
+     "mafia": 1,
+     "mafia_boss": 0,
+     "deceiver": 0,
+     "hypnotist": 0,
+     "citizen": 0,
+     "detective": 1,
+     "doctor": 1,
+     "guard": 0,
+     "witch": 0,
+     "sniper": 0,
+     "avenger": 0,
+     "spy": 0,
+     "mayor": 0,
+     "jester": 0,
+     "survivor": 0
+    },
+    "autoFillCitizens": true,
+    "distribution": "random",
+    "factionOverrides": {},
+    "lovers": {
+     "enabled": false,
+     "dieTogether": true,
+     "knowEachOther": true,
+     "allowCrossFaction": true,
+     "sharedVictory": false,
+     "winIfLastTwo": false
+    },
+    "timers": {
+     "roleReveal": null,
+     "nightStep": 30,
+     "night": 90,
+     "morning": 12,
+     "discussion": 180,
+     "accusation": 60,
+     "defense": 45,
+     "voting": 45,
+     "elimination": 10
+    },
+    "night": {
+     "flow": "sequential",
+     "order": [
+      "hypnotist",
+      "mafia",
+      "deceiver",
+      "sniper",
+      "avenger",
+      "guard",
+      "doctor",
+      "witch",
+      "detective",
+      "spy"
+     ],
+     "fakeStepSeconds": 8,
+     "investigationTiming": "immediate"
+    },
+    "day": {
+     "accusationEnabled": true,
+     "defenseEnabled": true,
+     "accusationThreshold": 1,
+     "noAccusation": "skip_to_night"
+    },
+    "voting": {
+     "mode": "secret",
+     "tieBehavior": "revote",
+     "allowAbstain": true,
+     "rule": "plurality",
+     "maxRevotes": 1,
+     "deadCanVote": false
+    },
+    "announcements": {
+     "revealOnDeath": "role",
+     "announceCause": false,
+     "revealRoleSetup": true,
+     "endGameReveal": "all",
+     "notifySaved": false
+    },
+    "roleRules": {
+     "mafia": {
+      "killParticipants": "all_mafia_faction",
+      "knowTeammates": true,
+      "tieBreak": "boss"
+     },
+     "detective": {
+      "resultMode": "faction",
+      "bossAppearsInnocent": true
+     },
+     "doctor": {
+      "canSelfHeal": true,
+      "selfHealLimit": 1,
+      "canRepeatTarget": false
+     },
+     "guard": {
+      "canSelfProtect": false,
+      "canRepeatTarget": false,
+      "blocksPoison": true
+     },
+     "witch": {
+      "healUses": 1,
+      "poisonUses": 1,
+      "bothSameNight": false,
+      "canSelfHeal": true,
+      "seesVictim": true
+     },
+     "sniper": {
+      "shots": 1,
+      "bypassesProtection": false
+     },
+     "avenger": {
+      "uses": 1,
+      "guiltPenalty": "die"
+     },
+     "spy": {
+      "mode": "tracker"
+     },
+     "deceiver": {
+      "frameDuration": "night"
+     },
+     "hypnotist": {
+      "blocksVoteNextDay": false,
+      "notifyTarget": true,
+      "canRepeatTarget": false
+     },
+     "mayor": {
+      "voteWeight": 2
+     },
+     "jester": {
+      "endsGame": false
+     },
+     "survivor": {
+      "mustBeAliveAtEnd": true
+     }
+    },
+    "win": {
+     "mafiaWinsAtParity": true
+    },
+    "notifications": {
+     "vibration": true,
+     "visual": true,
+     "sound": false
+    },
+    "audio": {
+     "narratorEnabled": true,
+     "includeNames": true,
+     "useCustomClips": true
+    }
+   },
+   "roleSetupHidden": true,
+   "balance": null,
+   "invitePath": null
+  },
+  "me": {
+   "memberId": "p4",
+   "kind": "player",
+   "name": "P4",
+   "isHost": false,
+   "language": "en",
+   "rejoinCode": "ABCD-EFGH",
+   "canManage": false
+  },
+  "members": [
+   {
+    "id": "p1",
+    "kind": "player",
+    "name": "P1",
+    "isHost": true,
+    "seat": 0,
+    "online": true
+   },
+   {
+    "id": "p2",
+    "kind": "player",
+    "name": "P2",
+    "isHost": false,
+    "seat": 1,
+    "online": true
+   },
+   {
+    "id": "p3",
+    "kind": "player",
+    "name": "P3",
+    "isHost": false,
+    "seat": 2,
+    "online": true
+   },
+   {
+    "id": "p4",
+    "kind": "player",
+    "name": "P4",
+    "isHost": false,
+    "seat": 3,
+    "online": true
+   },
+   {
+    "id": "p5",
+    "kind": "player",
+    "name": "P5",
+    "isHost": false,
+    "seat": 4,
+    "online": true
+   }
+  ],
+  "game": null,
+  "gameVersion": null
+ }
+}

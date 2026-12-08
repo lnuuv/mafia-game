@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RoomView } from '@/lib/room-types';
 import { api, ClientApiError, sendCommand } from './api';
+import { useNativeEvent } from './native';
 import { subscribeRoom } from './realtime';
 
 export type RoomStatus = 'loading' | 'ready' | 'not_member' | 'not_found' | 'left' | 'error';
@@ -170,6 +171,9 @@ export function useRoom(code: string): UseRoom {
       window.removeEventListener('offline', onOffline);
     };
   }, [fetchState]);
+
+  // Android app: back from the background, where the WebView's timers were paused.
+  useNativeEvent('resume', () => void fetchState());
 
   return { status, view, errorCode, live, online, offset, refresh, run, busy };
 }
