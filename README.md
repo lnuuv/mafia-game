@@ -92,6 +92,7 @@ Installing on a phone, signing a release and verified links: [docs/ANDROID.md](d
 - [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md): milestones and status
 - [ANDROID](docs/ANDROID.md): building, installing, signing and testing the Android app
 - [ANDROID_ARCHITECTURE](docs/ANDROID_ARCHITECTURE.md): why a native shell around the web game, and how its bridge is secured
+- [ANDROID_TEST_REPORT](docs/ANDROID_TEST_REPORT.md): what was tested, what was fixed, what still needs a phone
 
 ## Card art
 
