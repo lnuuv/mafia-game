@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t('description'),
     applicationName: t('title'),
     icons: {
-      icon: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
-      apple: '/icons/apple-touch-icon.png',
+      icon: [{ url: '/icons/icon-192.png?v=2', sizes: '192x192', type: 'image/png' }],
+      apple: '/icons/apple-touch-icon.png?v=2',
     },
     appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: t('title') },
     formatDetection: { telephone: false },
