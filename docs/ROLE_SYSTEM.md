@@ -14,12 +14,12 @@ The engine keeps three concepts separate:
 |---|---|---|---|---|---|
 | Mafia | mafia | – | mafia (shared) | `mafia_kill` | 4 |
 | Mafia Boss | mafia | ✓ | mafia (shared, breaks ties) | `mafia_kill` | 6 |
-| Framer (deceiver) | mafia | ✓ | deceiver | `frame` | 7 |
+| Deceiver | mafia | ✓ | deceiver | `frame` | 7 |
 | Hypnotist | mafia (mafia, town) | ✓ | hypnotist | `hypnotize` | 7 |
 | Citizen | town | – | – | – | 4 |
 | Detective | town | ✓ | detective | `investigate` | 4 |
-| Doctor | town | ✓ | doctor | `heal` | 4 |
-| Guard | town | ✓ | guard | `guard` | 5 |
+| Nurse (doctor) | town | ✓ | doctor | `heal` | 4 |
+| Guardian (guard) | town | ✓ | guard | `guard` | 5 |
 | Witch | town | ✓ | witch | `witch_heal`, `witch_poison` | 6 |
 | Sniper | town (town, mafia) | ✓ | sniper | `snipe` | 6 |
 | Avenger | town | ✓ | avenger | `vigilante_kill` | 6 |
@@ -54,5 +54,5 @@ Each role's rule options are in `settings.roleRules` (for example the detective'
 2. Add a `RoleDefinition` with a handler (`nightOptions`, optional `validateNight`) in `src/engine/roles/`.
 3. If it introduces a new action kind, add the effect in `src/engine/night/` and give it a slot in the resolution order.
 4. Add rule options to `RoleRules`, `DEFAULT_ROLE_RULES` and `settingsSchema`.
-5. Add the card image (`public/assets/cards/<id>.webp` plus a thumbnail) and the `roles.<id>` texts in both `messages/ar.json` and `messages/en.json`. The i18n test fails if any key is missing.
+5. Add the card image (`public/assets/cards/<id>.svg` plus a thumbnail in `thumb/`) and the `roles.<id>` texts in both `messages/ar.json` and `messages/en.json`. The i18n test fails if any key is missing.
 6. Add engine tests.
