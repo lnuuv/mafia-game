@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { cx, useConfirm } from '../ui';
 import { useRoomCtx } from './context';
+import { PauseIcon, PlayIcon, SkipIcon, StopIcon } from '../icons';
 
 /** Next / pause / end controls for whoever holds flow permissions. */
 export function FlowControls({ className, compact }: { className?: string; compact?: boolean }) {
@@ -24,7 +25,7 @@ export function FlowControls({ className, compact }: { className?: string; compa
           disabled={busy}
           onClick={() => act({ type: pub.paused ? 'RESUME' : 'PAUSE' })}
         >
-          {pub.paused ? `▶ ${t('resume')}` : `⏸ ${t('pause')}`}
+          {pub.paused ? <PlayIcon /> : <PauseIcon />} {pub.paused ? t('resume') : t('pause')}
         </button>
       )}
       {canAdvance && (
@@ -35,7 +36,7 @@ export function FlowControls({ className, compact }: { className?: string; compa
           title={t('advanceHint')}
           onClick={() => act({ type: 'ADVANCE' })}
         >
-          {t('advance')} <span aria-hidden className="rtl:rotate-180">⏭</span>
+          {t('advance')} <SkipIcon />
         </button>
       )}
       {canEnd && (
@@ -47,7 +48,7 @@ export function FlowControls({ className, compact }: { className?: string; compa
             if (await confirm(t('endConfirm'), { danger: true, confirmLabel: t('end') })) void act({ type: 'END_GAME' });
           }}
         >
-          ⏹ {t('end')}
+          <StopIcon /> {t('end')}
         </button>
       )}
       {dialog}

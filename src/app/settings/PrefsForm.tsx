@@ -8,6 +8,7 @@ import { say } from '@/client/narrator';
 import { setPrefs, usePrefs } from '@/client/prefs';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { Segmented, Toggle } from '@/components/ui';
+import { VibrateIcon, VolumeIcon } from '@/components/icons';
 
 const subscribeNothing = () => () => undefined;
 
@@ -82,7 +83,7 @@ export function PrefsForm() {
             void say(null, tn('night_start'), { code: '', lang: locale, clips: [], useCustomClips: false });
           }}
         >
-          🔊 {t('testNarrator')}
+          <VolumeIcon /> {t('testNarrator')}
         </button>
       </section>
 
@@ -99,7 +100,7 @@ export function PrefsForm() {
             alertTurn({ vibration: true, visual: true, sound: true });
           }}
         >
-          📳 {t('testVibration')}
+          <VibrateIcon /> {t('testVibration')}
         </button>
       </section>
 

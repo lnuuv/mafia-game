@@ -4,11 +4,16 @@ import { legalTargets } from '../roles/handlers/common';
 import { getRole } from '../roles/registry';
 import type { GameState, NightStep, NightStepId, PlayerState } from '../types';
 
-/** Would this player take part in the mafia kill (ignoring life status)? */
+/**
+ * Would this player take part in the mafia kill (ignoring their own life status)?
+ * With "core only", the rest of the mafia inherits the kill once every core
+ * killer (Mafia / Boss) is dead — otherwise the mafia could never kill again.
+ */
 export function isMafiaKillMember(state: GameState, p: PlayerState): boolean {
   if (p.faction !== 'mafia' || !p.role) return false;
-  if (state.settings.roleRules.mafia.killParticipants === 'core_only') return getRole(p.role).coreMafia;
-  return true;
+  if (state.settings.roleRules.mafia.killParticipants !== 'core_only') return true;
+  if (getRole(p.role).coreMafia) return true;
+  return !alivePlayers(state).some((o) => o.faction === 'mafia' && o.role !== null && getRole(o.role).coreMafia);
 }
 
 function stepActors(state: GameState, step: NightStepId, onlyAlive: boolean): PlayerState[] {

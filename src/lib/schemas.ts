@@ -139,6 +139,7 @@ const nightActionSchema = z.object({ kind: z.enum(ACTION_KINDS), targetId: id.nu
 export const gameCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('TICK') }),
   z.object({ type: z.literal('PASS_REVEAL') }),
+  z.object({ type: z.literal('PASS_DONE') }),
   z.object({ type: z.literal('READY') }),
   z.object({ type: z.literal('NIGHT_ACTION'), actions: z.array(nightActionSchema).max(3) }),
   z.object({ type: z.literal('ACCUSE'), targetId: id }),

@@ -9,6 +9,7 @@ import { CardThumb } from '../RoleCard';
 import { cx, Section, Segmented, Stepper, Toggle, useConfirm } from '../ui';
 import { useRoleName, useRoomCtx } from '../game/context';
 import { ClipManager } from './ClipManager';
+import { ChevronDownIcon, ChevronUpIcon, LockIcon } from '@/components/icons';
 
 type Show = (s: GameSettings, mode: GameMode) => boolean;
 type FieldDef =
@@ -322,7 +323,9 @@ export function SettingsPanel({ playerCount }: { playerCount: number }) {
           </ul>
         </Section>
       ) : (
-        <p className="panel p-4 text-sm text-muted">🔒 {tl('roleSetupHidden')}</p>
+        <p className="panel flex items-center gap-2 p-4 text-sm text-muted">
+          <LockIcon /> {tl('roleSetupHidden')}
+        </p>
       )}
 
       {(manage || !view.room.roleSetupHidden) && (
@@ -378,7 +381,7 @@ export function SettingsPanel({ playerCount }: { playerCount: number }) {
                               onField('night.order', o);
                             }}
                           >
-                            ↑
+                            <ChevronUpIcon />
                           </button>
                           <button
                             type="button"
@@ -391,7 +394,7 @@ export function SettingsPanel({ playerCount }: { playerCount: number }) {
                               onField('night.order', o);
                             }}
                           >
-                            ↓
+                            <ChevronDownIcon />
                           </button>
                         </>
                       )}

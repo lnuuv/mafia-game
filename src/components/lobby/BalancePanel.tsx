@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import type { BalanceReport } from '@/engine';
 import { cx } from '../ui';
 import { useRoleName } from '../game/context';
+import { AlertIcon, BanIcon, InfoIcon, SparklesIcon } from '@/components/icons';
 
 export function BalancePanel({ report, onRecommend, busy }: { report: BalanceReport; onRecommend?: () => void; busy?: boolean }) {
   const t = useTranslations('balance');
@@ -32,7 +33,7 @@ export function BalancePanel({ report, onRecommend, busy }: { report: BalanceRep
                   i.severity === 'error' ? 'bg-blood/15 text-blood-light' : i.severity === 'warning' ? 'bg-gold/10 text-gold-light' : 'bg-white/5 text-muted',
                 )}
               >
-                <span aria-hidden>{i.severity === 'error' ? '⛔' : i.severity === 'warning' ? '⚠️' : 'ℹ️'}</span>
+                {i.severity === 'error' ? <BanIcon className="mt-0.5" /> : i.severity === 'warning' ? <AlertIcon className="mt-0.5" /> : <InfoIcon className="mt-0.5" />}
                 <span>{t(`issues.${i.code}`, params)}</span>
               </li>
             );
@@ -41,7 +42,7 @@ export function BalancePanel({ report, onRecommend, busy }: { report: BalanceRep
       )}
       {onRecommend && (
         <button type="button" className="btn btn-outline btn-sm" disabled={busy} onClick={onRecommend}>
-          ✨ {t('recommend')}
+          <SparklesIcon /> {t('recommend')}
         </button>
       )}
     </section>

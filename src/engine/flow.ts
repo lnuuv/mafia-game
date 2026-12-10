@@ -209,7 +209,9 @@ export function autoAdvance(state: GameState, ctx: Ctx): void {
       advance(state, ctx, 'complete');
       continue;
     }
-    if (state.phase === 'VOTING' && state.mode !== 'single_device' && allVotesIn(state)) {
+    // On a shared phone the ballot closes when the phone has gone round (passNext),
+    // or at once when nobody can vote.
+    if (state.phase === 'VOTING' && (state.mode !== 'single_device' || !state.pass) && allVotesIn(state)) {
       closeVoting(state, ctx);
       continue;
     }

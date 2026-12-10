@@ -9,7 +9,7 @@ import { useRoomCtx } from './context';
 import { FlowControls } from './FlowControls';
 import { GameHeader } from './GameHeader';
 import { PlayerList } from './PlayerList';
-import { MyCardSheet } from './Private';
+import { Inbox, MyCardSheet } from './Private';
 import {
   AccusationStage,
   DefenseStage,
@@ -23,6 +23,7 @@ import {
   VoteForm,
   VotingStage,
 } from './Stages';
+import { CheckIcon, ClipboardIcon, CloseIcon, HourglassIcon, MoonIcon, PhoneIcon, RepeatIcon, SkullIcon } from '../icons';
 
 /** Buttons shown at the end of a game. */
 export function EndActions() {
@@ -34,7 +35,7 @@ export function EndActions() {
       {view.me.canManage && (
         <>
           <button type="button" className="btn btn-gold flex-1" disabled={busy} onClick={() => act({ type: 'REMATCH' })}>
-            🔁 {t('rematch')}
+            <RepeatIcon /> {t('rematch')}
           </button>
           <button type="button" className="btn btn-outline flex-1" disabled={busy} onClick={() => act({ type: 'BACK_TO_LOBBY' })}>
             {t('backToLobby')}
@@ -61,6 +62,7 @@ function useTurnAlert(required: boolean) {
 function Shell({ children, onPeek }: { children: ReactNode; onPeek?: () => void }) {
   const { error, clearError } = useRoomCtx();
   const te = useTranslations('errors');
+  const tc = useTranslations('common');
   return (
     <div className="min-h-dvh pb-24">
       <GameHeader onPeek={onPeek} />
@@ -68,8 +70,8 @@ function Shell({ children, onPeek }: { children: ReactNode; onPeek?: () => void 
       {error && (
         <div role="alert" className="fixed inset-x-3 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-blood/50 bg-coal/95 p-3 shadow-2xl">
           <span className="flex-1 text-sm text-blood-light">{te.has(error) ? te(error) : te('SERVER_ERROR')}</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={clearError} aria-label="×">
-            ✕
+          <button type="button" className="btn btn-ghost btn-sm" onClick={clearError} aria-label={tc('close')}>
+            <CloseIcon />
           </button>
         </div>
       )}
@@ -98,10 +100,10 @@ export function PlayerGame() {
   let body: ReactNode;
   switch (pub.phase) {
     case 'ROLE_DISTRIBUTION':
-      body = <Waiting icon="🕴️" />;
+      body = <Waiting icon={<ClipboardIcon />} />;
       break;
     case 'ROLE_REVEAL':
-      body = me ? <RevealStage me={me} /> : <Waiting icon="🂠" />;
+      body = me ? <RevealStage me={me} /> : <Waiting icon={<HourglassIcon />} />;
       break;
     case 'NIGHT':
       body = me?.night ? <NightActionForm me={me} /> : <NightSleep />;
@@ -134,7 +136,10 @@ export function PlayerGame() {
   return (
     <Shell onPeek={me && pub.phase !== 'ROLE_REVEAL' ? () => setPeek(true) : undefined}>
       {me && !me.alive && pub.status === 'active' && (
-        <p className="rounded-xl border border-blood/40 bg-blood/10 p-3 text-center text-sm text-blood-light">☠ {t('deadBanner')}</p>
+        <p className="rounded-xl border border-blood/40 bg-blood/10 p-3 text-center text-sm text-blood-light">
+          <SkullIcon className="me-1.5" />
+          {t('deadBanner')}
+        </p>
       )}
       {!me && pub.status === 'active' && <p className="chip chip-muted mx-auto">{t('spectator')}</p>}
       {pub.phase !== 'NIGHT' && pub.phase !== 'ROLE_REVEAL' && <PhaseHint />}
@@ -147,12 +152,12 @@ export function PlayerGame() {
   );
 }
 
-function Waiting({ icon }: { icon: string }) {
+function Waiting({ icon }: { icon: ReactNode }) {
   const { pub } = useRoomCtx();
   const t = useTranslations('phaseHints');
   return (
     <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-4 text-center">
-      <p className="text-6xl" aria-hidden>
+      <p className="text-6xl text-gold" aria-hidden>
         {icon}
       </p>
       {pub && pub.phase !== 'LOBBY' && pub.phase !== 'GAME_OVER' && <p className="text-lg text-muted">{t(pub.phase)}</p>}
@@ -172,8 +177,8 @@ function PassScreen() {
   return (
     <div className="flex min-h-[65dvh] flex-col items-center justify-center gap-6 text-center">
       <p className="text-sm text-muted">{t('progress', { index: pub.pass.index + 1, total: pub.pass.total })}</p>
-      <p className="text-6xl" aria-hidden>
-        📱
+      <p className="text-6xl text-gold" aria-hidden>
+        <PhoneIcon />
       </p>
       <div>
         <p className="text-muted">{t('passTo')}</p>
@@ -199,17 +204,24 @@ export function DeviceGame() {
   } else if (pass && me) {
     if (pass.purpose === 'reveal') body = <RevealStage me={me} />;
     else if (pass.purpose === 'night')
-      body = me.night ? (
-        <NightActionForm me={me} />
-      ) : (
-        <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => act({ type: 'NIGHT_ACTION', actions: [] })}>
-          {t('hideAndPass')}
-        </button>
+      body = (
+        <div className="space-y-4">
+          {/* Results that arrived since this player's last turn (the phone is private now). */}
+          {!me.night?.submitted && <Inbox me={me} round={pub.round - 1} />}
+          {me.night ? (
+            <NightActionForm me={me} />
+          ) : (
+            <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => act({ type: 'NIGHT_ACTION', actions: [] })}>
+              {t('hideAndPass')}
+            </button>
+          )}
+        </div>
       );
     else
       body = (
         <div className="space-y-4">
           <h2 className="text-center font-display text-2xl gold-text">{t('voteTitle')}</h2>
+          <Inbox me={me} round={pub.round} />
           <VoteForm me={me} />
         </div>
       );
@@ -240,7 +252,7 @@ export function DeviceGame() {
         body = <GameOverStage actions={<EndActions />} />;
         break;
       default:
-        body = <Waiting icon="🂠" />;
+        body = <Waiting icon={<HourglassIcon />} />;
     }
   }
   const privateTurn = Boolean(pass?.revealed);
@@ -271,15 +283,15 @@ export function DirectorGame({ subtitles }: { subtitles: string[] }) {
       body = (
         <div className="space-y-4 text-center">
           <p className="text-lg">{tg('readyCount', { ready: pub.players.filter((p) => p.ready).length, total: pub.players.length })}</p>
-          <PlayerList players={pub.players} columns={3} extra={(p) => (p.ready ? <span className="text-moss">✓</span> : null)} />
+          <PlayerList players={pub.players} columns={3} extra={(p) => (p.ready ? <CheckIcon className="text-moss" title={tg('readyDone')} /> : null)} />
         </div>
       );
       break;
     case 'NIGHT':
       body = (
         <div className="night-veil flex min-h-[40dvh] flex-col items-center justify-center gap-4 rounded-3xl p-8 text-center">
-          <p className="text-7xl" aria-hidden>
-            🌘
+          <p className="text-7xl text-gold/80" aria-hidden>
+            <MoonIcon />
           </p>
           {pub.night && <p className="font-display text-3xl">{pub.night.stepId === 'all' ? tg('nightStepHidden') : ts(pub.night.stepId)}</p>}
         </div>

@@ -7,6 +7,7 @@ import { cardSrc } from '@/lib/cards';
 import { TopBar } from '@/components/TopBar';
 import { ROLE_REGISTRY } from '@/engine/roles/registry';
 import { CARD_IDS, type CardId } from '@/engine/types';
+import { BulbIcon, ChevronBackIcon, ChevronForwardIcon, MoonIcon } from '@/components/icons';
 
 function parseCard(raw: string): CardId | null {
   return (CARD_IDS as readonly string[]).includes(raw) ? (raw as CardId) : null;
@@ -71,23 +72,33 @@ export default async function RolePage({ params }: PageProps<'/guide/[role]'>) {
           {def && (
             <section className="panel p-4">
               <h2 className="mb-1 font-bold text-gold-light">{t('nightStepTitle')}</h2>
-              <p>{def.nightStep ? `🌙 ${tsteps(def.nightStep)}` : def.actions.includes('mafia_kill') ? `🌙 ${tsteps('mafia')}` : t('noNightStep')}</p>
+              <p className="flex items-center gap-2">
+                {def.nightStep || def.actions.includes('mafia_kill') ? (
+                  <>
+                    <MoonIcon className="text-gold" /> {tsteps(def.nightStep ?? 'mafia')}
+                  </>
+                ) : (
+                  t('noNightStep')
+                )}
+              </p>
               <p className="mt-1 text-xs text-muted">{t('minPlayers', { n: def.balance.minPlayers })}</p>
             </section>
           )}
           <section className="rounded-xl border border-gold/20 bg-gold/5 p-4">
-            <h2 className="mb-1 font-bold text-gold-light">💡 {t('tipsTitle')}</h2>
+            <h2 className="mb-1 flex items-center gap-2 font-bold text-gold-light">
+              <BulbIcon /> {t('tipsTitle')}
+            </h2>
             <p className="leading-relaxed">{tr(`${card}.tips`)}</p>
           </section>
           <nav className="flex items-center justify-between gap-2 pt-2">
             <Link href={`/guide/${prev}`} className="btn btn-ghost btn-sm">
-              <span aria-hidden className="rtl:rotate-180">←</span> {tr(`${prev}.name`)}
+              <ChevronBackIcon /> {tr(`${prev}.name`)}
             </Link>
             <Link href="/guide#roles" className="btn btn-outline btn-sm">
               {t('backToGuide')}
             </Link>
             <Link href={`/guide/${next}`} className="btn btn-ghost btn-sm">
-              {tr(`${next}.name`)} <span aria-hidden className="rtl:rotate-180">→</span>
+              {tr(`${next}.name`)} <ChevronForwardIcon />
             </Link>
           </nav>
         </article>

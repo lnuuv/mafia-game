@@ -8,6 +8,7 @@ import { getNative, scanFailure } from '@/client/native';
 import { QrScanner } from '@/components/QrScanner';
 import { ErrorNote, Modal, Spinner } from '@/components/ui';
 import { parseScanned } from '@/lib/scan';
+import { CameraIcon } from '@/components/icons';
 
 const CODE_RE = /^[A-Z2-9]{6}$/;
 
@@ -114,7 +115,7 @@ export function JoinCodeForm({ initialCode }: { initialCode: string }) {
         </button>
       </form>
       <button type="button" className="btn btn-outline w-full" onClick={() => void startScan()}>
-        <span aria-hidden>📷</span> {t('scan')}
+        <CameraIcon /> {t('scan')}
       </button>
       {scanError && (
         <p role="alert" className="text-center text-sm text-blood-light">

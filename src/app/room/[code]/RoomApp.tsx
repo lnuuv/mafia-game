@@ -16,6 +16,7 @@ import { JoinPanel } from '@/components/JoinPanel';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { Lobby } from '@/components/lobby/Lobby';
 import { FullScreenLoader, useConfirm } from '@/components/ui';
+import { AlertIcon, DoorIcon, SearchOffIcon } from '@/components/icons';
 
 interface WakeLockSentinelLike {
   release: () => Promise<void>;
@@ -49,7 +50,7 @@ function useWakeLock(active: boolean): void {
   }, [active]);
 }
 
-function CenterMessage({ icon, title, body, children }: { icon: string; title: string; body?: string; children?: React.ReactNode }) {
+function CenterMessage({ icon, title, body, children }: { icon: React.ReactNode; title: string; body?: string; children?: React.ReactNode }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
       <p className="text-6xl" aria-hidden>
@@ -103,7 +104,7 @@ export function RoomApp({ code }: { code: string }) {
       return <FullScreenLoader label={tc('loading')} />;
     case 'not_found':
       return (
-        <CenterMessage icon="🕳️" title={t('notFoundTitle')} body={t('roomGone')}>
+        <CenterMessage icon={<SearchOffIcon />} title={t('notFoundTitle')} body={t('roomGone')}>
           <Link href="/" className="btn btn-gold">
             {t('goHome')}
           </Link>
@@ -111,7 +112,7 @@ export function RoomApp({ code }: { code: string }) {
       );
     case 'left':
       return (
-        <CenterMessage icon="🚪" title={tl('title')}>
+        <CenterMessage icon={<DoorIcon />} title={tl('title')}>
           <Link href="/" className="btn btn-gold">
             {t('goHome')}
           </Link>
@@ -119,7 +120,7 @@ export function RoomApp({ code }: { code: string }) {
       );
     case 'error':
       return (
-        <CenterMessage icon="⚠️" title={t('title')} body={room.errorCode && t.has(room.errorCode) ? t(room.errorCode) : t('SERVER_ERROR')}>
+        <CenterMessage icon={<AlertIcon />} title={t('title')} body={room.errorCode && t.has(room.errorCode) ? t(room.errorCode) : t('SERVER_ERROR')}>
           <div className="flex gap-2">
             <button type="button" className="btn btn-gold" onClick={room.refresh}>
               {tc('retry')}

@@ -17,6 +17,8 @@ import { abortedResult, evaluateWin } from './win';
 export type GameCommand =
   | { type: 'TICK' }
   | { type: 'PASS_REVEAL' }
+  /** Shared phone: the holder has read their night result and passes the phone on. */
+  | { type: 'PASS_DONE' }
   | { type: 'READY' }
   | { type: 'NIGHT_ACTION'; actions: NightActionInput[] }
   | { type: 'ACCUSE'; targetId: PlayerId }
@@ -88,7 +90,7 @@ export function applyCommand(prev: GameState, actor: Actor, cmd: GameCommand, op
     if (cmd.type === 'TICK') return { state: prev, events: [], changed: false };
     throw new EngineError('GAME_OVER');
   }
-  const gameplay = ['READY', 'NIGHT_ACTION', 'ACCUSE', 'WITHDRAW_ACCUSATION', 'VOTE', 'PASS_REVEAL', 'NOMINATE'];
+  const gameplay = ['READY', 'NIGHT_ACTION', 'ACCUSE', 'WITHDRAW_ACCUSATION', 'VOTE', 'PASS_REVEAL', 'PASS_DONE', 'NOMINATE'];
   if (state.paused && gameplay.includes(cmd.type)) throw new EngineError('PAUSED');
 
   switch (cmd.type) {
@@ -120,8 +122,20 @@ export function applyCommand(prev: GameState, actor: Actor, cmd: GameCommand, op
     case 'NIGHT_ACTION': {
       requirePhase(state, 'NIGHT');
       const pid = actingPlayer(state, actor, perms);
+      const inboxBefore = state.inbox[pid]?.length ?? 0;
       submitNightAction(state, pid, cmd.actions, ctx);
-      if (state.mode === 'single_device') passNext(state, ctx);
+      // Shared phone: a holder who just got a private result reads it first,
+      // then passes the phone on (PASS_DONE). Everyone else passes at once.
+      const gotResult = (state.inbox[pid]?.length ?? 0) > inboxBefore;
+      if (state.mode === 'single_device' && !gotResult) passNext(state, ctx);
+      break;
+    }
+    case 'PASS_DONE': {
+      requirePerm(perms, 'play.as_holder');
+      requirePhase(state, 'NIGHT');
+      const pid = actingPlayer(state, actor, perms);
+      if (state.pass?.purpose !== 'night' || !(state.night?.done.all ?? []).includes(pid)) throw new EngineError('NOT_YOUR_TURN');
+      passNext(state, ctx);
       break;
     }
     case 'ACCUSE': {
@@ -233,8 +247,15 @@ export function applyCommand(prev: GameState, actor: Actor, cmd: GameCommand, op
       requirePerm(perms, 'admin.life');
       requirePhase(state, 'ROLE_REVEAL', 'NIGHT', 'MORNING', 'DISCUSSION', 'ACCUSATION', 'DEFENSE', 'VOTING', 'ELIMINATION');
       revivePlayer(state, cmd.playerId, ctx);
-      state.pendingWin = evaluateWin(state);
       adminLog(ctx, 'revive', { playerId: cmd.playerId });
+      const win = evaluateWin(state);
+      if (win) {
+        gameOver(state, win, ctx);
+        break;
+      }
+      // The revival may undo a faction win that was waiting for its
+      // announcement; a jester who was voted out keeps their win.
+      if (state.pendingWin && state.pendingWin.endedBy !== 'jester') state.pendingWin = null;
       break;
     }
     case 'MOD_RESOLVE_TIE': {

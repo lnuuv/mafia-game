@@ -13,7 +13,18 @@ function voteBlocked(state: GameState, p: PlayerState): boolean {
 
 export function canVote(state: GameState, p: PlayerState): boolean {
   if (!p.alive && !state.settings.voting.deadCanVote) return false;
-  return !voteBlocked(state, p);
+  if (voteBlocked(state, p)) return false;
+  return hasVoteChoice(state, p);
+}
+
+/**
+ * True when the ballot offers the player something to choose. The only
+ * candidate cannot vote for themself, so without abstaining they sit the
+ * ballot out instead of blocking it.
+ */
+function hasVoteChoice(state: GameState, p: PlayerState): boolean {
+  if (state.settings.voting.allowAbstain || !state.day) return true;
+  return state.day.candidates.some((c) => c !== p.id && state.players[c]?.alive);
 }
 
 export function eligibleVoters(state: GameState): PlayerState[] {

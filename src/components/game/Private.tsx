@@ -7,6 +7,7 @@ import type { PrivateMessage } from '@/engine/types';
 import { FactionBadge, FlipCard } from '../RoleCard';
 import { Modal } from '../ui';
 import { useRoleName, useRoomCtx } from './context';
+import { HeartIcon, LockIcon } from '../icons';
 
 /** Role card + faction + teammates + lover info for one private view. */
 export function RoleDetails({ me, flippedDefault = false }: { me: PrivateView; flippedDefault?: boolean }) {
@@ -48,7 +49,8 @@ export function RoleDetails({ me, flippedDefault = false }: { me: PrivateView; f
             )}
             {me.statuses.includes('lover') && (
               <p className="rounded-xl border border-pink-400/30 bg-pink-500/10 p-3 text-sm text-pink-100">
-                ♥ {me.loverId ? t('loverIs', { name: nameOf(me.loverId) }) : t('youAreLover')}
+                <HeartIcon className="me-1.5 text-pink-300" />
+                {me.loverId ? t('loverIs', { name: nameOf(me.loverId) }) : t('youAreLover')}
               </p>
             )}
           </div>
@@ -99,7 +101,9 @@ export function Inbox({ me, round }: { me: PrivateView; round?: number }) {
   if (items.length === 0) return null;
   return (
     <section className="panel border-gold/40 p-4" aria-live="polite">
-      <h3 className="mb-2 text-sm font-bold text-gold-light">🔒 {t('inboxTitle')}</h3>
+      <h3 className="mb-2 flex items-center gap-1.5 text-sm font-bold text-gold-light">
+        <LockIcon /> {t('inboxTitle')}
+      </h3>
       <ul className="space-y-1.5">
         {[...items].reverse().map((m, i) => (
           <li key={`${m.type}-${m.round}-${i}`} className="text-[0.95rem] leading-snug">

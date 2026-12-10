@@ -59,10 +59,13 @@ function remember(actor: PlayerState, kind: ActionKind, target: PlayerId) {
   if (actor.id === target) actor.runtime.selfUses[kind] = (actor.runtime.selfUses[kind] ?? 0) + 1;
 }
 
-/** Decides the mafia's single victim from the kill votes of unblocked members. */
-export function decideMafiaTarget(state: GameState, blocked: Set<PlayerId>, rng: Rng): PlayerId | null {
+/**
+ * The mafia's choice from the kill votes of unblocked, living members:
+ * a single target, or the tied leaders when the tie-break needs chance.
+ */
+export function mafiaConsensus(state: GameState, blocked: Set<PlayerId>): { target: PlayerId | null; tied: PlayerId[] } {
   const night = state.night;
-  if (!night) return null;
+  if (!night) return { target: null, tied: [] };
   const tally = new Map<PlayerId, number>();
   let bossVote: PlayerId | null = null;
   for (const [voter, target] of Object.entries(night.mafiaVotes)) {
@@ -72,14 +75,20 @@ export function decideMafiaTarget(state: GameState, blocked: Set<PlayerId>, rng:
     tally.set(target, (tally.get(target) ?? 0) + 1);
     if (p.role === 'mafia_boss') bossVote = target;
   }
-  if (tally.size === 0) return null;
+  if (tally.size === 0) return { target: null, tied: [] };
   const max = Math.max(...tally.values());
   const leaders = [...tally.entries()].filter(([, v]) => v === max).map(([k]) => k);
-  if (leaders.length === 1) return leaders[0];
+  if (leaders.length === 1) return { target: leaders[0], tied: [] };
   const rule = state.settings.roleRules.mafia.tieBreak;
-  if (rule === 'boss' && bossVote && leaders.includes(bossVote)) return bossVote;
-  if (rule === 'no_kill') return null;
-  return pickOne(leaders.sort(), rng) ?? null;
+  if (rule === 'boss' && bossVote && leaders.includes(bossVote)) return { target: bossVote, tied: [] };
+  if (rule === 'no_kill') return { target: null, tied: [] };
+  return { target: null, tied: leaders.sort() };
+}
+
+/** Decides the mafia's single victim from the kill votes of unblocked members. */
+export function decideMafiaTarget(state: GameState, blocked: Set<PlayerId>, rng: Rng): PlayerId | null {
+  const { target, tied } = mafiaConsensus(state, blocked);
+  return target ?? pickOne(tied, rng) ?? null;
 }
 
 const statusLifetimeNight = (round: number) => ({ expiresAfterRound: round, expiresAtPhase: 'MORNING' as const });

@@ -8,8 +8,12 @@ import { rememberRoom } from '@/client/recent';
 import { unlockAudio } from '@/client/feedback';
 import { cx, ErrorNote, Spinner } from '@/components/ui';
 import { GAME_MODES, type GameMode } from '@/engine/types';
+import { CheckIcon, MODE_ICONS } from '@/components/icons';
 
-const ICONS: Record<GameMode, string> = { single_device: '📱', auto_director: '🎙️', player_host: '👑', moderator: '🕴️' };
+function ModeIcon({ mode }: { mode: GameMode }) {
+  const Icon = MODE_ICONS[mode];
+  return <Icon className="text-2xl text-gold" />;
+}
 
 export function CreateRoomForm() {
   const t = useTranslations('create');
@@ -64,14 +68,12 @@ export function CreateRoomForm() {
               )}
             >
               <div className="mb-1.5 flex items-center gap-3">
-                <span className="text-2xl" aria-hidden>
-                  {ICONS[m]}
-                </span>
+                <ModeIcon mode={m} />
                 <div className="min-w-0">
                   <p className="font-bold text-gold-light">{tm(`${m}.name`)}</p>
                   <p className="text-xs text-muted">{tm(`${m}.short`)}</p>
                 </div>
-                {mode === m && <span className="ms-auto text-gold" aria-hidden>●</span>}
+                {mode === m && <CheckIcon className="ms-auto text-xl text-gold" />}
               </div>
               <p className="text-sm leading-relaxed text-ink/80">{tm(`${m}.desc`)}</p>
             </button>

@@ -105,6 +105,8 @@ export function playNight(state: GameState, plan: Record<PlayerId, NightActionIn
       const holder = s.pass!.queue[s.pass!.index];
       s = run(s, device, { type: 'PASS_REVEAL' });
       s = run(s, device, { type: 'NIGHT_ACTION', actions: plan[holder] ?? [] });
+      // A holder who got a private result reads it, then passes the phone on.
+      if (s.phase === 'NIGHT' && s.pass?.revealed) s = run(s, device, { type: 'PASS_DONE' });
       continue;
     }
     if (step.fake) {

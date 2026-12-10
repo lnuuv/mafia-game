@@ -2,7 +2,8 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
-import { ROLE_REGISTRY, STATUS_REGISTRY, type AdminView } from '@/engine';
+import { ROLE_REGISTRY, type AdminView } from '@/engine';
+import type { StatusId } from '@/engine/types';
 import { FACTION_IDS, PRIMARY_ROLE_IDS, type FactionId, type RoleId } from '@/engine/types';
 import { CardThumb, FactionBadge } from '../RoleCard';
 import { cx, useConfirm } from '../ui';
@@ -20,10 +21,16 @@ import {
   MorningStage,
   VotingStage,
 } from './Stages';
+import { ArrowForwardIcon, CheckIcon, CloseIcon, DiceIcon, HeartIcon, PlayIcon, STATUS_ICONS, SkullIcon } from '../icons';
 
 /* ------------------------------------------------------------------ */
 /* Role assignment (ROLE_DISTRIBUTION)                                  */
 /* ------------------------------------------------------------------ */
+
+function StatusIcon({ id }: { id: StatusId }) {
+  const Icon = STATUS_ICONS[id];
+  return <Icon />;
+}
 
 function RoleAssignment({ admin }: { admin: AdminView }) {
   const t = useTranslations('moderator');
@@ -59,7 +66,7 @@ function RoleAssignment({ admin }: { admin: AdminView }) {
               {p.role ? <CardThumb card={p.role} className="w-10" /> : <span className="grid h-15 w-10 place-items-center rounded-md bg-white/5">?</span>}
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">
-                  {p.name} {p.statuses.some((s) => s.id === 'lover') && <span className="text-pink-300">♥</span>}
+                  {p.name} {p.statuses.some((s) => s.id === 'lover') && <HeartIcon className="text-pink-300" />}
                 </p>
                 <FactionBadge faction={p.faction} />
               </div>
@@ -102,7 +109,10 @@ function RoleAssignment({ admin }: { admin: AdminView }) {
       </ul>
       {editable && (
         <div className="panel space-y-3 p-4">
-          <p className="font-bold text-pink-200">♥ {t('lovers')}</p>
+          <p className="font-bold text-pink-200">
+            <HeartIcon className="me-1.5" />
+            {t('lovers')}
+          </p>
           <div className="grid gap-2 sm:grid-cols-2">
             {[
               { v: loverA, set: setLoverA, label: t('loverA') },
@@ -125,7 +135,8 @@ function RoleAssignment({ admin }: { admin: AdminView }) {
               disabled={busy || !loverA || !loverB || loverA === loverB}
               onClick={() => act({ type: 'MOD_SET_LOVERS', a: loverA, b: loverB })}
             >
-              ♥ {t('setLovers')}{loverA && loverB ? `: ${nameOf(loverA)} + ${nameOf(loverB)}` : ''}
+              <HeartIcon /> {t('setLovers')}
+              {loverA && loverB ? `: ${nameOf(loverA)} + ${nameOf(loverB)}` : ''}
             </button>
             <button
               type="button"
@@ -144,7 +155,7 @@ function RoleAssignment({ admin }: { admin: AdminView }) {
       )}
       <div className="flex flex-col gap-2 sm:flex-row">
         <button type="button" className="btn btn-outline flex-1" disabled={busy} onClick={() => act({ type: 'MOD_RANDOMIZE' })}>
-          🎲 {t('randomize')}
+          <DiceIcon /> {t('randomize')}
         </button>
         <button
           type="button"
@@ -154,7 +165,7 @@ function RoleAssignment({ admin }: { admin: AdminView }) {
             if (await confirm(t('confirmRolesConfirm'))) void act({ type: 'MOD_CONFIRM_ROLES' });
           }}
         >
-          ✓ {t('confirmRoles')}
+          <CheckIcon /> {t('confirmRoles')}
         </button>
       </div>
       {dialog}
@@ -181,14 +192,14 @@ function PlayersTable({ admin }: { admin: AdminView }) {
           {p.role && <CardThumb card={p.role} className="w-11" dim={!p.alive} />}
           <div className="min-w-0 flex-1 space-y-1">
             <p className="font-semibold">
-              {p.alive ? '' : '☠ '}
+              {!p.alive && <SkullIcon className="me-1 text-blood-light" />}
               {p.name} <span className="text-sm text-muted">· {roleName(p.role)}</span>
             </p>
             <div className="flex flex-wrap items-center gap-1">
               <FactionBadge faction={p.faction} />
               {p.statuses.map((s, i) => (
                 <span key={`${s.id}-${i}`} className="chip chip-muted" title={ts(`${s.id}.desc`)}>
-                  {STATUS_REGISTRY[s.id].icon} {ts(`${s.id}.name`)}
+                  <StatusIcon id={s.id} /> {ts(`${s.id}.name`)}
                 </span>
               ))}
               {Object.entries(p.runtime.usesLeft).map(([k, v]) => (
@@ -246,7 +257,7 @@ function NightPanel({ admin }: { admin: AdminView }) {
           return (
             <li key={`${s.id}-${i}`} className={cx('panel p-3', i === night.stepIndex && 'panel-strong')}>
               <p className="font-bold">
-                {i === night.stepIndex && '▶ '}
+                {i === night.stepIndex && <PlayIcon className="me-1 text-gold" />}
                 {ts(s.id)} {s.fake && <span className="text-xs font-normal text-muted">{t('fakeStep')}</span>}
               </p>
               {s.actorIds.length > 0 && (
@@ -267,7 +278,7 @@ function NightPanel({ admin }: { admin: AdminView }) {
           <ul className="space-y-1 text-sm">
             {night.actions.map((a, i) => (
               <li key={i}>
-                <strong>{nameOf(a.actorId)}</strong> · {ta(a.kind)} → {nameOf(a.targetId)}
+                <strong>{nameOf(a.actorId)}</strong> · {ta(a.kind)} <ArrowForwardIcon className="mx-0.5 text-muted" /> {nameOf(a.targetId)}
               </li>
             ))}
           </ul>
@@ -278,7 +289,7 @@ function NightPanel({ admin }: { admin: AdminView }) {
             <ul className="text-sm">
               {Object.entries(night.mafiaVotes).map(([v, target]) => (
                 <li key={v}>
-                  {nameOf(v)} → {target ? nameOf(target) : '—'}
+                  {nameOf(v)} <ArrowForwardIcon className="mx-0.5 text-muted" /> {target ? nameOf(target) : '—'}
                 </li>
               ))}
             </ul>
@@ -351,7 +362,7 @@ function VotesPanel({ admin }: { admin: AdminView }) {
       <ul className="space-y-0.5 text-sm">
         {Object.entries(admin.votes).map(([v, target]) => (
           <li key={v}>
-            {nameOf(v)} → {target === 'abstain' ? tg('abstain') : nameOf(target)}
+            {nameOf(v)} <ArrowForwardIcon className="mx-0.5 text-muted" /> {target === 'abstain' ? tg('abstain') : nameOf(target)}
           </li>
         ))}
       </ul>
@@ -365,6 +376,7 @@ export function ModeratorGame() {
   const { pub, game, error, clearError } = useRoomCtx();
   const t = useTranslations('moderator');
   const te = useTranslations('errors');
+  const tc = useTranslations('common');
   const tg = useTranslations('game');
   const locale = useLocale();
   const [tab, setTab] = useState<Tab>('game');
@@ -452,8 +464,8 @@ export function ModeratorGame() {
       {error && (
         <div role="alert" className="fixed inset-x-3 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-blood/50 bg-coal/95 p-3" lang={locale}>
           <span className="flex-1 text-sm text-blood-light">{te.has(error) ? te(error) : te('SERVER_ERROR')}</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={clearError}>
-            ✕
+          <button type="button" className="btn btn-ghost btn-sm" onClick={clearError} aria-label={tc('close')}>
+            <CloseIcon />
           </button>
         </div>
       )}

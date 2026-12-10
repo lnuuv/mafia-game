@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useNative } from '@/client/native';
 import { setPrefs, usePrefs } from '@/client/prefs';
 import { Countdown, cx } from '../ui';
+import { EyeIcon, MuteIcon, VolumeIcon } from '../icons';
 import { useRoomCtx } from './context';
 
 /** Sticky header: phase, round, timer, connection and sound state. */
@@ -12,6 +13,7 @@ export function GameHeader({ onPeek }: { onPeek?: () => void }) {
   const t = useTranslations('phases');
   const tg = useTranslations('game');
   const tc = useTranslations('common');
+  const tp = useTranslations('prefs');
   const prefs = usePrefs();
   const native = useNative();
   if (!pub) return null;
@@ -45,13 +47,14 @@ export function GameHeader({ onPeek }: { onPeek?: () => void }) {
           className="btn btn-ghost btn-sm px-2.5"
           onClick={() => setPrefs({ muted: !prefs.muted })}
           aria-pressed={prefs.muted}
-          aria-label={prefs.muted ? '🔇' : '🔊'}
+          aria-label={tp('mute')}
+          title={tp('mute')}
         >
-          <span aria-hidden>{prefs.muted ? '🔇' : '🔊'}</span>
+          {prefs.muted ? <MuteIcon /> : <VolumeIcon />}
         </button>
         {onPeek && (
           <button type="button" className="btn btn-outline btn-sm" onClick={onPeek}>
-            🂠 <span className="hidden sm:inline">{tg('peek')}</span>
+            <EyeIcon /> <span className="hidden sm:inline">{tg('peek')}</span>
           </button>
         )}
         <Countdown

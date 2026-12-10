@@ -53,7 +53,18 @@ export function isStepComplete(state: GameState, now: number): boolean {
   if (!step || !state.night) return true;
   if (step.fake) return state.night.fakeEndsAt !== null && now >= state.night.fakeEndsAt;
   const done = state.night.done[step.id] ?? [];
-  return step.actorIds.every((id) => done.includes(id));
+  // Nobody waits for an actor who died during the night (moderator kill).
+  return step.actorIds.every((id) => done.includes(id) || !state.players[id]?.alive);
+}
+
+/**
+ * Investigation results are delivered when the detective acts: in the
+ * sequential flow (framer and hypnotist have acted by then) and on a shared
+ * phone (results use the actions taken before the detective's turn).
+ */
+export function immediateResults(state: GameState): boolean {
+  if (state.settings.night.investigationTiming !== 'immediate') return false;
+  return state.mode === 'single_device' || state.settings.night.flow === 'sequential';
 }
 
 /**
@@ -101,9 +112,7 @@ export function submitNightAction(state: GameState, actorId: PlayerId, inputs: N
     payload: { round: state.round, step: step.id, actorId, actions: inputs },
   });
 
-  // Immediate investigation results (sequential flow only: framer and
-  // hypnotist have already acted by then).
-  if (state.settings.night.investigationTiming === 'immediate' && state.settings.night.flow === 'sequential' && state.mode !== 'single_device') {
+  if (immediateResults(state)) {
     for (const a of recorded.filter((r) => r.kind === 'investigate')) deliverInvestigation(state, a, ctx);
   }
 }
@@ -115,7 +124,8 @@ function blockedSoFar(state: GameState, actorId: PlayerId): boolean {
 function framedSoFar(state: GameState, targetId: PlayerId): boolean {
   const target = state.players[targetId];
   if (hasStatus(target, 'framed')) return true;
-  return (state.night?.actions ?? []).some((a) => a.kind === 'frame' && a.targetId === targetId);
+  // A hypnotized deceiver's frame has no effect.
+  return (state.night?.actions ?? []).some((a) => a.kind === 'frame' && a.targetId === targetId && !blockedSoFar(state, a.actorId));
 }
 
 function deliverInvestigation(state: GameState, a: SubmittedNightAction, ctx: Ctx, blocked?: boolean, framed?: boolean) {
@@ -176,6 +186,9 @@ export function resolveNight(state: GameState, ctx: Ctx): void {
   };
   // Ignore actions of players who died before acting (e.g. moderator kill mid-night).
   const actions = night.actions.filter((a) => state.players[a.actorId]?.alive);
+  // "Not the same player twice in a row" only looks at the previous night:
+  // tonight's effects record new targets, a skipped or blocked night clears them.
+  for (const p of Object.values(state.players)) p.runtime.lastTargets = {};
   const effects = [...ACTION_EFFECTS].sort((a, b) => a.priority - b.priority);
   const runEffects = (from: number, to: number) => {
     for (const effect of effects.filter((e) => e.priority >= from && e.priority < to)) {
@@ -190,7 +203,7 @@ export function resolveNight(state: GameState, ctx: Ctx): void {
   runEffects(50, 1000); // information gathering
 
   // Information roles (after protections and frames are known).
-  const immediate = state.settings.night.investigationTiming === 'immediate' && state.settings.night.flow === 'sequential' && state.mode !== 'single_device';
+  const immediate = immediateResults(state);
   for (const a of actions.filter((x) => x.kind === 'investigate')) {
     if (immediate || !a.targetId) continue;
     const framed = rctx.framed.has(a.targetId) || hasStatus(state.players[a.targetId], 'framed');

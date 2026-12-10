@@ -7,7 +7,6 @@ import type { GameState, Phase, PlayerState, StatusId } from './types';
  */
 export interface StatusDefinition {
   id: StatusId;
-  icon: string;
   /** Mechanics this status influences (documentation + UI hints). */
   affects: ('death_link' | 'night_kill' | 'night_ability' | 'investigation' | 'vote')[];
   /** Who may see the status on a player. */
@@ -17,12 +16,12 @@ export interface StatusDefinition {
 }
 
 export const STATUS_REGISTRY: Record<StatusId, StatusDefinition> = {
-  lover: { id: 'lover', icon: '♥', affects: ['death_link'], visibility: 'self_and_linked', lifetime: 'permanent' },
-  protected: { id: 'protected', icon: '🛡', affects: ['night_kill'], visibility: 'moderator_only', lifetime: 'night' },
-  hypnotized: { id: 'hypnotized', icon: '🌀', affects: ['night_ability', 'vote'], visibility: 'moderator_only', lifetime: 'night' },
-  framed: { id: 'framed', icon: '🎭', affects: ['investigation'], visibility: 'moderator_only', lifetime: 'night' },
+  lover: { id: 'lover', affects: ['death_link'], visibility: 'self_and_linked', lifetime: 'permanent' },
+  protected: { id: 'protected', affects: ['night_kill'], visibility: 'moderator_only', lifetime: 'night' },
+  hypnotized: { id: 'hypnotized', affects: ['night_ability', 'vote'], visibility: 'moderator_only', lifetime: 'night' },
+  framed: { id: 'framed', affects: ['investigation'], visibility: 'moderator_only', lifetime: 'night' },
   // Reserved for future expansion; registered so configurations can reference it.
-  cursed: { id: 'cursed', icon: '☠', affects: [], visibility: 'moderator_only', lifetime: 'permanent' },
+  cursed: { id: 'cursed', affects: [], visibility: 'moderator_only', lifetime: 'permanent' },
 };
 
 const PHASE_ORDER: Phase[] = [

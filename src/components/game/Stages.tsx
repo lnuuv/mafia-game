@@ -9,6 +9,7 @@ import { cx, useConfirm } from '../ui';
 import { useFactionName, useRoleName, useRoomCtx } from './context';
 import { PlayerList } from './PlayerList';
 import { Inbox, RoleDetails } from './Private';
+import { ArrowForwardIcon, CardsIcon, ChatIcon, CoffinIcon, DaggerIcon, FlagIcon, HeartIcon, MoonIcon, ScalesIcon, SkullIcon, SunriseIcon, TownIcon, TrophyIcon } from '../icons';
 
 /* ------------------------------------------------------------------ */
 /* Role reveal                                                         */
@@ -82,11 +83,13 @@ function OptionPicker({
   );
 }
 
+const POTIONS: ActionKind[] = ['witch_heal', 'witch_poison'];
+
 /** A player's (or the pass-and-play holder's) night turn. */
 export function NightActionForm({ me }: { me: PrivateView }) {
   const t = useTranslations('game');
   const tp = useTranslations('pass');
-  const { act, busy, nameOf, pub } = useRoomCtx();
+  const { act, busy, nameOf, pub, view } = useRoomCtx();
   const night = me.night!;
   // Choices belong to one night step; a new step starts with a clean slate.
   const stepKey = `${pub?.round ?? 0}:${night.stepId}`;
@@ -96,11 +99,16 @@ export function NightActionForm({ me }: { me: PrivateView }) {
   if (night.submitted) {
     return (
       <div className="space-y-4 py-8 text-center">
-        <p className="text-5xl" aria-hidden>
-          🌙
+        <p className="text-5xl text-gold" aria-hidden>
+          <MoonIcon />
         </p>
         <p className="text-xl font-semibold">{t('submitted')}</p>
         <Inbox me={me} round={pub?.round} />
+        {pub?.mode === 'single_device' && (
+          <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => act({ type: 'PASS_DONE' })}>
+            {tp('hideAndPass')}
+          </button>
+        )}
       </div>
     );
   }
@@ -109,8 +117,8 @@ export function NightActionForm({ me }: { me: PrivateView }) {
   if (night.options.length === 0) {
     return (
       <div className="space-y-6 py-6 text-center">
-        <p className="text-5xl" aria-hidden>
-          🌙
+        <p className="text-5xl text-gold" aria-hidden>
+          <MoonIcon />
         </p>
         <p className="text-xl font-semibold">{tp('nothingTonight')}</p>
         <p className="text-sm text-muted">{tp('nothingHint')}</p>
@@ -134,7 +142,7 @@ export function NightActionForm({ me }: { me: PrivateView }) {
           <ul className="space-y-0.5">
             {night.mafiaVotes.map((v) => (
               <li key={v.voterId}>
-                {nameOf(v.voterId)} → <strong>{v.targetId ? nameOf(v.targetId) : t('noTarget')}</strong>
+                {nameOf(v.voterId)} <ArrowForwardIcon className="mx-0.5 text-muted" /> <strong>{v.targetId ? nameOf(v.targetId) : t('noTarget')}</strong>
               </li>
             ))}
           </ul>
@@ -146,7 +154,19 @@ export function NightActionForm({ me }: { me: PrivateView }) {
         </p>
       )}
       {night.options.map((o) => (
-        <OptionPicker key={o.kind} option={o} value={choice[o.kind] ?? null} onChange={(v) => setPicked({ key: stepKey, choice: { ...choice, [o.kind]: v } })} />
+        <OptionPicker
+          key={o.kind}
+          option={o}
+          value={choice[o.kind] ?? null}
+          onChange={(v) => {
+            const next = { ...choice, [o.kind]: v };
+            // One potion per night (default): choosing one potion clears the other.
+            if (v && POTIONS.includes(o.kind) && !view.room.settings.roleRules.witch.bothSameNight) {
+              for (const k of POTIONS) if (k !== o.kind) next[k] = null;
+            }
+            setPicked({ key: stepKey, choice: next });
+          }}
+        />
       ))}
       <div className="sticky bottom-3 z-10 flex gap-2">
         <button type="button" className="btn btn-ghost flex-1 bg-coal/95" disabled={busy} onClick={() => act({ type: 'NIGHT_ACTION', actions: night.options.map((o) => ({ kind: o.kind, targetId: null })) })}>
@@ -172,8 +192,8 @@ export function NightSleep() {
   const step = pub?.night;
   return (
     <div className="night-veil -mx-4 flex min-h-[60dvh] flex-col items-center justify-center gap-4 rounded-3xl px-6 py-12 text-center">
-      <p className="text-6xl" aria-hidden>
-        🌘
+      <p className="text-6xl text-gold/80" aria-hidden>
+        <MoonIcon />
       </p>
       <p className="font-display text-3xl text-ink/90">{t('nightSleep')}</p>
       <p className="max-w-xs text-sm text-muted">{t('nightSleepHint')}</p>
@@ -207,7 +227,7 @@ export function DeathCard({ playerId, cause }: { playerId: string; cause?: strin
   const p = pub?.players.find((x) => x.id === playerId);
   return (
     <li className="flex items-center gap-3 rounded-xl border border-blood/30 bg-blood/10 p-3">
-      {p?.revealedRole ? <CardThumb card={p.revealedRole} className="w-12" /> : <span className="grid size-12 place-items-center text-3xl">☠</span>}
+      {p?.revealedRole ? <CardThumb card={p.revealedRole} className="w-12" /> : <span className="grid size-12 place-items-center text-3xl text-blood-light"><SkullIcon /></span>}
       <div className="min-w-0">
         <p className="text-lg font-bold">{nameOf(playerId)}</p>
         <RevealLine p={p} />
@@ -228,8 +248,8 @@ export function MorningStage() {
   return (
     <div className="space-y-5">
       <div className="py-4 text-center">
-        <p className="text-6xl" aria-hidden>
-          🌅
+        <p className="text-6xl text-gold" aria-hidden>
+          <SunriseIcon />
         </p>
         <h2 className="mt-3 font-display text-2xl gold-text">{t('deathsTitle')}</h2>
       </div>
@@ -260,7 +280,10 @@ export function DiscussionStage() {
   const alive = pub.players.filter((p) => p.alive);
   return (
     <div className="space-y-5">
-      <p className="panel p-5 text-center text-lg leading-relaxed">💬 {t('DISCUSSION')}</p>
+      <p className="panel p-5 text-center text-lg leading-relaxed">
+        <ChatIcon className="me-2 text-gold" />
+        {t('DISCUSSION')}
+      </p>
       <h3 className="text-sm font-bold text-muted">{tg('aliveCount', { n: alive.length })}</h3>
       <PlayerList players={pub.players} />
       {me && <Inbox me={me} round={pub.round} />}
@@ -311,7 +334,11 @@ export function AccusationStage() {
           return (
             <span className="flex shrink-0 flex-col items-end gap-1">
               {n > 0 && <span className="chip chip-red">{t('accusedBy', { n })}</span>}
-              {onTrial && <span className="chip">⚖ {t('onTrial')}</span>}
+              {onTrial && (
+                <span className="chip">
+                  <ScalesIcon /> {t('onTrial')}
+                </span>
+              )}
             </span>
           );
         }}
@@ -332,8 +359,8 @@ export function DefenseStage() {
     <div className="space-y-6 text-center">
       <p className="text-sm text-muted">{t('defendant')}</p>
       <div className="panel panel-strong mx-auto max-w-sm p-8">
-        <p className="text-6xl" aria-hidden>
-          ⚖️
+        <p className="text-6xl text-gold" aria-hidden>
+          <ScalesIcon />
         </p>
         <p className="mt-3 font-display text-4xl font-bold gold-text">{nameOf(day.defendantId)}</p>
       </div>
@@ -407,7 +434,7 @@ export function VotingStage({ showForm = true }: { showForm?: boolean }) {
           <ul className="space-y-1 text-sm">
             {Object.entries(live).map(([voter, target]) => (
               <li key={voter}>
-                {nameOf(voter)} → <strong>{target === 'abstain' ? t('abstain') : nameOf(target)}</strong>
+                {nameOf(voter)} <ArrowForwardIcon className="mx-0.5 text-muted" /> <strong>{target === 'abstain' ? t('abstain') : nameOf(target)}</strong>
               </li>
             ))}
           </ul>
@@ -439,8 +466,8 @@ export function EliminationStage({ tieResolver }: { tieResolver?: React.ReactNod
     <div className="space-y-5">
       {r?.eliminatedId ? (
         <div className="space-y-3 text-center">
-          <p className="text-6xl" aria-hidden>
-            ⚰️
+          <p className="text-6xl text-blood-light" aria-hidden>
+            <CoffinIcon />
           </p>
           <h2 className="font-display text-3xl font-bold gold-text">{t('eliminated', { name: nameOf(r.eliminatedId) })}</h2>
           <ul>
@@ -449,8 +476,8 @@ export function EliminationStage({ tieResolver }: { tieResolver?: React.ReactNod
         </div>
       ) : (
         <div className="space-y-2 text-center">
-          <p className="text-6xl" aria-hidden>
-            ⚖️
+          <p className="text-6xl text-gold" aria-hidden>
+            <ScalesIcon />
           </p>
           <h2 className="font-display text-2xl font-bold gold-text">{t('noElimination')}</h2>
           {r && r.tie.length > 0 && (
@@ -474,15 +501,15 @@ export function EliminationStage({ tieResolver }: { tieResolver?: React.ReactNod
             <ul className="mt-3 space-y-0.5 border-t border-gold/10 pt-2 text-xs text-muted">
               {Object.entries(r.publicVotes).map(([voter, target]) => (
                 <li key={voter}>
-                  {nameOf(voter)} → {target === 'abstain' ? t('abstain') : nameOf(target)}
+                  {nameOf(voter)} <ArrowForwardIcon className="mx-0.5" /> {target === 'abstain' ? t('abstain') : nameOf(target)}
                 </li>
               ))}
             </ul>
           )}
         </div>
       )}
-      {jester && jester.type === 'jester_win' && <p className="panel border-dusk/50 p-4 text-center text-lg">🃏 {t('log.jester_win', { name: nameOf(jester.playerId) })}</p>}
-      {heartbreaks.map((h) => h.type === 'heartbreak' && <p key={h.playerId} className="text-center text-pink-200">♥ {t('log.heartbreak', { name: nameOf(h.playerId) })}</p>)}
+      {jester && jester.type === 'jester_win' && <p className="panel border-dusk/50 p-4 text-center text-lg"><CardsIcon className="me-2 text-dusk" />{t('log.jester_win', { name: nameOf(jester.playerId) })}</p>}
+      {heartbreaks.map((h) => h.type === 'heartbreak' && <p key={h.playerId} className="text-center text-pink-200"><HeartIcon className="me-1.5 text-pink-300" />{t('log.heartbreak', { name: nameOf(h.playerId) })}</p>)}
       {pub.day.awaitingModeratorTie && (tieResolver ?? <p className="panel p-4 text-center text-muted">{t('awaitingModerator')}</p>)}
     </div>
   );
@@ -494,6 +521,8 @@ export function EliminationStage({ tieResolver }: { tieResolver?: React.ReactNod
 
 export function GameOverStage({ actions }: { actions?: React.ReactNode }) {
   const t = useTranslations('game');
+  const tc = useTranslations('common');
+  const tst = useTranslations('statuses');
   const { pub, me, nameOf } = useRoomCtx();
   const roleName = useRoleName();
   if (!pub?.win) return null;
@@ -502,14 +531,20 @@ export function GameOverStage({ actions }: { actions?: React.ReactNode }) {
   return (
     <div className="space-y-6">
       <div className="stagger space-y-3 py-6 text-center">
-        <p className="text-6xl" aria-hidden>
-          {win.endedBy === 'mafia' ? '🩸' : win.endedBy === 'town' ? '🏛️' : win.endedBy === 'jester' ? '🃏' : win.endedBy === 'lovers' ? '💞' : '🕯️'}
+        <p className={cx('text-6xl', color)} aria-hidden>
+          {win.endedBy === 'mafia' ? <DaggerIcon /> : win.endedBy === 'town' ? <TownIcon /> : win.endedBy === 'jester' ? <CardsIcon /> : win.endedBy === 'lovers' ? <HeartIcon /> : <FlagIcon />}
         </p>
         <h2 className={cx('font-display text-4xl font-extrabold', color)}>{t(`endedBy.${win.endedBy}`)}</h2>
         <p className="text-muted">{t(`endedByDesc.${win.endedBy}`)}</p>
         {me && me.won !== null && (
           <p className={cx('mx-auto inline-block rounded-full px-5 py-2 text-lg font-bold', me.won ? 'bg-gold/20 text-gold-light' : 'bg-white/5 text-muted')}>
-            {me.won ? `🏆 ${t('won')}` : t('lost')}
+            {me.won ? (
+              <>
+                <TrophyIcon className="me-1.5" /> {t('won')}
+              </>
+            ) : (
+              t('lost')
+            )}
           </p>
         )}
       </div>
@@ -536,10 +571,10 @@ export function GameOverStage({ actions }: { actions?: React.ReactNode }) {
                 <li key={r.playerId} className="space-y-1 text-center">
                   {r.role && <CardThumb card={r.role} className={cx('w-full', !p?.alive && 'opacity-60')} />}
                   <p className="truncate text-sm font-semibold">
-                    {nameOf(r.playerId)} {r.statuses.includes('lover') && '♥'}
+                    {nameOf(r.playerId)} {r.statuses.includes('lover') && <HeartIcon className="text-pink-300" title={tst('lover.name')} />}
                   </p>
                   <p className="truncate text-xs text-muted">
-                    {roleName(r.role)} {!p?.alive && '☠'}
+                    {roleName(r.role)} {!p?.alive && <SkullIcon title={tc('dead')} />}
                   </p>
                 </li>
               );

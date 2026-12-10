@@ -8,6 +8,7 @@ import { unlockAudio } from '@/client/feedback';
 import { rememberRoom } from '@/client/recent';
 import type { GameMode } from '@/engine/types';
 import { ErrorNote, FullScreenLoader, Spinner } from './ui';
+import { SearchOffIcon } from '@/components/icons';
 
 interface Preview {
   code: string;
@@ -49,9 +50,7 @@ export function JoinPanel({ code, invite, onJoined }: { code: string; invite?: s
   if (loadError) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-5 px-4 text-center">
-        <p className="text-5xl" aria-hidden>
-          🕵️
-        </p>
+        <SearchOffIcon className="text-5xl text-gold" />
         <p className="text-lg">{te.has(loadError) ? te(loadError) : te('roomGone')}</p>
         <Link href="/join" className="btn btn-gold">
           {t('title')}

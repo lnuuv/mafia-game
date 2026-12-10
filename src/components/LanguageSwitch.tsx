@@ -5,12 +5,13 @@ import { useLocale } from 'next-intl';
 import { useTransition } from 'react';
 import { LOCALE_COOKIE, type Locale } from '@/i18n/config';
 import { cx } from './ui';
+import { GlobeIcon } from '@/components/icons';
 
 export function setLocaleCookie(locale: Locale): void {
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
 }
 
-/** Arabic ⇄ English switch. Re-renders server components with the new locale. */
+/** Arabic / English switch. Re-renders server components with the new locale. */
 export function LanguageSwitch({ onChange, className }: { onChange?: (l: Locale) => void; className?: string }) {
   const locale = useLocale() as Locale;
   const router = useRouter();
@@ -31,7 +32,7 @@ export function LanguageSwitch({ onChange, className }: { onChange?: (l: Locale)
       lang={next}
       aria-label={next === 'ar' ? 'التبديل إلى العربية' : 'Switch to English'}
     >
-      <span aria-hidden>🌐</span>
+      <GlobeIcon />
       {next === 'ar' ? 'العربية' : 'English'}
     </button>
   );

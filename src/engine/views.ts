@@ -1,6 +1,7 @@
 import { eligibleVoters, canVote, voteWeight } from './day/voting';
 import { validateAssignments, type AssignmentIssue } from './distribution';
 import { allPlayers, getStatus } from './helpers';
+import { mafiaConsensus } from './night/effects';
 import { currentStep } from './night/night';
 import { optionsForStep } from './night/steps';
 import type { Actor, Permission } from './permissions';
@@ -271,15 +272,13 @@ export function buildPublicView(state: GameState): PublicView {
   };
 }
 
-/** Current mafia consensus without randomness (null when undecided). */
+/**
+ * The mafia's victim as far as it is decided now, by the same rules as the
+ * night resolution (hypnotized members, boss tie-break); null when undecided.
+ */
 function provisionalMafiaTarget(state: GameState): PlayerId | null {
-  const votes = state.night?.mafiaVotes ?? {};
-  const tally = new Map<PlayerId, number>();
-  for (const t of Object.values(votes)) if (t) tally.set(t, (tally.get(t) ?? 0) + 1);
-  if (tally.size === 0) return null;
-  const max = Math.max(...tally.values());
-  const leaders = [...tally.entries()].filter(([, v]) => v === max);
-  return leaders.length === 1 ? leaders[0][0] : null;
+  const blocked = new Set((state.night?.actions ?? []).filter((a) => a.kind === 'hypnotize' && a.targetId).map((a) => a.targetId!));
+  return mafiaConsensus(state, blocked).target;
 }
 
 export function buildPrivateView(state: GameState, playerId: PlayerId): PrivateView | null {

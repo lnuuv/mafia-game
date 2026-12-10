@@ -10,6 +10,7 @@ import { cx, ErrorNote, Spinner, Toggle, useConfirm } from '../ui';
 import { useRoomCtx } from '../game/context';
 import { BalancePanel } from './BalancePanel';
 import { SettingsPanel } from './SettingsPanel';
+import { CheckIcon, ClipboardIcon, CrownIcon, HourglassIcon, LinkIcon, MicIcon, PhoneIcon, PlayIcon, RepeatIcon, SpadeIcon } from '@/components/icons';
 
 const subscribeNothing = () => () => undefined;
 
@@ -48,7 +49,7 @@ function InvitePanel({ large }: { large?: boolean }) {
             }
           }}
         >
-          🔗 {copied ? tc('copied') : t('copyLink')}
+          {copied ? <CheckIcon /> : <LinkIcon />} {copied ? tc('copied') : t('copyLink')}
         </button>
         {typeof navigator !== 'undefined' && 'share' in navigator && (
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigator.share({ title: view.room.name, url }).catch(() => undefined)}>
@@ -63,7 +64,7 @@ function InvitePanel({ large }: { large?: boolean }) {
             if (await confirm(t('newLinkConfirm'))) void act({ type: 'REGENERATE_INVITE' });
           }}
         >
-          ↻ {t('newLink')}
+          <RepeatIcon /> {t('newLink')}
         </button>
       </div>
       {view.me.canManage && (
@@ -113,7 +114,7 @@ function PlayersPanel() {
       <h2 className="font-bold text-gold-light">{t('playersTitle', { count: players.length })}</h2>
       {controllers.map((c) => (
         <p key={c.id} className="chip">
-          {c.kind === 'moderator' ? '🕴️' : c.kind === 'director' ? '🎙️' : '📱'} {t(`controller.${c.kind as 'device' | 'director' | 'moderator'}`)}
+          {c.kind === 'moderator' ? <ClipboardIcon /> : c.kind === 'director' ? <MicIcon /> : <PhoneIcon />} {t(`controller.${c.kind as 'device' | 'director' | 'moderator'}`)}
           {c.id === view.me.memberId && ` (${tc('you')})`}
         </p>
       ))}
@@ -127,7 +128,7 @@ function PlayersPanel() {
               {!single && <span className={cx('size-2.5 shrink-0 rounded-full', m.online ? 'bg-moss' : 'bg-faint')} title={m.online ? tc('online') : tc('away')} />}
               <span className="min-w-0 flex-1 truncate font-semibold">
                 {m.name}
-                {m.isHost && ' 👑'}
+                {m.isHost && <CrownIcon className="ms-1 text-gold" title={tc('host')} />}
                 {m.id === view.me.memberId && <span className="ms-1 text-xs text-gold">({tc('you')})</span>}
               </span>
               {view.me.canManage && m.id !== view.me.memberId && (
@@ -217,6 +218,7 @@ function MePanel() {
 export function Lobby() {
   const t = useTranslations('lobby');
   const tm = useTranslations('modes');
+  const tc = useTranslations('common');
   const { view, act, busy, error } = useRoomCtx();
   const [starting, setStarting] = useState(false);
   const single = view.room.mode === 'single_device';
@@ -230,8 +232,8 @@ export function Lobby() {
     <div className="min-h-dvh pb-28">
       <header className="sticky top-0 z-30 border-b border-gold/10 bg-night/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4">
-          <Link href="/" className="font-display text-lg font-bold gold-text">
-            ♠
+          <Link href="/" className="text-2xl text-gold" aria-label={tc('home')}>
+            <SpadeIcon />
           </Link>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-lg font-bold">{view.room.name}</h1>
@@ -251,7 +253,7 @@ export function Lobby() {
           <PlayersPanel />
           {!view.me.canManage && (
             <p className="panel p-4 text-center text-muted">
-              ⏳ {view.room.mode === 'moderator' ? t('waitingModerator') : t('waitingHost')}
+              <HourglassIcon className="me-1" /> {view.room.mode === 'moderator' ? t('waitingModerator') : t('waitingHost')}
             </p>
           )}
           <MePanel />
@@ -279,7 +281,8 @@ export function Lobby() {
               }}
             >
               {starting && <Spinner />}
-              {starting ? t('starting') : `▶ ${t('start')}`}
+              {!starting && <PlayIcon />}
+              {starting ? t('starting') : t('start')}
             </button>
           </div>
         </div>

@@ -6,6 +6,7 @@ import type { PlayerPublicView } from '@/engine';
 import { CardThumb } from '../RoleCard';
 import { cx } from '../ui';
 import { useRoleName, useFactionName, useRoomCtx } from './context';
+import { CrownIcon, SkullIcon } from '../icons';
 
 function initials(name: string): string {
   return name.trim().slice(0, 2).toUpperCase();
@@ -46,13 +47,13 @@ export function PlayerList({
               )}
               aria-hidden
             >
-              {p.alive ? initials(p.name) : '☠'}
+              {p.alive ? initials(p.name) : <SkullIcon className="text-base" />}
             </span>
             <span className="min-w-0 flex-1 text-start">
               <span className={cx('block truncate font-semibold', !p.alive && 'text-faint line-through decoration-blood/60')}>
                 {p.name}
                 {p.id === meId && <span className="ms-1 text-xs text-gold">({t('you')})</span>}
-                {p.isHost && <span className="ms-1" title={t('host')} aria-label={t('host')}>👑</span>}
+                {p.isHost && <CrownIcon className="ms-1 text-gold" title={t('host')} />}
               </span>
               <span className="block truncate text-xs text-muted">
                 {!p.alive && p.revealedRole ? roleName(p.revealedRole) : !p.alive && p.revealedFaction ? factionName(p.revealedFaction) : !p.alive ? t('dead') : ''}

@@ -6,6 +6,7 @@ import { errorCode } from '@/client/api';
 import { getPrefs } from '@/client/prefs';
 import { NARRATION_CLIP_KEYS } from '@/lib/narration-keys';
 import { ErrorNote, Spinner, useConfirm } from '../ui';
+import { PlayIcon } from '@/components/icons';
 
 interface Clip {
   id: string;
@@ -116,7 +117,7 @@ export function ClipManager({ code }: { code: string }) {
                   void a.play().catch(() => undefined);
                 }}
               >
-                ▶ {t('play')}
+                <PlayIcon /> {t('play')}
               </button>
               <button
                 type="button"

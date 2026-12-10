@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { api } from '@/client/api';
 import { JoinPanel } from '@/components/JoinPanel';
 import { FullScreenLoader } from '@/components/ui';
+import { MailIcon } from '@/components/icons';
 
 /** Resolves an invitation link, then shows the join form for its room. */
 export function InviteJoin({ token }: { token: string }) {
@@ -31,9 +32,7 @@ export function InviteJoin({ token }: { token: string }) {
   if (invalid) {
     return (
       <main className="mx-auto flex min-h-[70dvh] max-w-md flex-col items-center justify-center gap-5 px-4 text-center">
-        <p className="text-5xl" aria-hidden>
-          ✉️
-        </p>
+        <MailIcon className="text-5xl text-gold" />
         <p className="text-lg">{t('invalid')}</p>
         <Link href="/join" className="btn btn-gold">
           {te('goHome')}

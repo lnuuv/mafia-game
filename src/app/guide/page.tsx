@@ -5,6 +5,7 @@ import { CardThumb, FactionBadge } from '@/components/RoleCard';
 import { TopBar } from '@/components/TopBar';
 import { ROLE_REGISTRY } from '@/engine/roles/registry';
 import { CARD_IDS, GAME_MODES, STATUS_IDS } from '@/engine/types';
+import { CardsIcon, DaggerIcon, STATUS_ICONS, TownIcon } from '@/components/icons';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('guide');
@@ -12,13 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const FLOW = ['reveal', 'night', 'morning', 'discussion', 'accusation', 'defense', 'voting', 'end'] as const;
-const STATUS_ICONS: Record<(typeof STATUS_IDS)[number], string> = {
-  lover: '💞',
-  protected: '🛡️',
-  hypnotized: '🌀',
-  framed: '🎭',
-  cursed: '☠️',
-};
+function StatusIcon({ id }: { id: (typeof STATUS_IDS)[number] }) {
+  const Icon = STATUS_ICONS[id];
+  return <Icon className="mt-0.5 text-xl text-gold" />;
+}
 
 export default async function GuidePage() {
   const t = await getTranslations('guide');
@@ -36,9 +34,15 @@ export default async function GuidePage() {
 
         <section className="panel space-y-2 p-5">
           <h2 className="font-display text-2xl text-gold-light">{t('goalTitle')}</h2>
-          <p>🏙️ {t('goalTown')}</p>
-          <p>🔪 {t('goalMafia')}</p>
-          <p>🃏 {t('goalIndependent')}</p>
+          <p className="flex items-start gap-2">
+            <TownIcon className="mt-1 text-gold" /> <span>{t('goalTown')}</span>
+          </p>
+          <p className="flex items-start gap-2">
+            <DaggerIcon className="mt-1 text-blood-light" /> <span>{t('goalMafia')}</span>
+          </p>
+          <p className="flex items-start gap-2">
+            <CardsIcon className="mt-1 text-dusk" /> <span>{t('goalIndependent')}</span>
+          </p>
         </section>
 
         <section className="space-y-3">
@@ -88,9 +92,7 @@ export default async function GuidePage() {
           <ul className="space-y-2">
             {STATUS_IDS.map((s) => (
               <li key={s} className="panel flex gap-3 p-3">
-                <span className="text-xl" aria-hidden>
-                  {STATUS_ICONS[s]}
-                </span>
+                <StatusIcon id={s} />
                 <div>
                   <p className="font-bold">{ts(`${s}.name`)}</p>
                   <p className="text-sm text-ink/85">{ts(`${s}.desc`)}</p>

@@ -3,13 +3,12 @@ import { getTranslations } from 'next-intl/server';
 import { RecentRooms } from '@/components/RecentRooms';
 import { TopBar } from '@/components/TopBar';
 import { GAME_MODES } from '@/engine/types';
+import { BookIcon, MODE_ICONS, SlidersIcon } from '@/components/icons';
 
-const MODE_ICONS: Record<(typeof GAME_MODES)[number], string> = {
-  single_device: '📱',
-  auto_director: '🎙️',
-  player_host: '👑',
-  moderator: '🕴️',
-};
+function ModeIcon({ mode, className }: { mode: (typeof GAME_MODES)[number]; className?: string }) {
+  const Icon = MODE_ICONS[mode];
+  return <Icon className={className} />;
+}
 
 export default async function HomePage() {
   const t = await getTranslations('home');
@@ -33,10 +32,10 @@ export default async function HomePage() {
             </div>
             <div className="flex justify-center gap-2 md:justify-start">
               <Link href="/guide" className="btn btn-ghost btn-sm">
-                📖 {t('howToPlay')}
+                <BookIcon /> {t('howToPlay')}
               </Link>
               <Link href="/settings" className="btn btn-ghost btn-sm">
-                ⚙️ {t('settings')}
+                <SlidersIcon /> {t('settings')}
               </Link>
             </div>
           </div>
@@ -57,9 +56,7 @@ export default async function HomePage() {
             {GAME_MODES.map((m) => (
               <div key={m} className="panel p-5">
                 <div className="mb-2 flex items-center gap-3">
-                  <span className="text-2xl" aria-hidden>
-                    {MODE_ICONS[m]}
-                  </span>
+                  <ModeIcon mode={m} className="text-2xl text-gold" />
                   <div>
                     <h3 className="font-bold text-gold-light">{tm(`${m}.name`)}</h3>
                     <p className="text-xs text-muted">{tm(`${m}.short`)}</p>

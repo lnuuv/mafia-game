@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useBackHandler } from '@/client/native';
+import { ChevronDownIcon } from '@/components/icons';
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
@@ -173,9 +174,7 @@ export function Section({
           {title}
           {badge}
         </span>
-        <span className="text-gold transition-transform group-open:rotate-180" aria-hidden>
-          ▾
-        </span>
+        <ChevronDownIcon className="text-gold transition-transform group-open:rotate-180" />
       </summary>
       <div className="border-t border-gold/10 px-4 pb-4 pt-1">{children}</div>
     </details>

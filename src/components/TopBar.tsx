@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { LanguageSwitch } from './LanguageSwitch';
+import { ArrowBackIcon } from '@/components/icons';
 
 /** Header for the non-game pages. */
 export async function TopBar({ back }: { back?: string }) {
@@ -11,7 +12,7 @@ export async function TopBar({ back }: { back?: string }) {
         <div className="flex items-center gap-2">
           {back && (
             <Link href={back} className="btn btn-ghost btn-sm" aria-label={t('back')}>
-              <span aria-hidden className="rtl:rotate-180">←</span>
+              <ArrowBackIcon />
               <span className="hidden sm:inline">{t('back')}</span>
             </Link>
           )}

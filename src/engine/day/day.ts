@@ -114,7 +114,8 @@ export function startVoting(state: GameState, candidates: PlayerId[], ctx: Ctx, 
   if (isRevote) day.ballot += 1;
   setTimer(state, phaseTimerSeconds(state, 'VOTING'), ctx);
   if (state.mode === 'single_device') {
-    state.pass = { purpose: 'vote', queue: eligibleVoters(state).map((p) => p.id), index: 0, revealed: false };
+    const queue = eligibleVoters(state).map((p) => p.id);
+    state.pass = queue.length ? { purpose: 'vote', queue, index: 0, revealed: false } : null;
   }
   cue(ctx, { key: isRevote ? 'revote' : 'voting_start' });
   if (state.pass) cue(ctx, { key: 'pass_phone', playerId: state.pass.queue[0] });
