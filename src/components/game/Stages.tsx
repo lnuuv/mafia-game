@@ -531,7 +531,8 @@ export function GameOverStage({ actions }: { actions?: React.ReactNode }) {
   return (
     <div className="space-y-6">
       <div className="stagger space-y-3 py-6 text-center">
-        <p className={cx('text-6xl', color)} aria-hidden>
+        {/* Icons draw with currentColor, which the gradient text style makes transparent. */}
+        <p className={cx('text-6xl', color === 'gold-text' ? 'text-gold' : color)} aria-hidden>
           {win.endedBy === 'mafia' ? <DaggerIcon /> : win.endedBy === 'town' ? <TownIcon /> : win.endedBy === 'jester' ? <CardsIcon /> : win.endedBy === 'lovers' ? <HeartIcon /> : <FlagIcon />}
         </p>
         <h2 className={cx('font-display text-4xl font-extrabold', color)}>{t(`endedBy.${win.endedBy}`)}</h2>
