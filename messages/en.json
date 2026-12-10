@@ -1097,6 +1097,8 @@
     "REJOIN_FAILED": "Name or rejoin code is wrong.",
     "FILE_TOO_LARGE": "The file is too large (max 1 MB).",
     "UNSUPPORTED_FILE": "This audio format is not supported.",
+    "AUDIO_QUOTA": "This room has reached its limit for narrator clips (40 clips, 20 MB). Delete some first.",
+    "STORAGE_FULL": "Storage is full right now. Try again later.",
     "TTS_UNAVAILABLE": "The online voice is not available.",
     "INVALID_PHASE": "That is not possible in this phase.",
     "NOT_ALLOWED": "That is not allowed.",

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { listClips, MAX_CLIP_BYTES, saveClip } from '@/server/audio';
 import { ApiError } from '@/server/errors';
-import { handler, rateLimit } from '@/server/http';
+import { clientKey, handler, rateLimit } from '@/server/http';
 import { signalRoom } from '@/server/realtime';
 import { codeParam } from '@/server/route-utils';
 import { authenticate } from '@/server/session';
@@ -19,6 +19,9 @@ export const POST = handler(async (req: NextRequest, ctx: { params: Promise<{ co
   const { room, member } = await authenticate(req, code);
   if (!member.is_host) throw new ApiError('FORBIDDEN', 403);
   await rateLimit(`upload:${member.id}`, 600, 20);
+  // Per network as well, so making many rooms does not multiply the allowance.
+  await rateLimit(`upload-ip:${clientKey(req)}`, 3600, 60);
+  await rateLimit(`upload-ip-day:${clientKey(req)}`, 86_400, 150);
   const length = Number(req.headers.get('content-length') ?? 0);
   if (length > MAX_CLIP_BYTES + 16 * 1024) throw new ApiError('FILE_TOO_LARGE', 413, { max: MAX_CLIP_BYTES });
   const form = await req.formData().catch(() => {

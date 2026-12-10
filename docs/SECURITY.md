@@ -23,6 +23,7 @@
 
 - Every request body is validated with zod. Names are stripped of control and invisible characters and length-limited. Request bodies are capped at 64 KiB.
 - Uploaded audio is limited to 1 MiB. Its MIME type is detected from magic bytes, not trusted from the client.
+- Narrator clips are stored in the database, so they have quotas: 40 clips and 20 MiB per room, and 300 MiB for the whole database. The server checks the room quota, and a database trigger enforces both (`private.enforce_audio_quota`).
 - State-changing requests from other origins are rejected (`Origin` / `Sec-Fetch-Site` checks), in addition to the SameSite cookies.
 
 ## Rate limits
@@ -37,7 +38,7 @@ These limits are enforced in Postgres, so they work across serverless instances:
 | Join | 30 / 10 min / IP |
 | Rejoin | 10 / 10 min / IP and 30 / 10 min / room |
 | Commands | 120 / min / session |
-| Uploads | 20 / 10 min |
+| Uploads | 20 / 10 min / host, 60 / hour / IP, 150 / day / IP |
 | TTS | 60 / min |
 
 IP addresses are hashed before they are used as keys.
@@ -47,6 +48,16 @@ IP addresses are hashed before they are used as keys.
 - RLS is on for every table, with server-only policies. The publishable key alone cannot read or write anything.
 - The server proves itself with `x-mafia-server-key`, whose hash is kept in a private schema that browsers cannot reach.
 - No personal data is collected beyond display names. Rooms and all their data expire after 2 days.
+- The API roles hold no `TRUNCATE`, `REFERENCES` or `TRIGGER` privileges (`TRUNCATE` would ignore RLS).
+- A game snapshot larger than 2 MB is refused (`games_state_size_chk`).
+
+### Settings outside the code
+
+These live in the Supabase and Vercel dashboards, not in migrations:
+
+- Supabase Authentication: turn off new sign-ups. The game has no accounts, and open sign-ups let anyone create users and trigger emails.
+- Supabase Database: enforce SSL, and block direct database connections in Network Restrictions (the app only uses the HTTPS API).
+- Vercel Firewall: enabled, with the AI bots ruleset set to deny, a rule that blocks scanner paths (`/.env`, `/.git`, `/wp-…`, `/phpmyadmin`, …), a limit of 30 room creations per 10 minutes per IP, and a limit of 1500 `/api/` requests per minute per IP. A full party on one WiFi peaks around 700 per minute, so the general limit stays well above it.
 
 ## HTTP headers
 

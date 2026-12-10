@@ -18,6 +18,8 @@ export const API_ERROR_CODES = [
   'REJOIN_FAILED',
   'FILE_TOO_LARGE',
   'UNSUPPORTED_FILE',
+  'AUDIO_QUOTA',
+  'STORAGE_FULL',
   'TTS_UNAVAILABLE',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

@@ -4,6 +4,9 @@ import { db, dbFail, fromBytea, toBytea } from './db';
 import { ApiError } from './errors';
 
 export const MAX_CLIP_BYTES = 1024 * 1024;
+/** Per-room limits, so one room cannot fill the database (also enforced by a database trigger). */
+export const MAX_ROOM_CLIPS = 40;
+export const MAX_ROOM_AUDIO_BYTES = 20 * 1024 * 1024;
 
 const MIME_ALIASES: Record<string, string> = {
   'audio/mp3': 'audio/mpeg',
@@ -63,6 +66,12 @@ export async function saveClip(
   if (buf.length === 0 || buf.length > MAX_CLIP_BYTES) throw new ApiError('FILE_TOO_LARGE', 413, { max: MAX_CLIP_BYTES });
   const sniffed = sniffAudio(buf);
   if (!sniffed) throw new ApiError('UNSUPPORTED_FILE', 415);
+  // Replacing a clip for the same cue and language does not add to the room's total.
+  const others = (await listClips(roomId)).filter((c) => !(c.eventKey === input.eventKey && c.language === input.language));
+  const usedBytes = others.reduce((sum, c) => sum + c.byteSize, 0);
+  if (others.length + 1 > MAX_ROOM_CLIPS || usedBytes + buf.length > MAX_ROOM_AUDIO_BYTES) {
+    throw new ApiError('AUDIO_QUOTA', 413, { maxClips: MAX_ROOM_CLIPS, maxBytes: MAX_ROOM_AUDIO_BYTES });
+  }
   const declared = MIME_ALIASES[input.file.type] ?? input.file.type;
   // Keep the declared subtype when it is compatible (e.g. m4a inside an mp4 container).
   const mime = declared === 'audio/x-m4a' && sniffed === 'audio/mp4' ? declared : sniffed;
@@ -83,6 +92,9 @@ export async function saveClip(
     )
     .select('id, event_key, language, mime_type, byte_size')
     .single();
+  // Quota errors raised by the database trigger (see the hardening migration).
+  if (error?.message?.includes('audio_quota')) throw new ApiError('AUDIO_QUOTA', 413, { maxClips: MAX_ROOM_CLIPS, maxBytes: MAX_ROOM_AUDIO_BYTES });
+  if (error?.message?.includes('storage_full')) throw new ApiError('STORAGE_FULL', 507);
   if (error || !data) dbFail('saveClip', error);
   return { id: data.id, eventKey: data.event_key, language: data.language, mimeType: data.mime_type, byteSize: data.byte_size };
 }

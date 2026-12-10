@@ -158,6 +158,16 @@ export async function updateRoom(room: RoomRow, patch: Partial<Omit<RoomRow, 'id
   return (data ?? []).length === 1;
 }
 
+/**
+ * Deletes expired rooms (with all their data), old rate-limit windows and old
+ * TTS cache entries. pg_cron runs this hourly; the server also asks for it now
+ * and then, so data never piles up if the cron job is missing.
+ */
+export async function requestCleanup(): Promise<void> {
+  const { error } = await db().rpc('request_cleanup');
+  if (error) console.warn('[cleanup] request failed', error.message);
+}
+
 export async function audit(roomId: string, gameId: string | null, memberId: string | null, action: string, details: Record<string, unknown>): Promise<void> {
   const { error } = await db().from('admin_audit_log').insert({ room_id: roomId, game_id: gameId, member_id: memberId, action, details });
   if (error) console.warn('[audit] insert failed', error.message);

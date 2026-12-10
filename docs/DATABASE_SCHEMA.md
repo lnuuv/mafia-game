@@ -40,7 +40,9 @@ The API sends the key as a header together with the project's publishable key, s
 | `create_game(room_id, expected_room_version, …)` | Creates the game, its players and its first events, then points the room at the game, all in one transaction. |
 | `commit_game_state(game_id, expected_version, state, events, …)` | Optimistic commit. Returns the new version, or `null` on conflict. Projects events into the history tables. |
 | `private.project_events(game_id, events)` | Maps engine events to `player_actions`, `votes`, `accusations`, `game_phases`, `game_players` and so on. |
-| `cleanup_expired()` | Deletes expired rooms (with cascades), old rate-limit windows and TTS cache entries. Scheduled hourly when `pg_cron` is available. |
+| `cleanup_expired()` | Deletes expired rooms (with cascades, at most 500 per run), old rate-limit windows and TTS cache entries. Scheduled hourly when `pg_cron` is available. |
+| `request_cleanup()` | Server-only wrapper around `cleanup_expired()`. The server calls it on about one room creation in twenty, so data never piles up if the cron job is missing. |
+| `private.enforce_audio_quota()` | Trigger on `audio_assets`: at most 40 clips and 20 MiB per room, and 300 MiB in total. |
 
 ## Retention
 
