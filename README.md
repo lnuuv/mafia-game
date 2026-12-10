@@ -9,6 +9,7 @@ A multiplayer **Mafia** party game for phones: four ways to play, fifteen roles 
 | **Stack** | Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind CSS 4 · Supabase (Postgres, RLS, Realtime) · Vercel |
 | **Game engine** | Pure TypeScript state machine in `src/engine` (no I/O, fully unit-tested) |
 | **Security model** | Server-authoritative: every client gets a view built for exactly what it may know |
+| **Clients** | Any phone browser (installable PWA on iPhone) · native **Android app** in `android/` |
 
 ## Game modes
 
@@ -55,6 +56,19 @@ npm run dev
 
 Apply `supabase/migrations/*.sql` to your Supabase project, then run the SQL printed by the key script. The full guide is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## Android app
+
+`android/` is a Kotlin app that runs the same game against the same backend, so
+Android, iPhone and browser players share rooms. It adds what a web view lacks:
+the phone's voice for the narrator, the share sheet, a native QR scanner,
+vibration, keep-awake, back-button handling and an offline screen.
+
+```bash
+cd android && ./gradlew assembleDebug   # → app/build/outputs/apk/debug/app-debug.apk
+```
+
+Installing on a phone, signing a release and verified links: [docs/ANDROID.md](docs/ANDROID.md).
+
 ## Scripts
 
 | Command | What it does |
@@ -65,6 +79,7 @@ Apply `supabase/migrations/*.sql` to your Supabase project, then run the SQL pri
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest: engine, security, i18n, schemas, crypto |
 | `node scripts/smoke-test.mjs <url>` | End-to-end API test: plays a full game against a running deployment |
+| `node android/e2e/bridge-e2e.mjs` | Website + Android bridge end-to-end test in Chromium (see docs/ANDROID.md) |
 
 ## Documentation
 
@@ -75,6 +90,9 @@ Apply `supabase/migrations/*.sql` to your Supabase project, then run the SQL pri
 - [SECURITY](docs/SECURITY.md): threat model and anti-cheat
 - [DEPLOYMENT](docs/DEPLOYMENT.md): Supabase and Vercel setup
 - [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md): milestones and status
+- [ANDROID](docs/ANDROID.md): building, installing, signing and testing the Android app
+- [ANDROID_ARCHITECTURE](docs/ANDROID_ARCHITECTURE.md): why a native shell around the web game, and how its bridge is secured
+- [ANDROID_TEST_REPORT](docs/ANDROID_TEST_REPORT.md): what was tested, what was fixed, what still needs a phone
 
 ## Card art
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { useBackHandler } from '@/client/native';
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
@@ -183,6 +184,11 @@ export function Section({
 
 export function Modal({ open, onClose, children, labelledBy }: { open: boolean; onClose: () => void; children: ReactNode; labelledBy?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Android app: the back button closes the dialog, like Escape.
+  useBackHandler(open, () => {
+    onClose();
+    return true;
+  });
   useEffect(() => {
     const d = ref.current;
     if (!d) return;

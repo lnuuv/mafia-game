@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mafia</string>
+
+    <string name="offline_title">No connection</string>
+    <string name="offline_body">Mafia needs the internet to reach your game. Check Wi-Fi or mobile data — the app reconnects by itself.</string>
+    <string name="error_title">The game didn\'t load</string>
+    <string name="error_body">The server didn\'t answer. Your seat is safe; try again in a moment.</string>
+    <string name="retry">Try again</string>
+    <string name="offline_banner">No connection — reconnecting…</string>
+
+    <string name="leave_title">Leave the game screen?</string>
+    <string name="leave_body">The game keeps running. You can come back from the home screen.</string>
+    <string name="leave">Leave</string>
+    <string name="stay">Stay</string>
+
+    <string name="share_invite">Share invitation</string>
+    <string name="no_app_for_link">No app on this phone can open this link.</string>
+
+    <string name="scan_title">Scan the room QR code</string>
+    <string name="scan_hint">Point the camera at the QR code on the host\'s screen.</string>
+    <string name="scan_close">Close</string>
+    <string name="scan_torch">Flashlight</string>
+    <string name="camera_needed">Mafia needs the camera only to read the room QR code.</string>
+    <string name="camera_blocked">Camera access is off for Mafia. Turn it on in Settings to scan, or type the room code instead.</string>
+    <string name="camera_allow">Allow camera</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="camera_unavailable">The camera could not be started.</string>
+</resources>

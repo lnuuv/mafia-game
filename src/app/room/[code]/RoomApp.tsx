@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
+import { useBackHandler } from '@/client/native';
 import { useNarrator } from '@/client/narrator';
 import { usePrefs } from '@/client/prefs';
 import { forgetRoom, rememberRoom } from '@/client/recent';
@@ -13,7 +15,7 @@ import { DeviceGame, DirectorGame, PlayerGame } from '@/components/game/Screens'
 import { JoinPanel } from '@/components/JoinPanel';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { Lobby } from '@/components/lobby/Lobby';
-import { FullScreenLoader } from '@/components/ui';
+import { FullScreenLoader, useConfirm } from '@/components/ui';
 
 interface WakeLockSentinelLike {
   release: () => Promise<void>;
@@ -65,6 +67,9 @@ export function RoomApp({ code }: { code: string }) {
   const t = useTranslations('errors');
   const tl = useTranslations('left');
   const tc = useTranslations('common');
+  const tg = useTranslations('game');
+  const router = useRouter();
+  const [confirm, confirmDialog] = useConfirm();
   const prefs = usePrefs();
   const view = room.view;
   const subtitles = useNarrator(room.status === 'ready' ? view : null, code);
@@ -77,6 +82,21 @@ export function RoomApp({ code }: { code: string }) {
 
   const inGame = room.status === 'ready' && view?.room.status === 'in_game';
   useWakeLock(Boolean(inGame && prefs.keepAwake));
+
+  // Android back button (dialogs register later, so they close first). Leaving the
+  // screen never leaves the room: the game keeps running and Home lists it.
+  useBackHandler(true, () => {
+    // Already on the way out: the URL changes a moment before this screen unmounts.
+    if (!window.location.pathname.startsWith('/room/')) return false;
+    if (inGame) {
+      void confirm(tg('leaveScreen'), { confirmLabel: tg('leaveScreenConfirm') }).then((ok) => {
+        if (ok) router.push('/');
+      });
+    } else {
+      router.push('/');
+    }
+    return true;
+  });
 
   switch (room.status) {
     case 'loading':
@@ -154,6 +174,7 @@ export function RoomApp({ code }: { code: string }) {
   return (
     <RoomProvider code={code} view={view} offset={room.offset} busy={room.busy} live={room.live} online={room.online} run={room.run}>
       {screen}
+      {confirmDialog}
       {view.me.kind !== 'director' && subtitles.length > 0 && view.room.status === 'in_game' && (
         <p aria-live="polite" className="sr-only">
           {subtitles[subtitles.length - 1]}

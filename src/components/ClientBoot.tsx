@@ -2,9 +2,10 @@
 
 import { useEffect } from 'react';
 import { unlockAudio } from '@/client/feedback';
+import { getNative } from '@/client/native';
 import { usePrefs } from '@/client/prefs';
 
-/** Client-only setup: service worker, motion preference, audio unlock. */
+/** Client-only setup: service worker, motion preference, audio unlock, Android app hand-off. */
 export function ClientBoot() {
   const prefs = usePrefs();
 
@@ -13,6 +14,9 @@ export function ClientBoot() {
   }, [prefs.reducedMotion]);
 
   useEffect(() => {
+    // In the Android app: this page handles the back button itself (modals, leaving a game),
+    // so the app skips its own fallback prompt. See src/client/native.ts.
+    getNative()?.setBackManaged(true);
     if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
       navigator.serviceWorker.register('/sw.js').catch(() => undefined);
     }

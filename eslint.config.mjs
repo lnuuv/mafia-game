@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Android project: Gradle output and caches (its bridge.js source is still linted).
+    "android/**/build/**",
+    "android/.gradle/**",
+    "android/.kotlin/**",
   ]),
 ]);
 

@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
 import { alertTurn, canVibrate, unlockAudio } from '@/client/feedback';
+import { getNative, useNativeCapabilities } from '@/client/native';
 import { say } from '@/client/narrator';
 import { setPrefs, usePrefs } from '@/client/prefs';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
@@ -16,6 +17,9 @@ export function PrefsForm() {
   const locale = useLocale() as 'ar' | 'en';
   const prefs = usePrefs();
   const vibrates = useSyncExternalStore(subscribeNothing, canVibrate, () => true);
+  // Android app: the narrator uses the phone's text-to-speech voices, which may lack Arabic.
+  const caps = useNativeCapabilities();
+  const voiceMissing = caps?.tts?.[locale] === false;
 
   return (
     <div className="space-y-4">
@@ -59,6 +63,16 @@ export function PrefsForm() {
             options={(['auto', 'browser', 'server'] as const).map((v) => ({ value: v, label: t(`voiceOptions.${v}`) }))}
           />
         </div>
+        {voiceMissing && (
+          <div role="status" className="space-y-2 rounded-xl border border-gold/30 bg-night/60 p-3 text-sm">
+            <p className="text-muted">{t('voiceMissing')}</p>
+            {caps?.installVoice && (
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => void getNative()?.installVoice().catch(() => undefined)}>
+                {t('installVoice')}
+              </button>
+            )}
+          </div>
+        )}
         <button
           type="button"
           className="btn btn-outline btn-sm"

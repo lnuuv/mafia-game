@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
 import { api, errorCode } from '@/client/api';
+import { getNative, scanFailure } from '@/client/native';
 import { QrScanner } from '@/components/QrScanner';
 import { ErrorNote, Modal, Spinner } from '@/components/ui';
 import { parseScanned } from '@/lib/scan';
@@ -57,6 +58,28 @@ export function JoinCodeForm({ initialCode }: { initialCode: string }) {
     [go, router, t],
   );
 
+  const startScan = useCallback(async () => {
+    setScanError(null);
+    const native = getNative();
+    if (!native) {
+      setScanning(true);
+      return;
+    }
+    // Android app: the native camera scanner (the WebView's camera is slower and has no torch).
+    if (!native.capabilities.scanner) {
+      setScanError(t('noCamera'));
+      return;
+    }
+    try {
+      const text = await native.scanQr();
+      if (text) onScan(text);
+    } catch (err) {
+      const reason = scanFailure(err);
+      if (reason === 'busy') return;
+      setScanError(reason === 'permission_denied' ? t('cameraDenied') : t('noCamera'));
+    }
+  }, [onScan, t]);
+
   return (
     <div className="space-y-5">
       <form
@@ -90,7 +113,7 @@ export function JoinCodeForm({ initialCode }: { initialCode: string }) {
           {t('find')}
         </button>
       </form>
-      <button type="button" className="btn btn-outline w-full" onClick={() => setScanning(true)}>
+      <button type="button" className="btn btn-outline w-full" onClick={() => void startScan()}>
         <span aria-hidden>📷</span> {t('scan')}
       </button>
       {scanError && (

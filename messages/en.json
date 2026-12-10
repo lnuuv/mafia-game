@@ -705,7 +705,9 @@
     "peek": "My card",
     "players": "Players",
     "aliveCount": "{n} alive",
-    "nobody": "Nobody"
+    "nobody": "Nobody",
+    "leaveScreen": "Leave the game screen? The game keeps running — you can come back from the home screen.",
+    "leaveScreenConfirm": "Leave screen"
   },
   "pass": {
     "passTo": "Pass the phone to",
@@ -1027,7 +1029,9 @@
     "testVibration": "Test vibration",
     "noVibration": "This device cannot vibrate — a sound and a flash will be used instead.",
     "reducedMotion": "Reduce animations",
-    "keepAwake": "Keep the screen on during games"
+    "keepAwake": "Keep the screen on during games",
+    "voiceMissing": "No voice for this language is installed on this phone, so the narrator stays silent. Install one from the phone’s text-to-speech settings.",
+    "installVoice": "Install a voice"
   },
   "guide": {
     "title": "How to play",
