@@ -1,5 +1,5 @@
 /* Mafia service worker: caches static assets only. Game data always goes to the network. */
-const CACHE = 'mafia-static-v1';
+const CACHE = 'mafia-static-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 

@@ -43,9 +43,9 @@ export default async function HomePage() {
           <div className="relative mx-auto w-56 md:w-72" aria-hidden>
             <div className="absolute -inset-6 rounded-full bg-gold/10 blur-3xl" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/cards/mafia_boss.webp" alt="" className="absolute top-6 w-[80%] -rotate-12 rounded-xl opacity-70 shadow-2xl ltr:-left-10 rtl:-right-10" />
+            <img src="/assets/cards/mafia_boss.svg" alt="" className="absolute top-6 w-[80%] -rotate-12 rounded-xl opacity-70 shadow-2xl ltr:-left-10 rtl:-right-10" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/cards/card-back.webp" alt="" className="relative w-full rotate-3 rounded-2xl shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9),0_0_0_1px_rgb(212_175_55/0.5)]" />
+            <img src="/assets/cards/card-back.svg" alt="" className="relative w-full rotate-3 rounded-2xl shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9),0_0_0_1px_rgb(212_175_55/0.5)]" />
           </div>
         </section>
 

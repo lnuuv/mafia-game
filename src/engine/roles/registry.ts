@@ -19,7 +19,7 @@ export type RoleTag = 'killer' | 'protector' | 'investigator' | 'support' | 'vot
 
 export interface RoleDefinition {
   id: RoleId;
-  /** Card artwork key (public/assets/cards/<card>.webp). */
+  /** Card artwork key (public/assets/cards/<card>.svg). */
   card: CardId;
   defaultFaction: FactionId;
   /** Factions this role may be moved to through configuration. */

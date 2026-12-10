@@ -20,7 +20,7 @@ A multiplayer **Mafia** party game for phones: four ways to play, fifteen roles 
 ## Features
 
 - **Roles**
-  - 15 roles: Mafia, Mafia Boss, Framer, Hypnotist, Citizen, Detective, Doctor, Guard, Witch, Sniper, Avenger, Spy, Mayor, Jester and Survivor.
+  - 15 roles: Mafia, Mafia Boss, Deceiver, Hypnotist, Citizen, Detective, Nurse, Guardian, Witch, Sniper, Avenger, Spy, Mayor, Jester and Survivor.
   - **Lovers** is a *status*: lovers keep their own roles and factions, can be on opposite sides, and die together.
   - See [docs/ROLE_SYSTEM.md](docs/ROLE_SYSTEM.md).
 - **Settings and balancing**
@@ -78,4 +78,4 @@ Apply `supabase/migrations/*.sql` to your Supabase project, then run the SQL pri
 
 ## Card art
 
-The card images in `public/assets/cards` were supplied with the project and converted to WebP by `scripts/convert-cards.mjs`.
+The card images in `public/assets/cards` are SVG files traced from the supplied artwork: a full-size card and a lighter 480×720 thumbnail in `thumb/`. (`scripts/convert-cards.mjs` made the earlier WebP cards.)

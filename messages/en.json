@@ -187,7 +187,7 @@
       "many_killers": "{killers} killing roles — the game may end very fast.",
       "no_investigator": "No investigator (Detective or Spy). The town will rely on discussion only.",
       "boss_without_detective": "The Mafia Boss's disguise only matters if there is a Detective.",
-      "deceiver_without_investigator": "The Framer has nobody to fool without a Detective or Spy.",
+      "deceiver_without_investigator": "The Deceiver has nobody to fool without a Detective or Spy.",
       "lovers_small_game": "Lovers are recommended for 6+ players.",
       "many_independents": "{count} independent roles — wins may feel random.",
       "town_favored": "This setup favors the town (score {score}).",
@@ -208,7 +208,7 @@
       "custom": "Custom"
     },
     "presetDesc": {
-      "classic": "Mafia, Detective and Doctor with familiar rules.",
+      "classic": "Mafia, Detective and Nurse with familiar rules.",
       "beginner": "Few roles, longer discussions, open setup.",
       "advanced": "More special roles and tighter timers.",
       "chaos": "Many roles, lovers and surprises.",
@@ -419,22 +419,22 @@
         "label": "The Boss appears innocent"
       },
       "doctor_canSelfHeal": {
-        "label": "Doctor may save themself"
+        "label": "Nurse may save themself"
       },
       "doctor_selfHealLimit": {
         "label": "Self-saves allowed"
       },
       "doctor_canRepeatTarget": {
-        "label": "Doctor may save the same player twice in a row"
+        "label": "Nurse may save the same player twice in a row"
       },
       "guard_canSelfProtect": {
-        "label": "Guard may protect themself"
+        "label": "Guardian may protect themself"
       },
       "guard_canRepeatTarget": {
-        "label": "Guard may protect the same player twice in a row"
+        "label": "Guardian may protect the same player twice in a row"
       },
       "guard_blocksPoison": {
-        "label": "Guard also blocks poison"
+        "label": "Guardian also blocks poison"
       },
       "witch_healUses": {
         "label": "Healing potions"
@@ -787,7 +787,7 @@
     },
     "protected": {
       "name": "Protected",
-      "desc": "Shielded from attacks tonight by the Doctor or the Guard."
+      "desc": "Shielded from attacks tonight by the Nurse or the Guardian."
     },
     "hypnotized": {
       "name": "Hypnotized",
@@ -831,7 +831,7 @@
       "tips": "Use your clean record — a Detective may vouch for you."
     },
     "deceiver": {
-      "name": "Framer",
+      "name": "Deceiver",
       "tagline": "Truth is whatever you make it.",
       "ability": "Each night frames a player so the Detective sees them as mafia.",
       "goal": "Same as the mafia.",
@@ -842,7 +842,7 @@
       "tagline": "Sleep… deeper…",
       "ability": "Wakes first each night and hypnotizes a player: their night ability fails (and optionally they cannot vote the next day).",
       "goal": "Wins with their faction (mafia by default, configurable).",
-      "tips": "Block the Doctor or Detective at the right moment."
+      "tips": "Block the Nurse or Detective at the right moment."
     },
     "citizen": {
       "name": "Citizen",
@@ -859,14 +859,14 @@
       "tips": "Reveal what you know at the right time — the mafia will hunt you."
     },
     "doctor": {
-      "name": "Doctor",
+      "name": "Nurse",
       "tagline": "Not on my watch.",
       "ability": "Each night chooses a player to save from being killed. Self-saves are limited.",
       "goal": "Eliminate every member of the mafia.",
       "tips": "Guess who the mafia fear most."
     },
     "guard": {
-      "name": "Guard",
+      "name": "Guardian",
       "tagline": "A wall in the dark.",
       "ability": "Each night protects a player from attacks (optionally poison too). Cannot protect the same player twice in a row by default.",
       "goal": "Eliminate every member of the mafia.",
@@ -932,11 +932,11 @@
   "steps": {
     "hypnotist": "Hypnotist",
     "mafia": "Mafia",
-    "deceiver": "Framer",
+    "deceiver": "Deceiver",
     "sniper": "Sniper",
     "avenger": "Avenger",
-    "guard": "Guard",
-    "doctor": "Doctor",
+    "guard": "Guardian",
+    "doctor": "Nurse",
     "witch": "Witch",
     "detective": "Detective",
     "spy": "Spy",
@@ -951,11 +951,11 @@
     "step_wake": {
       "hypnotist": "Hypnotist, open your eyes and choose who to hypnotize.",
       "mafia": "Mafia, open your eyes and choose your victim.",
-      "deceiver": "Framer, open your eyes and choose who to frame.",
+      "deceiver": "Deceiver, open your eyes and choose who to frame.",
       "sniper": "Sniper, open your eyes. Will you shoot tonight?",
       "avenger": "Avenger, open your eyes. Will you strike tonight?",
-      "guard": "Guard, open your eyes and choose who to protect.",
-      "doctor": "Doctor, open your eyes and choose who to save.",
+      "guard": "Guardian, open your eyes and choose who to protect.",
+      "doctor": "Nurse, open your eyes and choose who to save.",
       "witch": "Witch, open your eyes. Will you use a potion?",
       "detective": "Detective, open your eyes and choose who to investigate.",
       "spy": "Spy, open your eyes and choose who to watch.",
@@ -964,11 +964,11 @@
     "step_sleep": {
       "hypnotist": "Hypnotist, close your eyes.",
       "mafia": "Mafia, close your eyes.",
-      "deceiver": "Framer, close your eyes.",
+      "deceiver": "Deceiver, close your eyes.",
       "sniper": "Sniper, close your eyes.",
       "avenger": "Avenger, close your eyes.",
-      "guard": "Guard, close your eyes.",
-      "doctor": "Doctor, close your eyes.",
+      "guard": "Guardian, close your eyes.",
+      "doctor": "Nurse, close your eyes.",
       "witch": "Witch, close your eyes.",
       "detective": "Detective, close your eyes.",
       "spy": "Spy, close your eyes.",
