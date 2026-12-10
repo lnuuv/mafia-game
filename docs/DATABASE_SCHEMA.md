@@ -1,13 +1,13 @@
 # Database schema
 
-The migration is in `supabase/migrations/20261207000001_init.sql`. Every table has **Row Level Security enabled**, with a single policy that allows access only to the game server (`private.is_server()`). Browsers never read tables directly; they talk to the Next.js API.
+The schema is in `supabase/migrations/20261207000001_init.sql`; later files in that folder harden it (quotas, cleanup, privileges). Every table has **Row Level Security enabled**, with a single policy that allows access only to the game server (`private.is_server()`). Browsers never read tables directly; they talk to the Next.js API.
 
 ## Server authentication
 
 | Object | Purpose |
 |---|---|
 | `private.server_keys` | One row with the SHA-256 hash of `MAFIA_SERVER_KEY`. |
-| `private.is_server()` | `true` when the request is made as `service_role`, or when the `x-mafia-server-key` header hashes to the stored value. |
+| `private.is_server()` | `true` when the request is made as `service_role` (read from the `role` setting, because `current_user` inside this SECURITY DEFINER function is always its owner), or when the `x-mafia-server-key` header hashes to the stored value. |
 
 The API sends the key as a header together with the project's publishable key, so the deployment does not need the service-role key. Rotating the key means one `insert … on conflict do update`; see [DEPLOYMENT](DEPLOYMENT.md).
 
@@ -41,7 +41,7 @@ The API sends the key as a header together with the project's publishable key, s
 | `commit_game_state(game_id, expected_version, state, events, …)` | Optimistic commit. Returns the new version, or `null` on conflict. Projects events into the history tables. |
 | `private.project_events(game_id, events)` | Maps engine events to `player_actions`, `votes`, `accusations`, `game_phases`, `game_players` and so on. |
 | `cleanup_expired()` | Deletes expired rooms (with cascades, at most 500 per run), old rate-limit windows and TTS cache entries. Scheduled hourly when `pg_cron` is available. |
-| `request_cleanup()` | Server-only wrapper around `cleanup_expired()`. The server calls it on about one room creation in twenty, so data never piles up if the cron job is missing. |
+| `request_cleanup()` | Server-only cleanup (at most 200 expired rooms per call) that runs with the caller's own rights. The server calls it on about one room creation in twenty, so data never piles up if the cron job is missing. |
 | `private.enforce_audio_quota()` | Trigger on `audio_assets`: at most 40 clips and 20 MiB per room, and 300 MiB in total. |
 
 ## Retention
