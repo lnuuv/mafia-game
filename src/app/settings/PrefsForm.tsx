@@ -3,8 +3,8 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
 import { alertTurn, canVibrate, unlockAudio } from '@/client/feedback';
-import { getNative, useNativeCapabilities } from '@/client/native';
-import { say } from '@/client/narrator';
+import { say, stopNarration } from '@/client/narrator';
+import { NARRATOR_VOICES, speakingVoice } from '@/lib/narration-plan';
 import { setPrefs, usePrefs } from '@/client/prefs';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { Segmented, Toggle } from '@/components/ui';
@@ -14,13 +14,11 @@ const subscribeNothing = () => () => undefined;
 
 export function PrefsForm() {
   const t = useTranslations('prefs');
-  const tn = useTranslations('narrator');
   const locale = useLocale() as 'ar' | 'en';
   const prefs = usePrefs();
   const vibrates = useSyncExternalStore(subscribeNothing, canVibrate, () => true);
-  // Android app: the narrator uses the phone's text-to-speech voices, which may lack Arabic.
-  const caps = useNativeCapabilities();
-  const voiceMissing = caps?.tts?.[locale] === false;
+  // A voice whose lines are not recorded in this language yet is replaced by one that is.
+  const speaking = speakingVoice(locale, prefs.voice);
 
   return (
     <div className="space-y-4">
@@ -61,26 +59,32 @@ export function PrefsForm() {
             label={t('voice')}
             value={prefs.voice}
             onChange={(v) => setPrefs({ voice: v })}
-            options={(['auto', 'browser', 'server'] as const).map((v) => ({ value: v, label: t(`voiceOptions.${v}`) }))}
+            options={NARRATOR_VOICES.map((v) => ({ value: v, label: t(`voiceOptions.${v}`) }))}
           />
+          {speaking && speaking !== prefs.voice && (
+            <p role="status" className="mt-1 text-xs text-gold-light">
+              {t('voiceNotReady', { name: t(`voiceOptions.${speaking}`) })}
+            </p>
+          )}
+          {speaking && (
+            <p className="mt-1 text-xs text-muted">
+              {t.rich('voiceCredit', {
+                link: (chunks) => (
+                  <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" className="underline">
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          )}
         </div>
-        {voiceMissing && (
-          <div role="status" className="space-y-2 rounded-xl border border-gold/30 bg-night/60 p-3 text-sm">
-            <p className="text-muted">{t('voiceMissing')}</p>
-            {caps?.installVoice && (
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => void getNative()?.installVoice().catch(() => undefined)}>
-                {t('installVoice')}
-              </button>
-            )}
-          </div>
-        )}
         <button
           type="button"
           className="btn btn-outline btn-sm"
-          disabled={prefs.muted}
+          disabled={prefs.muted || !speaking}
           onClick={() => {
             unlockAudio();
-            void say(null, tn('night_start'), { code: '', lang: locale, clips: [], useCustomClips: false });
+            void say({ key: 'night_start' }, { code: '', lang: locale, clips: [], useCustomClips: false, generation: stopNarration() });
           }}
         >
           <VolumeIcon /> {t('testNarrator')}

@@ -34,7 +34,7 @@ A multiplayer **Mafia** party game for phones: four ways to play, fifteen roles 
   - Secret or public voting.
   - Tie rules: re-vote, new defense, no elimination, random, or the moderator decides.
 - **Narrator and alerts**
-  - Uploaded custom clips, then optional server text-to-speech, then the device's own voice.
+  - Uploaded custom clips, otherwise a recorded narrator (three voices to choose from) that says player names.
   - Subtitles, mute and volume controls.
   - Vibration alerts that fall back to a sound or a screen flash.
 - **Joining rooms**

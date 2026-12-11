@@ -1017,10 +1017,12 @@
     "narratorHereHint": "Automatic: the narrator speaks on the director, moderator, shared phone or host device only, so voices don't overlap.",
     "voice": "Narrator voice",
     "voiceOptions": {
-      "auto": "Best available",
-      "browser": "Device voice",
-      "server": "Online voice (if configured)"
+      "george": "George",
+      "brian": "Brian",
+      "daniel": "Daniel"
     },
+    "voiceNotReady": "This voice isn't ready in this language yet, so {name} speaks instead.",
+    "voiceCredit": "Narrator voices by <link>ElevenLabs</link>.",
     "vibration": "Vibration",
     "alertSound": "Alert sound",
     "flash": "Screen flash",
@@ -1029,9 +1031,7 @@
     "testVibration": "Test vibration",
     "noVibration": "This device cannot vibrate — a sound and a flash will be used instead.",
     "reducedMotion": "Reduce animations",
-    "keepAwake": "Keep the screen on during games",
-    "voiceMissing": "No voice for this language is installed on this phone, so the narrator stays silent. Install one from the phone’s text-to-speech settings.",
-    "installVoice": "Install a voice"
+    "keepAwake": "Keep the screen on during games"
   },
   "guide": {
     "title": "How to play",
@@ -1099,7 +1099,7 @@
     "UNSUPPORTED_FILE": "This audio format is not supported.",
     "AUDIO_QUOTA": "This room has reached its limit for narrator clips (40 clips, 20 MB). Delete some first.",
     "STORAGE_FULL": "Storage is full right now. Try again later.",
-    "TTS_UNAVAILABLE": "The online voice is not available.",
+    "TTS_UNAVAILABLE": "The narrator voice is not available right now.",
     "INVALID_PHASE": "That is not possible in this phase.",
     "NOT_ALLOWED": "That is not allowed.",
     "INVALID_TARGET": "You cannot choose that player.",

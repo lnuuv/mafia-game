@@ -9,7 +9,7 @@
 | 5 | Server and API: rooms, invitations (QR, link, code), join, rejoin, sessions, room and game commands, lazy timers, realtime ping, audio uploads, optional TTS, health | ✅ |
 | 6 | UI: home, create, join (QR scanner), invitation page, lobby (invite, players, settings, balance, clips), the game screens for all four modes, moderator dashboard, guide with role pages, device settings, error pages | ✅ |
 | 7 | i18n: complete Arabic (default, RTL) and English, with a key-parity test | ✅ |
-| 8 | Narrator (clips, TTS, device voice), alerts (vibration, sound, flash), wake lock, PWA manifest and service worker | ✅ |
+| 8 | Narrator (uploaded clips, recorded voices with player names), alerts (vibration, sound, flash), wake lock, PWA manifest and service worker | ✅ |
 | 9 | Quality: lint, type check, unit tests, an end-to-end smoke test, and manual browser checks of every mode | ✅ |
 | 10 | Docs, GitHub repository, Vercel deployment | ✅ |
 

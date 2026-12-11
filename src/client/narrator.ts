@@ -5,7 +5,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { NarrationCue } from '@/engine/types';
 import type { RoomView } from '@/lib/room-types';
 import { clipKeysForCue } from '@/lib/narration-keys';
-import { getPrefs } from './prefs';
+import { planCue, recordedClipUrls, speakingVoice, type NarratorVoice, type Segment } from '@/lib/narration-plan';
+import { audioContext } from './feedback';
+import { getPrefs, usePrefs } from './prefs';
 
 export interface ClipMeta {
   id: string;
@@ -41,25 +43,31 @@ export function cueText(t: Translate, cue: NarrationCue, names: Record<string, s
   }
 }
 
-const ttsCache = new Map<string, string>();
-let serverTtsAvailable: boolean | null = null;
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
-async function checkServerTts(): Promise<boolean> {
-  if (serverTtsAvailable !== null) return serverTtsAvailable;
-  try {
-    const res = await fetch('/api/tts', { cache: 'no-store' });
-    serverTtsAvailable = res.ok && ((await res.json()) as { available: boolean }).available;
-  } catch {
-    serverTtsAvailable = false;
-  }
-  return serverTtsAvailable;
+/** Bumped whenever narration is interrupted; playback started under an older value stops. */
+let generation = 0;
+const playing = new Set<{ stop(): void }>();
+
+/** Stops whatever the narrator is saying. */
+export function stopNarration(): number {
+  generation++;
+  for (const p of playing) p.stop();
+  playing.clear();
+  return generation;
 }
 
-function playUrl(url: string, volume: number): Promise<void> {
+/** Plays an audio file with an <audio> element (uploaded clips, and where Web Audio is missing). */
+function playElement(url: string, volume: number): Promise<void> {
   return new Promise((resolve) => {
     const audio = new Audio(url);
-    audio.volume = Math.max(0, Math.min(1, volume));
-    const done = () => resolve();
+    audio.volume = clamp01(volume);
+    const handle = { stop: () => { audio.pause(); done(); } };
+    const done = () => {
+      playing.delete(handle);
+      resolve();
+    };
+    playing.add(handle);
     audio.onended = done;
     audio.onerror = done;
     audio.play().catch(done);
@@ -68,47 +76,100 @@ function playUrl(url: string, volume: number): Promise<void> {
   });
 }
 
-function pickVoice(lang: 'ar' | 'en'): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices();
-  return voices.find((v) => v.lang.toLowerCase().startsWith(lang) && /natural|neural|premium|enhanced/i.test(v.name)) ?? voices.find((v) => v.lang.toLowerCase().startsWith(lang)) ?? null;
-}
-
-function speakBrowser(text: string, lang: 'ar' | 'en', volume: number): Promise<boolean> {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return Promise.resolve(false);
-  return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === 'ar' ? 'ar-SA' : 'en-US';
-    const voice = pickVoice(lang);
-    if (voice) u.voice = voice;
-    u.rate = 0.92;
-    u.pitch = 0.85;
-    u.volume = volume;
-    u.onend = () => resolve(true);
-    u.onerror = () => resolve(false);
-    window.speechSynthesis.speak(u);
-    window.setTimeout(() => resolve(true), Math.max(4000, text.length * 120));
-  });
-}
-
-async function speakServer(code: string, text: string, lang: 'ar' | 'en', volume: number): Promise<boolean> {
-  const key = `${lang}|${text}`;
-  let url = ttsCache.get(key);
-  if (!url) {
+/**
+ * Plays recordings back to back without gaps, so a name sounds like part of
+ * its sentence. Uses the page's Web Audio context, which the first tap unlocks
+ * (see unlockAudio), and falls back to <audio> elements.
+ */
+async function playParts(parts: ArrayBuffer[], volume: number, gen: number): Promise<void> {
+  const ac = audioContext();
+  if (ac) {
     try {
-      const res = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, text, language: lang }),
+      const buffers = await Promise.all(parts.map((p) => ac.decodeAudioData(p.slice(0))));
+      if (gen !== generation) return;
+      const gain = ac.createGain();
+      gain.gain.value = clamp01(volume);
+      gain.connect(ac.destination);
+      const sources = buffers.map((b) => {
+        const src = ac.createBufferSource();
+        src.buffer = b;
+        src.connect(gain);
+        return src;
       });
-      if (!res.ok) return false;
-      url = URL.createObjectURL(await res.blob());
-      ttsCache.set(key, url);
+      await new Promise<void>((resolve) => {
+        let at = ac.currentTime + 0.05;
+        const handle = {
+          stop: () => {
+            for (const src of sources) {
+              try {
+                src.stop();
+              } catch {
+                /* not started */
+              }
+            }
+            finish();
+          },
+        };
+        const finish = () => {
+          playing.delete(handle);
+          window.clearTimeout(timer);
+          resolve();
+        };
+        playing.add(handle);
+        for (const src of sources) {
+          src.start(at);
+          at += src.buffer!.duration;
+        }
+        sources[sources.length - 1].onended = finish;
+        // Also moves on if the context never starts (no tap yet).
+        const timer = window.setTimeout(finish, (at - ac.currentTime) * 1000 + 500);
+      });
+      return;
     } catch {
-      return false;
+      /* cannot decode here: use <audio> */
     }
   }
-  await playUrl(url, volume);
-  return true;
+  for (const part of parts) {
+    if (gen !== generation) return;
+    const url = URL.createObjectURL(new Blob([part], { type: 'audio/mpeg' }));
+    await playElement(url, volume);
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function fetchBytes(url: string): Promise<ArrayBuffer | null> {
+  try {
+    const res = await fetch(url);
+    return res.ok ? await res.arrayBuffer() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Recorded names, fetched once per player, voice and language. Failed lookups are retried after a minute. */
+const nameVoices = new Map<string, Promise<ArrayBuffer | null>>();
+
+export function nameVoice(code: string, playerId: string, name: string, lang: 'ar' | 'en', voice: NarratorVoice): Promise<ArrayBuffer | null> {
+  const key = `${code}|${playerId}|${lang}|${voice}|${name}`;
+  let bytes = nameVoices.get(key);
+  if (!bytes) {
+    bytes = fetchBytes(`/api/rooms/${code}/voice/${playerId}?lang=${lang}&voice=${voice}`);
+    nameVoices.set(key, bytes);
+    void bytes.then((b) => {
+      if (!b) window.setTimeout(() => nameVoices.delete(key), 60_000);
+    });
+  }
+  return bytes;
+}
+
+/** Downloads every recorded line once, so the service worker has them before they are needed. */
+const warmed = new Set<string>();
+export function warmRecordedClips(lang: 'ar' | 'en', voice: NarratorVoice): void {
+  if (warmed.has(`${lang}|${voice}`)) return;
+  warmed.add(`${lang}|${voice}`);
+  void (async () => {
+    for (const url of recordedClipUrls(lang, voice)) await fetch(url).catch(() => undefined);
+  })();
 }
 
 export interface SayOptions {
@@ -116,31 +177,51 @@ export interface SayOptions {
   lang: 'ar' | 'en';
   clips: ClipMeta[];
   useCustomClips: boolean;
+  /** Speak player names (the room setting). */
+  includeNames?: boolean;
+  /** Player id → display name, for the recorded names. */
+  names?: Record<string, string>;
+  /** From stopNarration(): lines queued before a later interruption are skipped. */
+  generation?: number;
 }
 
-/** Plays one line: custom clip → server voice → device voice. */
-export async function say(cue: NarrationCue | null, text: string, opts: SayOptions): Promise<void> {
+async function loadSegments(segments: Segment[], opts: SayOptions, voice: NarratorVoice): Promise<ArrayBuffer[] | null> {
+  const parts = await Promise.all(
+    segments.map((seg) =>
+      seg.kind === 'clip'
+        ? fetchBytes(seg.url)
+        : opts.code
+          ? nameVoice(opts.code, seg.playerId, opts.names?.[seg.playerId] ?? '', opts.lang, voice)
+          : Promise.resolve(null),
+    ),
+  );
+  return parts.every((p): p is ArrayBuffer => p !== null) ? parts : null;
+}
+
+/**
+ * Plays one line: the room's uploaded clip if there is one, otherwise the
+ * recorded narrator in the chosen voice. A line without a recording is only
+ * shown as a subtitle.
+ */
+export async function say(cue: NarrationCue, opts: SayOptions): Promise<void> {
   const prefs = getPrefs();
-  if (prefs.muted) return;
-  const volume = prefs.volume;
-  if (cue && opts.useCustomClips && opts.clips.length) {
+  const gen = opts.generation ?? generation;
+  if (prefs.muted || gen !== generation) return;
+  if (opts.useCustomClips && opts.clips.length) {
     for (const key of clipKeysForCue(cue)) {
       const clip = opts.clips.find((c) => c.eventKey === key && c.language === opts.lang) ?? opts.clips.find((c) => c.eventKey === key && c.language === 'any');
       if (clip) {
-        await playUrl(`/api/rooms/${opts.code}/audio/${clip.id}`, volume);
+        await playElement(`/api/rooms/${opts.code}/audio/${clip.id}`, prefs.volume);
         return;
       }
     }
   }
-  const wantServer = prefs.voice === 'server' || (prefs.voice === 'auto' && (opts.lang === 'ar' ? !hasBrowserVoice('ar') : false));
-  if (wantServer && (await checkServerTts()) && (await speakServer(opts.code, text, opts.lang, volume))) return;
-  const ok = await speakBrowser(text, opts.lang, volume);
-  if (!ok && prefs.voice !== 'server' && (await checkServerTts())) await speakServer(opts.code, text, opts.lang, volume);
-}
-
-function hasBrowserVoice(lang: 'ar' | 'en'): boolean {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
-  return pickVoice(lang) !== null;
+  const voice = speakingVoice(opts.lang, prefs.voice);
+  const plan = voice && planCue(cue, opts.includeNames ?? false, opts.lang, voice);
+  if (!voice || !plan) return;
+  // A name that cannot be fetched: say the line without names (the subtitle still shows them).
+  const parts = (await loadSegments(plan.segments, opts, voice)) ?? (plan.fallback ? await loadSegments(plan.fallback, opts, voice) : null);
+  if (parts && gen === generation) await playParts(parts, prefs.volume, gen);
 }
 
 /** Decides whether this device should speak (avoids several phones talking at once). */
@@ -163,11 +244,31 @@ export function useNarrator(view: RoomView | null, code: string): string[] {
   const lastSeq = useRef<string | null>(null);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const [clips, setClips] = useState<ClipMeta[]>([]);
+  const voice = speakingVoice(locale, usePrefs().voice);
 
   const narration = view?.game?.public.narration;
   const gameId = view?.game?.public.gameId;
   const rules = view?.game?.public.rules;
   const status = view?.room.status;
+
+  // Recorded names and lines are fetched as soon as players are known (lobby
+  // included), so the narrator never waits for them during the game.
+  const audioRules = view ? (view.game?.public.rules ?? view.room.settings.audio) : null;
+  const narratorOn = Boolean(audioRules?.narratorEnabled);
+  const namesOn = Boolean(audioRules?.includeNames);
+  const narrateHere = view ? shouldNarrateHere(view) : false;
+  const playersKey = JSON.stringify(
+    (view?.members ?? []).filter((m) => m.kind === 'player' || m.kind === 'local').map((m) => [m.id, m.name]),
+  );
+  useEffect(() => {
+    if (!narratorOn || !narrateHere || !voice) return;
+    warmRecordedClips(locale, voice);
+    if (!namesOn) return;
+    const players = JSON.parse(playersKey) as [string, string][];
+    void (async () => {
+      for (const [id, name] of players) await nameVoice(code, id, name, locale, voice);
+    })();
+  }, [narratorOn, namesOn, narrateHere, playersKey, locale, code, voice]);
 
   // Custom clip list (refreshed whenever a game starts).
   useEffect(() => {
@@ -197,12 +298,17 @@ export function useNarrator(view: RoomView | null, code: string): string[] {
     const texts = narration.cues.map((c) => cueText(t, c, names, includeNames, locale));
     setLines(texts);
     if (!view.game!.public.rules.narratorEnabled || !shouldNarrateHere(view)) return;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-    const opts: SayOptions = { code, lang: locale, clips, useCustomClips: view.game!.public.rules.useCustomClips };
-    queue.current = narration.cues.reduce(
-      (p, c, i) => p.then(() => say(c, texts[i], opts)),
-      Promise.resolve(),
-    );
+    // New lines interrupt whatever is still being said.
+    const opts: SayOptions = {
+      code,
+      lang: locale,
+      clips,
+      useCustomClips: view.game!.public.rules.useCustomClips,
+      includeNames,
+      names,
+      generation: stopNarration(),
+    };
+    queue.current = narration.cues.reduce((p, c) => p.then(() => say(c, opts)), Promise.resolve());
   }, [view, narration, gameId, status, t, locale, code, clips]);
 
   return lines;

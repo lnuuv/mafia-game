@@ -15,7 +15,7 @@ Next.js route handlers (src/app/api) ──► src/server ──► Supabase Pos
 | Layer | Path | Responsibility |
 |---|---|---|
 | Engine | `src/engine` | Pure game logic: settings, presets, balance, distribution, phases, night resolution, voting, wins and **views**. No I/O, deterministic with an injected RNG and clock. |
-| Server | `src/server` | Sessions, rooms, invitations, rate limits, persistence, realtime signalling, audio and TTS. Server-only (`import 'server-only'`). |
+| Server | `src/server` | Sessions, rooms, invitations, rate limits, persistence, realtime signalling, uploaded clips and recorded player names. Server-only (`import 'server-only'`). |
 | API | `src/app/api` | Thin route handlers: validate input with zod (`src/lib/schemas.ts`), call the server layer, return JSON. |
 | Client state | `src/client` | `useRoom` (sync), realtime subscription, preferences, narrator, haptics and sound. |
 | UI | `src/components`, `src/app` | Screens for every mode and phase, the lobby, the guide and settings. |
@@ -56,9 +56,15 @@ buildView(state, actor) → GameView   // { viewer, permissions, public, me, hol
 
 The narrator plays cues from `public.narration` on controller devices only (by default): the shared phone, the director, the moderator, or the Mode 3 host.
 
-For each cue the narrator tries these sources in order:
-1. A custom uploaded clip.
-2. Server TTS, if configured.
-3. Browser `speechSynthesis`.
+For each cue the narrator plays a custom clip uploaded by the host if there is one, otherwise the recorded narrator voice (`src/lib/narration-plan.ts`). There is no device text-to-speech: a line without a recording is only shown as a subtitle.
 
 The texts come from `messages/*.json` (`narrator.*`).
+
+### Recorded narrator voice
+
+- **Voices:** George, Brian and Daniel (`src/lib/narrator-voice.json`); each device picks one in Settings. Where the chosen voice is not recorded in the game's language yet, George speaks instead.
+- **Fixed lines** are MP3 recordings shipped with the site in `public/assets/audio/narrator/<voice>/<lang>/`, listed in `src/lib/narration-clips.json`. `scripts/generate-narration.mjs` records them with ElevenLabs and only re-records lines whose text, voice or settings changed. Lines with a player name are recorded in two parts around the name (`deaths#pre`, `vote_eliminated#post`); `src/lib/narration-lines.mjs` decides the parts for both the script and the app.
+- **Player names** are recorded by the server, once per name, voice and language, in the same voice and settings (`src/lib/narrator-voice.json`), and kept in `tts_cache` for a year after their last use (`GET /api/rooms/<code>/voice/<memberId>?lang=&voice=`). The narrating device fetches every player's name as soon as the player is in the lobby, so nothing waits during the game.
+- A line with names plays as part + name + part, back to back through Web Audio so there is no gap around the name. If a name cannot be fetched, the nameless version of the line plays instead; the subtitle still shows the name.
+- The service worker caches the recordings (`/assets/`), and the narrating device downloads them once in the background.
+- After editing a `narrator.*` message, run the script again; a test fails while a shipped recording no longer matches its text. It checks the month's remaining ElevenLabs credits first (`--dry-run` shows the cost; `--voices` and `--only` record part of it).

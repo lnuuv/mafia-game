@@ -21,12 +21,11 @@ export function serverEnv() {
   };
 }
 
+/** ElevenLabs, which records player names in the narrator's voices. */
 export function ttsEnv() {
-  const provider = (process.env.TTS_PROVIDER || 'none').toLowerCase();
+  const provider = (process.env.TTS_PROVIDER || 'none').trim().toLowerCase();
   return {
-    provider: (['openai', 'elevenlabs', 'google'].includes(provider) ? provider : 'none') as 'none' | 'openai' | 'elevenlabs' | 'google',
-    apiKey: process.env.TTS_API_KEY || '',
-    voice: process.env.TTS_VOICE || '',
-    model: process.env.TTS_MODEL || '',
+    provider: (provider === 'elevenlabs' ? 'elevenlabs' : 'none') as 'none' | 'elevenlabs',
+    apiKey: (process.env.TTS_API_KEY || '').trim(),
   };
 }

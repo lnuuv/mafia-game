@@ -1,0 +1,13 @@
+{
+  "provider": "elevenlabs",
+  "modelId": "eleven_multilingual_v2",
+  "outputFormat": "mp3_44100_64",
+  "voiceSettings": { "stability": 0.6, "similarity_boost": 0.8, "style": 0.1, "use_speaker_boost": true },
+  "nameContext": { "ar": "فقدنا الليلة الماضية", "en": "Last night we lost" },
+  "defaultVoice": "george",
+  "voices": {
+    "george": { "id": "JBFqnCBsd6RMkjVDRZzb", "name": "George" },
+    "brian": { "id": "nPczCjzI2devNBz1zQrb", "name": "Brian" },
+    "daniel": { "id": "onwK4e9ZLuTAKqWW03F9", "name": "Daniel" }
+  }
+}

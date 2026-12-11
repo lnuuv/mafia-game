@@ -6,7 +6,7 @@
  * every helper here returns null or does nothing, so the website works as before.
  *
  * The bridge also polyfills web APIs that Android's WebView lacks
- * (speechSynthesis, navigator.share, vibrate, wakeLock), so existing code keeps
+ * (navigator.share, vibrate, wakeLock), so existing code keeps
  * using those standard APIs; this module covers what has no web equivalent:
  * the native QR scanner, the hardware back button and app lifecycle events.
  * See docs/ANDROID_ARCHITECTURE.md and android/app/src/main/assets/bridge.js.
@@ -15,13 +15,10 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 export interface NativeCapabilities {
-  /** Whether a text-to-speech voice is installed for each game language. */
-  tts?: Partial<Record<'ar' | 'en', boolean>>;
   scanner?: boolean;
   vibrate?: boolean;
   share?: boolean;
   keepAwake?: boolean;
-  installVoice?: boolean;
 }
 
 export type NativeEvent = 'capabilities' | 'resume' | 'pause' | 'network';
@@ -34,7 +31,6 @@ export interface MafiaNativeApi {
   on(event: NativeEvent, cb: (data: unknown) => void): () => void;
   /** Resolves with the scanned text, or null if the player closed the scanner. */
   scanQr(): Promise<string | null>;
-  installVoice(): Promise<unknown>;
   /** Newest handler runs first; return true when the press was handled. */
   onBack(handler: () => boolean): () => void;
   setBackManaged(managed: boolean): void;

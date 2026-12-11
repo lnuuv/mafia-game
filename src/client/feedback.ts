@@ -5,6 +5,11 @@ import { getPrefs } from './prefs';
 
 let audioCtx: AudioContext | null = null;
 
+/** The page's shared audio context (resumed when possible), or null where unsupported. */
+export function audioContext(): AudioContext | null {
+  return ctx();
+}
+
 function ctx(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   try {
@@ -16,18 +21,9 @@ function ctx(): AudioContext | null {
   }
 }
 
-/** Unlocks audio playback; must be called from a user gesture on iOS. */
+/** Unlocks audio playback (the narrator plays through the same context); must be called from a user gesture on iOS. */
 export function unlockAudio(): void {
   ctx();
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try {
-      const u = new SpeechSynthesisUtterance(' ');
-      u.volume = 0;
-      window.speechSynthesis.speak(u);
-    } catch {
-      /* ignore */
-    }
-  }
 }
 
 /** Short two-tone chime (fallback for devices without vibration). */

@@ -1,13 +1,15 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { DEFAULT_NARRATOR_VOICE, isNarratorVoice, type NarratorVoice } from '@/lib/narration-plan';
 
 /** Per-device preferences (never sent to the server). */
 export interface Prefs {
   volume: number;
   muted: boolean;
   narratorHere: 'auto' | 'on' | 'off';
-  voice: 'auto' | 'browser' | 'server';
+  /** Which recorded narrator speaks. */
+  voice: NarratorVoice;
   vibration: boolean;
   alertSound: boolean;
   flash: boolean;
@@ -20,7 +22,7 @@ const DEFAULTS: Prefs = {
   volume: 0.85,
   muted: false,
   narratorHere: 'auto',
-  voice: 'auto',
+  voice: DEFAULT_NARRATOR_VOICE,
   vibration: true,
   alertSound: true,
   flash: true,
@@ -36,6 +38,8 @@ function read(): Prefs {
   if (typeof window === 'undefined') return DEFAULTS;
   try {
     cache = { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Prefs>) };
+    // Older versions stored 'auto' | 'browser' | 'server' here.
+    if (!isNarratorVoice(cache.voice)) cache.voice = DEFAULT_NARRATOR_VOICE;
   } catch {
     cache = { ...DEFAULTS };
   }

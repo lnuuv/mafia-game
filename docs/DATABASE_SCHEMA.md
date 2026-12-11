@@ -29,7 +29,7 @@ The API sends the key as a header together with the project's publishable key, s
 | `game_events` | `game_id`, `seq`, `type`, `visibility`, `payload` | Append-only engine event log. |
 | `admin_audit_log` | `room_id`, `game_id`, `member_id`, `action`, `details` | Moderator interventions (`MOD_*`) and forced game ends. |
 | `audio_assets` | `room_id`, `event_key`, `language`, `mime_type`, `byte_size` (≤ 1 MiB), `data` (bytea) | Custom narrator clips. The file type is checked by magic bytes on upload. |
-| `tts_cache` | `key` (sha256), audio bytes | Optional server TTS cache. |
+| `tts_cache` | `key` (sha256), `kind` (`name`), audio bytes, `byte_size`, `last_used_at` | Recorded player names for the narrator, kept a year after their last use. At most 64 MiB in total (`private.enforce_tts_quota`). |
 | `rate_limits` | `key`, `window_start`, `count` | Fixed-window counters. |
 
 ## Functions
@@ -40,7 +40,7 @@ The API sends the key as a header together with the project's publishable key, s
 | `create_game(room_id, expected_room_version, …)` | Creates the game, its players and its first events, then points the room at the game, all in one transaction. |
 | `commit_game_state(game_id, expected_version, state, events, …)` | Optimistic commit. Returns the new version, or `null` on conflict. Projects events into the history tables. |
 | `private.project_events(game_id, events)` | Maps engine events to `player_actions`, `votes`, `accusations`, `game_phases`, `game_players` and so on. |
-| `cleanup_expired()` | Deletes expired rooms (with cascades, at most 500 per run), old rate-limit windows and TTS cache entries. Scheduled hourly when `pg_cron` is available. |
+| `cleanup_expired()` | Deletes expired rooms (with cascades, at most 500 per run), old rate-limit windows and recorded names unused for a year. Scheduled hourly when `pg_cron` is available. |
 | `request_cleanup()` | Server-only cleanup (at most 200 expired rooms per call) that runs with the caller's own rights. The server calls it on about one room creation in twenty, so data never piles up if the cron job is missing. |
 | `private.enforce_audio_quota()` | Trigger on `audio_assets`: at most 40 clips and 20 MiB per room, and 300 MiB in total. |
 

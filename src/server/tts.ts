@@ -1,74 +1,100 @@
 import 'server-only';
+import type { NarratorVoice } from '@/lib/narration-plan';
+import voiceConfig from '@/lib/narrator-voice.json';
 import { sha256Hex } from './crypto';
-import { db, fromBytea, toBytea } from './db';
+import { db, dbFail, fromBytea, toBytea } from './db';
 import { ttsEnv } from './env';
 import { ApiError } from './errors';
 
 /**
- * Optional server-side text-to-speech. Browsers use the Web Speech API by
- * default; this provider is used only when configured (TTS_PROVIDER) and
- * results are cached so each line is synthesised once.
+ * Player names spoken by the narrator.
+ *
+ * Every other narrator line is a recording shipped with the site (see
+ * scripts/generate-narration.mjs). Only names change from game to game, so each
+ * name is recorded once per narrator voice and language, with the same voice
+ * and settings as those recordings, and kept in `tts_cache` for later games.
+ * There is deliberately no endpoint that speaks arbitrary text, so nobody can
+ * spend the ElevenLabs allowance on anything but player names.
  */
+
+/** New names per day and per 30 days, to stay inside the free monthly allowance. */
+export const NEW_NAMES_PER_DAY = 150;
+export const NEW_NAMES_PER_MONTH = 800;
+
 export function ttsAvailable(): boolean {
   const env = ttsEnv();
-  return env.provider !== 'none' && Boolean(env.apiKey);
+  return env.provider === 'elevenlabs' && Boolean(env.apiKey);
 }
 
-async function synthesize(text: string, language: 'ar' | 'en'): Promise<{ mime: string; data: Buffer }> {
-  const env = ttsEnv();
-  if (env.provider === 'openai') {
-    const res = await fetch('https://api.openai.com/v1/audio/speech', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: env.model || 'gpt-4o-mini-tts',
-        voice: env.voice || 'onyx',
-        input: text,
-        response_format: 'mp3',
-        instructions: 'Speak as a calm, deep, suspenseful game narrator.',
-      }),
-    });
-    if (!res.ok) throw new ApiError('TTS_UNAVAILABLE', 502, { status: res.status });
-    return { mime: 'audio/mpeg', data: Buffer.from(await res.arrayBuffer()) };
+type Language = 'ar' | 'en';
+type Audio = { mime: string; data: Buffer };
+
+async function synthesize(text: string, language: Language, voice: NarratorVoice): Promise<Audio> {
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceConfig.voices[voice].id)}?output_format=${voiceConfig.outputFormat}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'xi-api-key': ttsEnv().apiKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text,
+      model_id: voiceConfig.modelId,
+      voice_settings: voiceConfig.voiceSettings,
+      // Spoken as the end of a sentence, like "Last night we lost <name>".
+      previous_text: voiceConfig.nameContext[language],
+    }),
+  });
+  if (!res.ok) {
+    console.warn('[tts] elevenlabs failed', res.status);
+    throw new ApiError('TTS_UNAVAILABLE', 502, { status: res.status });
   }
-  if (env.provider === 'elevenlabs') {
-    const voice = env.voice || 'pNInz6obpgDQGcFmaJgB';
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_128`, {
-      method: 'POST',
-      headers: { 'xi-api-key': env.apiKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, model_id: env.model || 'eleven_multilingual_v2' }),
-    });
-    if (!res.ok) throw new ApiError('TTS_UNAVAILABLE', 502, { status: res.status });
-    return { mime: 'audio/mpeg', data: Buffer.from(await res.arrayBuffer()) };
-  }
-  if (env.provider === 'google') {
-    const res = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': env.apiKey },
-      body: JSON.stringify({
-        input: { text },
-        voice: { languageCode: language === 'ar' ? 'ar-XA' : 'en-US', ...(env.voice ? { name: env.voice } : {}) },
-        audioConfig: { audioEncoding: 'MP3' },
-      }),
-    });
-    if (!res.ok) throw new ApiError('TTS_UNAVAILABLE', 502, { status: res.status });
-    const json = (await res.json()) as { audioContent?: string };
-    if (!json.audioContent) throw new ApiError('TTS_UNAVAILABLE', 502);
-    return { mime: 'audio/mpeg', data: Buffer.from(json.audioContent, 'base64') };
-  }
-  throw new ApiError('TTS_UNAVAILABLE', 501);
+  return { mime: 'audio/mpeg', data: Buffer.from(await res.arrayBuffer()) };
 }
 
-export async function speak(text: string, language: 'ar' | 'en'): Promise<{ mime: string; data: Buffer }> {
-  if (!ttsAvailable()) throw new ApiError('TTS_UNAVAILABLE', 501);
-  const env = ttsEnv();
-  const key = sha256Hex([env.provider, env.model, env.voice, language, text].join('|'));
-  const cached = await db().from('tts_cache').select('mime_type, data').eq('key', key).maybeSingle();
-  if (cached.data) return { mime: cached.data.mime_type, data: fromBytea(cached.data.data as string) };
-  const audio = await synthesize(text, language);
-  await db()
+/** Cache key: the same name in the same voice and language is recorded once. */
+export function nameVoiceKey(name: string, language: Language, voice: NarratorVoice): string {
+  return sha256Hex(
+    ['name', 'elevenlabs', voiceConfig.modelId, voiceConfig.voices[voice].id, voiceConfig.outputFormat, language, name.normalize('NFC').trim()].join('|'),
+  );
+}
+
+async function countNewNames(sinceMs: number): Promise<number> {
+  const { count, error } = await db()
     .from('tts_cache')
-    .upsert({ key, provider: env.provider, mime_type: audio.mime, data: toBytea(audio.data) })
-    .then(({ error }) => error && console.warn('[tts] cache write failed', error.message));
+    .select('key', { count: 'exact', head: true })
+    .eq('kind', 'name')
+    .gte('created_at', new Date(Date.now() - sinceMs).toISOString());
+  if (error) dbFail('countNewNames', error);
+  return count ?? 0;
+}
+
+/** The recorded voice of one player name: from the cache, or recorded and stored. */
+export async function nameVoice(name: string, language: Language, voice: NarratorVoice): Promise<Audio> {
+  if (!ttsAvailable()) throw new ApiError('TTS_UNAVAILABLE', 501);
+  const key = nameVoiceKey(name, language, voice);
+
+  const cached = await db().from('tts_cache').select('mime_type, data, last_used_at').eq('key', key).maybeSingle();
+  if (cached.error) dbFail('nameVoice', cached.error);
+  if (cached.data) {
+    // Kept for a year after its last use; refresh the date at most weekly.
+    if (Date.parse(cached.data.last_used_at as string) < Date.now() - 7 * 86_400_000) {
+      await db().from('tts_cache').update({ last_used_at: new Date().toISOString() }).eq('key', key);
+    }
+    return { mime: cached.data.mime_type as string, data: fromBytea(cached.data.data as string) };
+  }
+
+  if ((await countNewNames(86_400_000)) >= NEW_NAMES_PER_DAY || (await countNewNames(30 * 86_400_000)) >= NEW_NAMES_PER_MONTH) {
+    throw new ApiError('TTS_UNAVAILABLE', 503, { reason: 'allowance' });
+  }
+
+  const audio = await synthesize(name, language, voice);
+  const { error } = await db().from('tts_cache').upsert({
+    key,
+    kind: 'name',
+    provider: 'elevenlabs',
+    mime_type: audio.mime,
+    byte_size: audio.data.length,
+    data: toBytea(audio.data),
+  });
+  // Still return the audio if it could not be stored (for example storage_full).
+  if (error) console.warn('[tts] cache write failed', error.message);
   return audio;
 }

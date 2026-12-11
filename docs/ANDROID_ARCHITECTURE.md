@@ -2,6 +2,8 @@
 
 Status: accepted · Branch: `feature/android-app`
 
+> **Update (2026-12):** the website no longer uses text-to-speech. The narrator plays recorded voices (see ARCHITECTURE.md, Narration), so the app's native TTS (`device/Narrator.kt`, the `tts.*` bridge messages and the `speechSynthesis` polyfill in `bridge.js`) is never called. It can be removed in the next APK build.
+
 ## Context (verified against the real project)
 
 | Fact | Evidence | Consequence |

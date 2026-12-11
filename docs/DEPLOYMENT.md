@@ -23,7 +23,7 @@
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | ✓ | Publishable/anon key (safe in the browser; RLS blocks direct access). |
 | `MAFIA_SERVER_KEY` | ✓* | Server-only secret (*or `SUPABASE_SERVICE_ROLE_KEY`). Also used to derive invitation and rejoin codes, so rotating it invalidates existing invites. |
 | `NEXT_PUBLIC_SITE_URL` | – | Canonical URL for links. Defaults to the request origin. |
-| `TTS_PROVIDER`, `TTS_API_KEY`, `TTS_VOICE`, `TTS_MODEL` | – | Optional server text-to-speech (`openai`, `elevenlabs` or `google`). Without it the device voice is used. |
+| `TTS_PROVIDER`, `TTS_API_KEY` | – | Records player names for the narrator: `elevenlabs` and its API key (mark it Sensitive). The voices and model come from `src/lib/narrator-voice.json`, so names match the recorded lines. Without a key, lines with names are played without the name. |
 
 ## 3. Vercel
 

@@ -22,6 +22,7 @@
 ## Input handling
 
 - Every request body is validated with zod. Names are stripped of control and invisible characters and length-limited. Request bodies are capped at 64 KiB.
+- There is no endpoint that speaks arbitrary text. The server records only names of players in the caller's room, so nobody can spend the voice allowance on anything else.
 - Uploaded audio is limited to 1 MiB. Its MIME type is detected from magic bytes, not trusted from the client.
 - Narrator clips are stored in the database, so they have quotas: 40 clips and 20 MiB per room, and 300 MiB for the whole database. The server checks the room quota, and a database trigger enforces both (`private.enforce_audio_quota`).
 - State-changing requests from other origins are rejected (`Origin` / `Sec-Fetch-Site` checks), in addition to the SameSite cookies.
@@ -39,7 +40,7 @@ These limits are enforced in Postgres, so they work across serverless instances:
 | Rejoin | 10 / 10 min / IP and 30 / 10 min / room |
 | Commands | 120 / min / session |
 | Uploads | 20 / 10 min / host, 60 / hour / IP, 150 / day / IP |
-| TTS | 60 / min |
+| Recorded names | 200 / 10 min / member; at most 150 new names a day and 800 in 30 days in total |
 
 IP addresses are hashed before they are used as keys.
 

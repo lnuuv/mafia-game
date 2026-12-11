@@ -1,0 +1,816 @@
+{
+  "modelId": "eleven_multilingual_v2",
+  "voices": {
+    "george": {
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "clips": {
+        "ar": {
+          "accusation_start": {
+            "file": "/assets/audio/narrator/george/ar/accusation_start.0a2c06c600.mp3",
+            "text": "حان وقت الاتهام. سمّوا من تشكّون به."
+          },
+          "deaths_anon": {
+            "file": "/assets/audio/narrator/george/ar/deaths_anon.724277f626.mp3",
+            "text": "أحدهم لم ينجُ من الليل."
+          },
+          "deaths#pre": {
+            "file": "/assets/audio/narrator/george/ar/deaths_pre.466603d3bc.mp3",
+            "text": "فقدنا الليلة الماضية"
+          },
+          "defense_start_anon": {
+            "file": "/assets/audio/narrator/george/ar/defense_start_anon.a08bf3ffb0.mp3",
+            "text": "يمكن للمتهمين الآن الدفاع عن أنفسهم."
+          },
+          "defense_start#post": {
+            "file": "/assets/audio/narrator/george/ar/defense_start_post.5d10e0dfc7.mp3",
+            "text": "قدّم دفاعك."
+          },
+          "discussion_start": {
+            "file": "/assets/audio/narrator/george/ar/discussion_start.2533bb0a53.mp3",
+            "text": "تناقشوا. من منكم يكذب؟"
+          },
+          "game_over.aborted": {
+            "file": "/assets/audio/narrator/george/ar/game_over-aborted.019d3cdff7.mp3",
+            "text": "انتهت اللعبة."
+          },
+          "game_over.draw": {
+            "file": "/assets/audio/narrator/george/ar/game_over-draw.1a98e6610d.mp3",
+            "text": "لم يبقَ أحد. إنه تعادل."
+          },
+          "game_over.jester": {
+            "file": "/assets/audio/narrator/george/ar/game_over-jester.73c9e8ea0f.mp3",
+            "text": "المهرّجة خدعتكم جميعًا!"
+          },
+          "game_over.lovers": {
+            "file": "/assets/audio/narrator/george/ar/game_over-lovers.f534b7faa1.mp3",
+            "text": "الحب ينتصر. فاز العاشقان."
+          },
+          "game_over.mafia": {
+            "file": "/assets/audio/narrator/george/ar/game_over-mafia.1d25815f5a.mp3",
+            "text": "سيطرت المافيا على المدينة."
+          },
+          "game_over.town": {
+            "file": "/assets/audio/narrator/george/ar/game_over-town.be2cab76bf.mp3",
+            "text": "فازت المدينة! هُزمت المافيا."
+          },
+          "game_start": {
+            "file": "/assets/audio/narrator/george/ar/game_start.f967c059dc.mp3",
+            "text": "مرحبًا بكم في المدينة. تبدأ اللعبة الآن."
+          },
+          "morning": {
+            "file": "/assets/audio/narrator/george/ar/morning.f35400f693.mp3",
+            "text": "أشرقت الشمس. افتحوا أعينكم جميعًا."
+          },
+          "night_start": {
+            "file": "/assets/audio/narrator/george/ar/night_start.81816772ec.mp3",
+            "text": "حلّ الليل على المدينة. أغمضوا أعينكم جميعًا."
+          },
+          "no_deaths": {
+            "file": "/assets/audio/narrator/george/ar/no_deaths.3b200e889e.mp3",
+            "text": "ليلة هادئة. لم يمت أحد."
+          },
+          "pass_phone_anon": {
+            "file": "/assets/audio/narrator/george/ar/pass_phone_anon.87e2aeb233.mp3",
+            "text": "مرّروا الهاتف إلى اللاعب التالي."
+          },
+          "pass_phone#pre": {
+            "file": "/assets/audio/narrator/george/ar/pass_phone_pre.08228e1998.mp3",
+            "text": "مرّروا الهاتف إلى"
+          },
+          "paused": {
+            "file": "/assets/audio/narrator/george/ar/paused.e5d37c617b.mp3",
+            "text": "اللعبة متوقفة مؤقتًا."
+          },
+          "resumed": {
+            "file": "/assets/audio/narrator/george/ar/resumed.f03e888913.mp3",
+            "text": "تستأنف اللعبة."
+          },
+          "revote": {
+            "file": "/assets/audio/narrator/george/ar/revote.5338411cfa.mp3",
+            "text": "صوّتوا من جديد."
+          },
+          "role_reveal": {
+            "file": "/assets/audio/narrator/george/ar/role_reveal.480070cc5b.mp3",
+            "text": "لينظر كل واحد منكم إلى بطاقته بسرية."
+          },
+          "step_sleep.all": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-all.27a1d55a93.mp3",
+            "text": "أغمضوا أعينكم."
+          },
+          "step_sleep.avenger": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-avenger.4213403f4f.mp3",
+            "text": "أيها المنتقم، أغمض عينيك."
+          },
+          "step_sleep.deceiver": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-deceiver.861e292e7a.mp3",
+            "text": "أيتها المخادعة، أغمضي عينيك."
+          },
+          "step_sleep.detective": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-detective.ce8018a38b.mp3",
+            "text": "أيها المحقق، أغمض عينيك."
+          },
+          "step_sleep.doctor": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-doctor.c459f8c590.mp3",
+            "text": "أيتها الممرضة، أغمضي عينيك."
+          },
+          "step_sleep.guard": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-guard.2a8ac80d36.mp3",
+            "text": "أيها الحارس، أغمض عينيك."
+          },
+          "step_sleep.hypnotist": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-hypnotist.8ecb2d2fdd.mp3",
+            "text": "أيتها المنوّمة، أغمضي عينيك."
+          },
+          "step_sleep.mafia": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-mafia.91f2242dd1.mp3",
+            "text": "أيتها المافيا، أغمضوا أعينكم."
+          },
+          "step_sleep.sniper": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-sniper.9298e5424e.mp3",
+            "text": "أيها القناص، أغمض عينيك."
+          },
+          "step_sleep.spy": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-spy.5267f654d4.mp3",
+            "text": "أيتها الجاسوسة، أغمضي عينيك."
+          },
+          "step_sleep.witch": {
+            "file": "/assets/audio/narrator/george/ar/step_sleep-witch.6690d79565.mp3",
+            "text": "أيتها الساحرة، أغمضي عينيك."
+          },
+          "step_wake.all": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-all.fec9c68952.mp3",
+            "text": "يا أصحاب القدرات الليلية، استيقظوا ونفّذوا."
+          },
+          "step_wake.avenger": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-avenger.3564ba02ba.mp3",
+            "text": "أيها المنتقم، افتح عينيك. هل ستضرب الليلة؟"
+          },
+          "step_wake.deceiver": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-deceiver.f98e7ee91b.mp3",
+            "text": "أيتها المخادعة، افتحي عينيك واختاري من ستلفّقين له التهمة."
+          },
+          "step_wake.detective": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-detective.09c18322c9.mp3",
+            "text": "أيها المحقق، افتح عينيك واختر من ستحقق معه."
+          },
+          "step_wake.doctor": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-doctor.c009589ef1.mp3",
+            "text": "أيتها الممرضة، افتحي عينيك واختاري من ستنقذينه."
+          },
+          "step_wake.guard": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-guard.2d14f232aa.mp3",
+            "text": "أيها الحارس، افتح عينيك واختر من ستحميه."
+          },
+          "step_wake.hypnotist": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-hypnotist.cdb5183440.mp3",
+            "text": "أيتها المنوّمة، افتحي عينيك واختاري من ستنوّمينه."
+          },
+          "step_wake.mafia": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-mafia.193aed5c2e.mp3",
+            "text": "أيتها المافيا، افتحوا أعينكم واختاروا ضحيتكم."
+          },
+          "step_wake.sniper": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-sniper.1b3eaa951b.mp3",
+            "text": "أيها القناص، افتح عينيك. هل ستطلق النار الليلة؟"
+          },
+          "step_wake.spy": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-spy.63cd11aa57.mp3",
+            "text": "أيتها الجاسوسة، افتحي عينيك واختاري من ستراقبينه."
+          },
+          "step_wake.witch": {
+            "file": "/assets/audio/narrator/george/ar/step_wake-witch.0080c39f74.mp3",
+            "text": "أيتها الساحرة، افتحي عينيك. هل ستستخدمين جرعة؟"
+          },
+          "vote_eliminated_anon": {
+            "file": "/assets/audio/narrator/george/ar/vote_eliminated_anon.06ef7ed039.mp3",
+            "text": "قررت المدينة. تم إقصاء أحد اللاعبين."
+          },
+          "vote_eliminated#pre": {
+            "file": "/assets/audio/narrator/george/ar/vote_eliminated_pre.e0ee52f007.mp3",
+            "text": "قررت المدينة. تم إقصاء"
+          },
+          "vote_none": {
+            "file": "/assets/audio/narrator/george/ar/vote_none.fead325121.mp3",
+            "text": "لم تتفق المدينة. لم يُقصَ أحد."
+          },
+          "vote_tie": {
+            "file": "/assets/audio/narrator/george/ar/vote_tie.3908c51483.mp3",
+            "text": "تعادل."
+          },
+          "voting_start": {
+            "file": "/assets/audio/narrator/george/ar/voting_start.21edf043ab.mp3",
+            "text": "أدلوا بأصواتكم."
+          }
+        },
+        "en": {
+          "accusation_start": {
+            "file": "/assets/audio/narrator/george/en/accusation_start.11b15a01e7.mp3",
+            "text": "Time to accuse. Name your suspects."
+          },
+          "deaths_anon": {
+            "file": "/assets/audio/narrator/george/en/deaths_anon.8276061535.mp3",
+            "text": "Someone did not survive the night."
+          },
+          "deaths#pre": {
+            "file": "/assets/audio/narrator/george/en/deaths_pre.c6462fbf41.mp3",
+            "text": "Last night we lost"
+          },
+          "defense_start_anon": {
+            "file": "/assets/audio/narrator/george/en/defense_start_anon.a1a1bc5a91.mp3",
+            "text": "The accused may now defend themselves."
+          },
+          "defense_start#post": {
+            "file": "/assets/audio/narrator/george/en/defense_start_post.437e672bd5.mp3",
+            "text": "make your defense."
+          },
+          "discussion_start": {
+            "file": "/assets/audio/narrator/george/en/discussion_start.2bc2f8861f.mp3",
+            "text": "Discuss. Who among you is lying?"
+          },
+          "game_over.aborted": {
+            "file": "/assets/audio/narrator/george/en/game_over-aborted.7b8de9a7ee.mp3",
+            "text": "The game has ended."
+          },
+          "game_over.draw": {
+            "file": "/assets/audio/narrator/george/en/game_over-draw.db21763c1a.mp3",
+            "text": "Nobody is left. It's a draw."
+          },
+          "game_over.jester": {
+            "file": "/assets/audio/narrator/george/en/game_over-jester.d55fd95993.mp3",
+            "text": "The Jester fooled you all!"
+          },
+          "game_over.lovers": {
+            "file": "/assets/audio/narrator/george/en/game_over-lovers.ebd50679e3.mp3",
+            "text": "Love conquers all. The lovers win."
+          },
+          "game_over.mafia": {
+            "file": "/assets/audio/narrator/george/en/game_over-mafia.d3676403c0.mp3",
+            "text": "The mafia has taken over the city."
+          },
+          "game_over.town": {
+            "file": "/assets/audio/narrator/george/en/game_over-town.f1bbab5852.mp3",
+            "text": "The town wins! The mafia has been defeated."
+          },
+          "game_start": {
+            "file": "/assets/audio/narrator/george/en/game_start.7da36e9b92.mp3",
+            "text": "Welcome to the city. The game begins."
+          },
+          "morning": {
+            "file": "/assets/audio/narrator/george/en/morning.a4779dd5ea.mp3",
+            "text": "The sun rises. Everyone, open your eyes."
+          },
+          "night_start": {
+            "file": "/assets/audio/narrator/george/en/night_start.31354bc57a.mp3",
+            "text": "Night falls on the city. Everyone, close your eyes."
+          },
+          "no_deaths": {
+            "file": "/assets/audio/narrator/george/en/no_deaths.f25f7a9d5c.mp3",
+            "text": "A quiet night. Nobody died."
+          },
+          "pass_phone_anon": {
+            "file": "/assets/audio/narrator/george/en/pass_phone_anon.f405ced597.mp3",
+            "text": "Pass the phone to the next player."
+          },
+          "pass_phone#pre": {
+            "file": "/assets/audio/narrator/george/en/pass_phone_pre.94972246a2.mp3",
+            "text": "Pass the phone to"
+          },
+          "paused": {
+            "file": "/assets/audio/narrator/george/en/paused.4f7fa54433.mp3",
+            "text": "The game is paused."
+          },
+          "resumed": {
+            "file": "/assets/audio/narrator/george/en/resumed.2695bb93b3.mp3",
+            "text": "The game resumes."
+          },
+          "revote": {
+            "file": "/assets/audio/narrator/george/en/revote.8ed062396d.mp3",
+            "text": "Vote again."
+          },
+          "role_reveal": {
+            "file": "/assets/audio/narrator/george/en/role_reveal.43cd2cdca6.mp3",
+            "text": "Everyone, look at your card in secret."
+          },
+          "step_sleep.all": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-all.2575a384d9.mp3",
+            "text": "Close your eyes."
+          },
+          "step_sleep.avenger": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-avenger.c2429c852a.mp3",
+            "text": "Avenger, close your eyes."
+          },
+          "step_sleep.deceiver": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-deceiver.eb04a2ecc1.mp3",
+            "text": "Deceiver, close your eyes."
+          },
+          "step_sleep.detective": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-detective.a36e35ab5d.mp3",
+            "text": "Detective, close your eyes."
+          },
+          "step_sleep.doctor": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-doctor.6d5bafa537.mp3",
+            "text": "Nurse, close your eyes."
+          },
+          "step_sleep.guard": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-guard.bbeedaa965.mp3",
+            "text": "Guardian, close your eyes."
+          },
+          "step_sleep.hypnotist": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-hypnotist.8ad49a8e6c.mp3",
+            "text": "Hypnotist, close your eyes."
+          },
+          "step_sleep.mafia": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-mafia.ff2b8ac932.mp3",
+            "text": "Mafia, close your eyes."
+          },
+          "step_sleep.sniper": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-sniper.1fe72a706e.mp3",
+            "text": "Sniper, close your eyes."
+          },
+          "step_sleep.spy": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-spy.6739fc8058.mp3",
+            "text": "Spy, close your eyes."
+          },
+          "step_sleep.witch": {
+            "file": "/assets/audio/narrator/george/en/step_sleep-witch.33f6b14fb2.mp3",
+            "text": "Witch, close your eyes."
+          },
+          "step_wake.all": {
+            "file": "/assets/audio/narrator/george/en/step_wake-all.904282932d.mp3",
+            "text": "Those with a night ability, wake up and act."
+          },
+          "step_wake.avenger": {
+            "file": "/assets/audio/narrator/george/en/step_wake-avenger.986cd709a3.mp3",
+            "text": "Avenger, open your eyes. Will you strike tonight?"
+          },
+          "step_wake.deceiver": {
+            "file": "/assets/audio/narrator/george/en/step_wake-deceiver.025e2386b7.mp3",
+            "text": "Deceiver, open your eyes and choose who to frame."
+          },
+          "step_wake.detective": {
+            "file": "/assets/audio/narrator/george/en/step_wake-detective.8b8d6e2fda.mp3",
+            "text": "Detective, open your eyes and choose who to investigate."
+          },
+          "step_wake.doctor": {
+            "file": "/assets/audio/narrator/george/en/step_wake-doctor.109fc022c8.mp3",
+            "text": "Nurse, open your eyes and choose who to save."
+          },
+          "step_wake.guard": {
+            "file": "/assets/audio/narrator/george/en/step_wake-guard.b6011ccf77.mp3",
+            "text": "Guardian, open your eyes and choose who to protect."
+          },
+          "step_wake.hypnotist": {
+            "file": "/assets/audio/narrator/george/en/step_wake-hypnotist.7b1c2924ef.mp3",
+            "text": "Hypnotist, open your eyes and choose who to hypnotize."
+          },
+          "step_wake.mafia": {
+            "file": "/assets/audio/narrator/george/en/step_wake-mafia.53381ad1c0.mp3",
+            "text": "Mafia, open your eyes and choose your victim."
+          },
+          "step_wake.sniper": {
+            "file": "/assets/audio/narrator/george/en/step_wake-sniper.b904c4a43f.mp3",
+            "text": "Sniper, open your eyes. Will you shoot tonight?"
+          },
+          "step_wake.spy": {
+            "file": "/assets/audio/narrator/george/en/step_wake-spy.93fa2be1c6.mp3",
+            "text": "Spy, open your eyes and choose who to watch."
+          },
+          "step_wake.witch": {
+            "file": "/assets/audio/narrator/george/en/step_wake-witch.9cd3defe50.mp3",
+            "text": "Witch, open your eyes. Will you use a potion?"
+          },
+          "vote_eliminated_anon": {
+            "file": "/assets/audio/narrator/george/en/vote_eliminated_anon.1f9a34b766.mp3",
+            "text": "The town has decided. A player is eliminated."
+          },
+          "vote_eliminated#post": {
+            "file": "/assets/audio/narrator/george/en/vote_eliminated_post.add4ff2f9b.mp3",
+            "text": "is eliminated."
+          },
+          "vote_eliminated#pre": {
+            "file": "/assets/audio/narrator/george/en/vote_eliminated_pre.18c9b1ea13.mp3",
+            "text": "The town has decided."
+          },
+          "vote_none": {
+            "file": "/assets/audio/narrator/george/en/vote_none.efecce3bc5.mp3",
+            "text": "The town could not decide. Nobody is eliminated."
+          },
+          "vote_tie": {
+            "file": "/assets/audio/narrator/george/en/vote_tie.cc180c118d.mp3",
+            "text": "It's a tie."
+          },
+          "voting_start": {
+            "file": "/assets/audio/narrator/george/en/voting_start.a4a17db17e.mp3",
+            "text": "Cast your votes."
+          }
+        }
+      }
+    },
+    "brian": {
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "clips": {
+        "ar": {
+          "accusation_start": {
+            "file": "/assets/audio/narrator/brian/ar/accusation_start.b5f0c343c0.mp3",
+            "text": "حان وقت الاتهام. سمّوا من تشكّون به."
+          },
+          "deaths_anon": {
+            "file": "/assets/audio/narrator/brian/ar/deaths_anon.409956bab6.mp3",
+            "text": "أحدهم لم ينجُ من الليل."
+          },
+          "deaths#pre": {
+            "file": "/assets/audio/narrator/brian/ar/deaths_pre.409aba6913.mp3",
+            "text": "فقدنا الليلة الماضية"
+          },
+          "defense_start_anon": {
+            "file": "/assets/audio/narrator/brian/ar/defense_start_anon.c84ac72a96.mp3",
+            "text": "يمكن للمتهمين الآن الدفاع عن أنفسهم."
+          },
+          "defense_start#post": {
+            "file": "/assets/audio/narrator/brian/ar/defense_start_post.6f0c1e01ca.mp3",
+            "text": "قدّم دفاعك."
+          },
+          "discussion_start": {
+            "file": "/assets/audio/narrator/brian/ar/discussion_start.5a5004d800.mp3",
+            "text": "تناقشوا. من منكم يكذب؟"
+          },
+          "game_over.aborted": {
+            "file": "/assets/audio/narrator/brian/ar/game_over-aborted.57d2fa5d1d.mp3",
+            "text": "انتهت اللعبة."
+          },
+          "game_over.draw": {
+            "file": "/assets/audio/narrator/brian/ar/game_over-draw.74b6334d22.mp3",
+            "text": "لم يبقَ أحد. إنه تعادل."
+          },
+          "game_over.jester": {
+            "file": "/assets/audio/narrator/brian/ar/game_over-jester.8dd3448a4b.mp3",
+            "text": "المهرّجة خدعتكم جميعًا!"
+          },
+          "game_over.lovers": {
+            "file": "/assets/audio/narrator/brian/ar/game_over-lovers.28ca41d3e8.mp3",
+            "text": "الحب ينتصر. فاز العاشقان."
+          },
+          "game_over.mafia": {
+            "file": "/assets/audio/narrator/brian/ar/game_over-mafia.6b4f5892b3.mp3",
+            "text": "سيطرت المافيا على المدينة."
+          },
+          "game_over.town": {
+            "file": "/assets/audio/narrator/brian/ar/game_over-town.dc68b3845c.mp3",
+            "text": "فازت المدينة! هُزمت المافيا."
+          },
+          "game_start": {
+            "file": "/assets/audio/narrator/brian/ar/game_start.0eff9eb9dd.mp3",
+            "text": "مرحبًا بكم في المدينة. تبدأ اللعبة الآن."
+          },
+          "morning": {
+            "file": "/assets/audio/narrator/brian/ar/morning.6eee2a52d4.mp3",
+            "text": "أشرقت الشمس. افتحوا أعينكم جميعًا."
+          },
+          "night_start": {
+            "file": "/assets/audio/narrator/brian/ar/night_start.7a21126caf.mp3",
+            "text": "حلّ الليل على المدينة. أغمضوا أعينكم جميعًا."
+          },
+          "no_deaths": {
+            "file": "/assets/audio/narrator/brian/ar/no_deaths.74653705f9.mp3",
+            "text": "ليلة هادئة. لم يمت أحد."
+          },
+          "pass_phone_anon": {
+            "file": "/assets/audio/narrator/brian/ar/pass_phone_anon.56dd1cecab.mp3",
+            "text": "مرّروا الهاتف إلى اللاعب التالي."
+          },
+          "pass_phone#pre": {
+            "file": "/assets/audio/narrator/brian/ar/pass_phone_pre.da8b7f8c4c.mp3",
+            "text": "مرّروا الهاتف إلى"
+          },
+          "paused": {
+            "file": "/assets/audio/narrator/brian/ar/paused.f0b3063294.mp3",
+            "text": "اللعبة متوقفة مؤقتًا."
+          },
+          "resumed": {
+            "file": "/assets/audio/narrator/brian/ar/resumed.c1fe05b914.mp3",
+            "text": "تستأنف اللعبة."
+          },
+          "revote": {
+            "file": "/assets/audio/narrator/brian/ar/revote.74d1330fa6.mp3",
+            "text": "صوّتوا من جديد."
+          },
+          "role_reveal": {
+            "file": "/assets/audio/narrator/brian/ar/role_reveal.861d7a2a83.mp3",
+            "text": "لينظر كل واحد منكم إلى بطاقته بسرية."
+          },
+          "step_sleep.all": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-all.16749af762.mp3",
+            "text": "أغمضوا أعينكم."
+          },
+          "step_sleep.avenger": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-avenger.964ffd4709.mp3",
+            "text": "أيها المنتقم، أغمض عينيك."
+          },
+          "step_sleep.deceiver": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-deceiver.40c6ea316e.mp3",
+            "text": "أيتها المخادعة، أغمضي عينيك."
+          },
+          "step_sleep.detective": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-detective.65e1b0f7c3.mp3",
+            "text": "أيها المحقق، أغمض عينيك."
+          },
+          "step_sleep.doctor": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-doctor.20e2b110dd.mp3",
+            "text": "أيتها الممرضة، أغمضي عينيك."
+          },
+          "step_sleep.guard": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-guard.7976355634.mp3",
+            "text": "أيها الحارس، أغمض عينيك."
+          },
+          "step_sleep.hypnotist": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-hypnotist.eb6709032b.mp3",
+            "text": "أيتها المنوّمة، أغمضي عينيك."
+          },
+          "step_sleep.mafia": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-mafia.9ee21191ae.mp3",
+            "text": "أيتها المافيا، أغمضوا أعينكم."
+          },
+          "step_sleep.sniper": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-sniper.c7132e934f.mp3",
+            "text": "أيها القناص، أغمض عينيك."
+          },
+          "step_sleep.spy": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-spy.26f77ed063.mp3",
+            "text": "أيتها الجاسوسة، أغمضي عينيك."
+          },
+          "step_sleep.witch": {
+            "file": "/assets/audio/narrator/brian/ar/step_sleep-witch.7cec14a339.mp3",
+            "text": "أيتها الساحرة، أغمضي عينيك."
+          },
+          "step_wake.all": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-all.1e20ff9557.mp3",
+            "text": "يا أصحاب القدرات الليلية، استيقظوا ونفّذوا."
+          },
+          "step_wake.avenger": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-avenger.65114fda6e.mp3",
+            "text": "أيها المنتقم، افتح عينيك. هل ستضرب الليلة؟"
+          },
+          "step_wake.deceiver": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-deceiver.059cf3a0ea.mp3",
+            "text": "أيتها المخادعة، افتحي عينيك واختاري من ستلفّقين له التهمة."
+          },
+          "step_wake.detective": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-detective.f418ff1f86.mp3",
+            "text": "أيها المحقق، افتح عينيك واختر من ستحقق معه."
+          },
+          "step_wake.doctor": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-doctor.90483452a9.mp3",
+            "text": "أيتها الممرضة، افتحي عينيك واختاري من ستنقذينه."
+          },
+          "step_wake.guard": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-guard.7ea99c6216.mp3",
+            "text": "أيها الحارس، افتح عينيك واختر من ستحميه."
+          },
+          "step_wake.hypnotist": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-hypnotist.668603ba1d.mp3",
+            "text": "أيتها المنوّمة، افتحي عينيك واختاري من ستنوّمينه."
+          },
+          "step_wake.mafia": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-mafia.cc110fdac2.mp3",
+            "text": "أيتها المافيا، افتحوا أعينكم واختاروا ضحيتكم."
+          },
+          "step_wake.sniper": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-sniper.21a3bda527.mp3",
+            "text": "أيها القناص، افتح عينيك. هل ستطلق النار الليلة؟"
+          },
+          "step_wake.spy": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-spy.a7e49a22d7.mp3",
+            "text": "أيتها الجاسوسة، افتحي عينيك واختاري من ستراقبينه."
+          },
+          "step_wake.witch": {
+            "file": "/assets/audio/narrator/brian/ar/step_wake-witch.aa0d32169d.mp3",
+            "text": "أيتها الساحرة، افتحي عينيك. هل ستستخدمين جرعة؟"
+          },
+          "vote_eliminated_anon": {
+            "file": "/assets/audio/narrator/brian/ar/vote_eliminated_anon.5cd43154f6.mp3",
+            "text": "قررت المدينة. تم إقصاء أحد اللاعبين."
+          },
+          "vote_eliminated#pre": {
+            "file": "/assets/audio/narrator/brian/ar/vote_eliminated_pre.a43cc45736.mp3",
+            "text": "قررت المدينة. تم إقصاء"
+          },
+          "vote_none": {
+            "file": "/assets/audio/narrator/brian/ar/vote_none.5fe8f17308.mp3",
+            "text": "لم تتفق المدينة. لم يُقصَ أحد."
+          },
+          "vote_tie": {
+            "file": "/assets/audio/narrator/brian/ar/vote_tie.e1c8c0f2ff.mp3",
+            "text": "تعادل."
+          },
+          "voting_start": {
+            "file": "/assets/audio/narrator/brian/ar/voting_start.83e114a092.mp3",
+            "text": "أدلوا بأصواتكم."
+          }
+        }
+      }
+    },
+    "daniel": {
+      "voiceId": "onwK4e9ZLuTAKqWW03F9",
+      "clips": {
+        "ar": {
+          "accusation_start": {
+            "file": "/assets/audio/narrator/daniel/ar/accusation_start.17f9d6747f.mp3",
+            "text": "حان وقت الاتهام. سمّوا من تشكّون به."
+          },
+          "deaths_anon": {
+            "file": "/assets/audio/narrator/daniel/ar/deaths_anon.5ef7d092bf.mp3",
+            "text": "أحدهم لم ينجُ من الليل."
+          },
+          "deaths#pre": {
+            "file": "/assets/audio/narrator/daniel/ar/deaths_pre.369d507efd.mp3",
+            "text": "فقدنا الليلة الماضية"
+          },
+          "defense_start_anon": {
+            "file": "/assets/audio/narrator/daniel/ar/defense_start_anon.d5a06c042c.mp3",
+            "text": "يمكن للمتهمين الآن الدفاع عن أنفسهم."
+          },
+          "defense_start#post": {
+            "file": "/assets/audio/narrator/daniel/ar/defense_start_post.eb7f526774.mp3",
+            "text": "قدّم دفاعك."
+          },
+          "discussion_start": {
+            "file": "/assets/audio/narrator/daniel/ar/discussion_start.66f93d12a1.mp3",
+            "text": "تناقشوا. من منكم يكذب؟"
+          },
+          "game_over.aborted": {
+            "file": "/assets/audio/narrator/daniel/ar/game_over-aborted.c7b2bd4111.mp3",
+            "text": "انتهت اللعبة."
+          },
+          "game_over.draw": {
+            "file": "/assets/audio/narrator/daniel/ar/game_over-draw.c0991723b7.mp3",
+            "text": "لم يبقَ أحد. إنه تعادل."
+          },
+          "game_over.jester": {
+            "file": "/assets/audio/narrator/daniel/ar/game_over-jester.e13fccd8cf.mp3",
+            "text": "المهرّجة خدعتكم جميعًا!"
+          },
+          "game_over.lovers": {
+            "file": "/assets/audio/narrator/daniel/ar/game_over-lovers.e08eb3a1d3.mp3",
+            "text": "الحب ينتصر. فاز العاشقان."
+          },
+          "game_over.mafia": {
+            "file": "/assets/audio/narrator/daniel/ar/game_over-mafia.191c571920.mp3",
+            "text": "سيطرت المافيا على المدينة."
+          },
+          "game_over.town": {
+            "file": "/assets/audio/narrator/daniel/ar/game_over-town.f2f6b49d0e.mp3",
+            "text": "فازت المدينة! هُزمت المافيا."
+          },
+          "game_start": {
+            "file": "/assets/audio/narrator/daniel/ar/game_start.943668dd12.mp3",
+            "text": "مرحبًا بكم في المدينة. تبدأ اللعبة الآن."
+          },
+          "morning": {
+            "file": "/assets/audio/narrator/daniel/ar/morning.e99f697f34.mp3",
+            "text": "أشرقت الشمس. افتحوا أعينكم جميعًا."
+          },
+          "night_start": {
+            "file": "/assets/audio/narrator/daniel/ar/night_start.62640c3056.mp3",
+            "text": "حلّ الليل على المدينة. أغمضوا أعينكم جميعًا."
+          },
+          "no_deaths": {
+            "file": "/assets/audio/narrator/daniel/ar/no_deaths.919df04e29.mp3",
+            "text": "ليلة هادئة. لم يمت أحد."
+          },
+          "pass_phone_anon": {
+            "file": "/assets/audio/narrator/daniel/ar/pass_phone_anon.c23c352921.mp3",
+            "text": "مرّروا الهاتف إلى اللاعب التالي."
+          },
+          "pass_phone#pre": {
+            "file": "/assets/audio/narrator/daniel/ar/pass_phone_pre.5aa221add4.mp3",
+            "text": "مرّروا الهاتف إلى"
+          },
+          "paused": {
+            "file": "/assets/audio/narrator/daniel/ar/paused.3315901ed1.mp3",
+            "text": "اللعبة متوقفة مؤقتًا."
+          },
+          "resumed": {
+            "file": "/assets/audio/narrator/daniel/ar/resumed.049320b731.mp3",
+            "text": "تستأنف اللعبة."
+          },
+          "revote": {
+            "file": "/assets/audio/narrator/daniel/ar/revote.fa6325ad7e.mp3",
+            "text": "صوّتوا من جديد."
+          },
+          "role_reveal": {
+            "file": "/assets/audio/narrator/daniel/ar/role_reveal.2068e86fc2.mp3",
+            "text": "لينظر كل واحد منكم إلى بطاقته بسرية."
+          },
+          "step_sleep.all": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-all.8bef945c52.mp3",
+            "text": "أغمضوا أعينكم."
+          },
+          "step_sleep.avenger": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-avenger.50ecbfa5af.mp3",
+            "text": "أيها المنتقم، أغمض عينيك."
+          },
+          "step_sleep.deceiver": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-deceiver.e7350e6179.mp3",
+            "text": "أيتها المخادعة، أغمضي عينيك."
+          },
+          "step_sleep.detective": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-detective.3172ba8f6f.mp3",
+            "text": "أيها المحقق، أغمض عينيك."
+          },
+          "step_sleep.doctor": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-doctor.d0bf71cb7d.mp3",
+            "text": "أيتها الممرضة، أغمضي عينيك."
+          },
+          "step_sleep.guard": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-guard.696b2e5f29.mp3",
+            "text": "أيها الحارس، أغمض عينيك."
+          },
+          "step_sleep.hypnotist": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-hypnotist.0cc0052572.mp3",
+            "text": "أيتها المنوّمة، أغمضي عينيك."
+          },
+          "step_sleep.mafia": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-mafia.58f84638d3.mp3",
+            "text": "أيتها المافيا، أغمضوا أعينكم."
+          },
+          "step_sleep.sniper": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-sniper.70dca35c07.mp3",
+            "text": "أيها القناص، أغمض عينيك."
+          },
+          "step_sleep.spy": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-spy.6c6380189c.mp3",
+            "text": "أيتها الجاسوسة، أغمضي عينيك."
+          },
+          "step_sleep.witch": {
+            "file": "/assets/audio/narrator/daniel/ar/step_sleep-witch.cee7120a87.mp3",
+            "text": "أيتها الساحرة، أغمضي عينيك."
+          },
+          "step_wake.all": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-all.fa9e7de8cf.mp3",
+            "text": "يا أصحاب القدرات الليلية، استيقظوا ونفّذوا."
+          },
+          "step_wake.avenger": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-avenger.8e1a8fef38.mp3",
+            "text": "أيها المنتقم، افتح عينيك. هل ستضرب الليلة؟"
+          },
+          "step_wake.deceiver": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-deceiver.3795a5153a.mp3",
+            "text": "أيتها المخادعة، افتحي عينيك واختاري من ستلفّقين له التهمة."
+          },
+          "step_wake.detective": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-detective.2106edae17.mp3",
+            "text": "أيها المحقق، افتح عينيك واختر من ستحقق معه."
+          },
+          "step_wake.doctor": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-doctor.eb28bb248e.mp3",
+            "text": "أيتها الممرضة، افتحي عينيك واختاري من ستنقذينه."
+          },
+          "step_wake.guard": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-guard.237b0d5172.mp3",
+            "text": "أيها الحارس، افتح عينيك واختر من ستحميه."
+          },
+          "step_wake.hypnotist": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-hypnotist.3e649d704a.mp3",
+            "text": "أيتها المنوّمة، افتحي عينيك واختاري من ستنوّمينه."
+          },
+          "step_wake.mafia": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-mafia.7b8c2abcf9.mp3",
+            "text": "أيتها المافيا، افتحوا أعينكم واختاروا ضحيتكم."
+          },
+          "step_wake.sniper": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-sniper.fd2a5b3f98.mp3",
+            "text": "أيها القناص، افتح عينيك. هل ستطلق النار الليلة؟"
+          },
+          "step_wake.spy": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-spy.e5d35436e9.mp3",
+            "text": "أيتها الجاسوسة، افتحي عينيك واختاري من ستراقبينه."
+          },
+          "step_wake.witch": {
+            "file": "/assets/audio/narrator/daniel/ar/step_wake-witch.bc13fe29de.mp3",
+            "text": "أيتها الساحرة، افتحي عينيك. هل ستستخدمين جرعة؟"
+          },
+          "vote_eliminated_anon": {
+            "file": "/assets/audio/narrator/daniel/ar/vote_eliminated_anon.4d2d2d8085.mp3",
+            "text": "قررت المدينة. تم إقصاء أحد اللاعبين."
+          },
+          "vote_eliminated#pre": {
+            "file": "/assets/audio/narrator/daniel/ar/vote_eliminated_pre.aa6605024b.mp3",
+            "text": "قررت المدينة. تم إقصاء"
+          },
+          "vote_none": {
+            "file": "/assets/audio/narrator/daniel/ar/vote_none.ce7fdbad7e.mp3",
+            "text": "لم تتفق المدينة. لم يُقصَ أحد."
+          },
+          "vote_tie": {
+            "file": "/assets/audio/narrator/daniel/ar/vote_tie.a70fadad10.mp3",
+            "text": "تعادل."
+          },
+          "voting_start": {
+            "file": "/assets/audio/narrator/daniel/ar/voting_start.630206ea7e.mp3",
+            "text": "أدلوا بأصواتكم."
+          }
+        }
+      }
+    }
+  }
+}
