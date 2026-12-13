@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { AccountButton } from './account/AccountButton';
 import { LanguageSwitch } from './LanguageSwitch';
 import { ArrowBackIcon } from '@/components/icons';
 
@@ -20,7 +21,10 @@ export async function TopBar({ back }: { back?: string }) {
             {t('appName')}
           </Link>
         </div>
-        <LanguageSwitch />
+        <div className="flex items-center gap-1">
+          <AccountButton />
+          <LanguageSwitch />
+        </div>
       </div>
     </header>
   );

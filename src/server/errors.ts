@@ -21,6 +21,22 @@ export const API_ERROR_CODES = [
   'AUDIO_QUOTA',
   'STORAGE_FULL',
   'TTS_UNAVAILABLE',
+  // Accounts and friends
+  'NOT_SIGNED_IN',
+  'EMAIL_TAKEN',
+  'USERNAME_TAKEN',
+  'INVALID_LOGIN',
+  'WEAK_PASSWORD',
+  'SAME_PASSWORD',
+  'CODE_INVALID',
+  'SIGNUP_CLOSED',
+  'EMAIL_NOT_SENT',
+  'ACCOUNT_INCOMPLETE',
+  'FRIEND_NOT_FOUND',
+  'CANNOT_ADD_SELF',
+  'FRIEND_LIMIT',
+  'NOT_FRIENDS',
+  'INVITE_EXPIRED',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 

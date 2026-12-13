@@ -54,7 +54,7 @@
             </intent-filter>
 
             <!--
-              Invitation and room links open the app. autoVerify needs the site to
+              Invitation, room and add-friend links open the app. autoVerify needs the site to
               serve /.well-known/assetlinks.json with this app's signing certificate
               (see docs/ANDROID.md); without it, Android lets the user choose.
             -->
@@ -66,6 +66,7 @@
                 <data android:host="${mafiaLinkHost}" />
                 <data android:pathPrefix="/j/" />
                 <data android:pathPrefix="/room/" />
+                <data android:pathPrefix="/f/" />
                 <data android:path="/join" />
             </intent-filter>
         </activity>

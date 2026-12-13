@@ -26,6 +26,14 @@ class LinkRouterTest {
     }
 
     @Test
+    fun `routes add-friend links and normalises the ID`() {
+        assertEquals("https://mafia-game-bay.vercel.app/f/ABCD2345", prod.route("https://mafia-game-bay.vercel.app/f/abcd2345"))
+        assertNull(prod.route("https://mafia-game-bay.vercel.app/f/ABCD234"))
+        assertNull(prod.route("https://mafia-game-bay.vercel.app/f/ABCD2345/x"))
+        assertNull(prod.route("https://example.com/f/ABCD2345"))
+    }
+
+    @Test
     fun `routes the join form with a valid code only`() {
         assertEquals("https://mafia-game-bay.vercel.app/join?code=K7MP2Q", prod.route("https://mafia-game-bay.vercel.app/join?code=k7mp2q"))
         assertEquals("https://mafia-game-bay.vercel.app/join", prod.route("https://mafia-game-bay.vercel.app/join?code=%3Cscript%3E"))

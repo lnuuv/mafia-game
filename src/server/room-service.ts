@@ -20,11 +20,12 @@ import { serverEnv } from './env';
 import { ApiError } from './errors';
 import { signalRoom } from './realtime';
 import type { MemberKind, MemberRow, RoomRow } from './repo';
+import { deleteRoomInvite, hasRoomInvite } from './friends';
 import { audit, createGameRow, findRoomById, listMembers, updateRoom } from './repo';
 import { playingMembers } from './room-view';
 import { newSessionToken, type Session } from './session';
 
-const MEMBER_COLS = 'id, room_id, kind, display_name, name_key, is_host, seat, session_token_hash, language, joined_at, last_seen_at';
+const MEMBER_COLS = 'id, room_id, kind, display_name, name_key, is_host, seat, session_token_hash, language, joined_at, last_seen_at, account_id';
 
 /** The member kind that creates (and controls) a room in each mode. */
 const CREATOR_KIND: Record<GameMode, MemberKind> = {
@@ -57,7 +58,8 @@ async function insertMember(row: {
   seat: number;
   session_token_hash: string | null;
   language: 'ar' | 'en';
-}): Promise<{ member: MemberRow | null; error: { code?: string } | null }> {
+  account_id?: string | null;
+}): Promise<{ member: MemberRow | null; error: { code?: string; message?: string } | null }> {
   const { data, error } = await db()
     .from('room_members')
     .insert({ ...row, name_key: nameKey(row.display_name) })
@@ -80,6 +82,8 @@ export async function createRoom(input: {
   roomName: string;
   hostName?: string;
   language: 'ar' | 'en';
+  /** Signed-in account of the creator, if any. */
+  accountId?: string | null;
 }): Promise<{ room: RoomRow; token: string }> {
   const kind = CREATOR_KIND[input.mode];
   if (kind === 'player' && !input.hostName) throw new ApiError('INVALID_INPUT', 400, { field: 'hostName' });
@@ -115,21 +119,45 @@ export async function createRoom(input: {
     seat: kind === 'player' ? 1 : 0,
     session_token_hash: session.hash,
     language: input.language,
+    account_id: input.accountId ?? null,
   });
   if (error) dbFail('createRoom.member', error);
   return { room, token: session.token };
+}
+
+/** Gives a signed-in player's existing seat in the room to this device. */
+async function reclaimSeat(room: RoomRow, accountId: string): Promise<{ token: string } | null> {
+  const members = await listMembers(room.id);
+  const seat = members.find((m) => m.account_id === accountId && m.kind !== 'local');
+  if (!seat) return null;
+  const session = newSessionToken();
+  const { error } = await db()
+    .from('room_members')
+    .update({ session_token_hash: session.hash, last_seen_at: new Date().toISOString() })
+    .eq('id', seat.id);
+  if (error) dbFail('reclaimSeat', error);
+  return { token: session.token };
 }
 
 export async function joinRoom(
   room: RoomRow,
   input: { name: string; invite?: string; language: 'ar' | 'en' },
   existingMember: MemberRow | null,
+  accountId: string | null = null,
 ): Promise<{ token: string | null }> {
   if (existingMember) return { token: null }; // already a member: idempotent
   if (room.mode === 'single_device') throw new ApiError('FORBIDDEN', 403, { reason: 'single_device' });
+  if (room.status === 'closed') throw new ApiError('ROOM_NOT_FOUND', 404);
 
-  let viaInvite = false;
-  if (input.invite) {
+  if (accountId) {
+    // Signed in and already seated here (another phone): move the seat to this device.
+    const reclaimed = await reclaimSeat(room, accountId);
+    if (reclaimed) return reclaimed;
+  }
+
+  // A friend's invitation counts like the room's invitation link.
+  let viaInvite = accountId ? await hasRoomInvite(room.id, accountId) : false;
+  if (input.invite && !viaInvite) {
     const { data, error } = await db()
       .from('room_invitations')
       .select('id, room_id')
@@ -143,7 +171,6 @@ export async function joinRoom(
   if (!viaInvite && !room.allow_join_by_code) throw new ApiError('INVITE_INVALID', 403, { reason: 'invite_required' });
   if (room.locked) throw new ApiError('ROOM_LOCKED', 403);
   if (room.status === 'in_game') throw new ApiError('ROOM_IN_GAME', 409);
-  if (room.status === 'closed') throw new ApiError('ROOM_NOT_FOUND', 404);
 
   const session = newSessionToken();
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -162,10 +189,17 @@ export async function joinRoom(
       seat: nextSeat(members),
       session_token_hash: session.hash,
       language: input.language,
+      account_id: accountId,
     });
     if (!error) {
+      if (accountId) await deleteRoomInvite(room.id, accountId);
       await signalRoom(room.channel_id, `m:${Date.now()}`);
       return { token: session.token };
+    }
+    if (isUniqueViolation(error) && accountId && /account/.test(error.message ?? '')) {
+      // The same account joined from two phones at once: the later one takes the seat.
+      const reclaimed = await reclaimSeat(room, accountId);
+      if (reclaimed) return reclaimed;
     }
     if (isUniqueViolation(error)) {
       const fresh = await listMembers(room.id);

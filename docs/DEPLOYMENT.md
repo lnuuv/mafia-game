@@ -12,6 +12,10 @@
    ```
    Run the printed `insert into private.server_keys …` statement in the SQL editor. Keep the printed `MAFIA_SERVER_KEY` secret.
 4. Copy the **Project URL** and the **publishable key** (Settings → API).
+5. Player accounts (Authentication in the dashboard):
+   - **Sign In / Providers → Email**: allow new users to sign up, keep the Email provider on, and turn **Confirm email** off (the game signs players in right after sign-up).
+   - **Emails → Reset password**: paste `supabase/templates/reset-password.html` (it sends the 6-digit code `{{ .Token }}` instead of a link).
+   - **Emails → SMTP settings**: Supabase's built-in sender only mails the project's team members, a few emails an hour. For everyone else, add a free SMTP sender, for example a Gmail account made for the game with an app password (`smtp.gmail.com`, port 587), or Brevo's free plan.
 
 > Alternative: set `SUPABASE_SERVICE_ROLE_KEY` instead of `MAFIA_SERVER_KEY`. RLS is then bypassed by the service role. The server-key setup is preferred because it keeps the most powerful key out of the deployment.
 

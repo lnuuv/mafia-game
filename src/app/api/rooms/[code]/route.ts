@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { currentAccount } from '@/server/account';
 import { sha256Hex } from '@/server/crypto';
 import { ApiError } from '@/server/errors';
+import { hasRoomInvite } from '@/server/friends';
 import { clientKey, handler, rateLimit } from '@/server/http';
 import { findMemberByToken, findRoomByCode, listMembers } from '@/server/repo';
 import { playingMembers } from '@/server/room-view';
@@ -19,7 +21,10 @@ export const GET = handler(async (req: NextRequest, ctx: { params: Promise<{ cod
 
   const token = req.cookies.get(cookieName(code))?.value;
   const member = token ? await findMemberByToken(room.id, sha256Hex(token)) : null;
-  if (!member && !room.allow_join_by_code) {
+  // A friend's invitation opens the room to this signed-in player like the invitation link.
+  const account = member ? null : await currentAccount(req);
+  const friendInvite = account ? await hasRoomInvite(room.id, account.profile.id) : false;
+  if (!member && !room.allow_join_by_code && !friendInvite) {
     return NextResponse.json({ code, joinByCode: false, isMember: false });
   }
   const players = playingMembers(room, await listMembers(room.id));
@@ -27,6 +32,7 @@ export const GET = handler(async (req: NextRequest, ctx: { params: Promise<{ cod
     code,
     joinByCode: room.allow_join_by_code,
     isMember: Boolean(member),
+    friendInvite,
     name: room.name,
     mode: room.mode,
     status: room.status,

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Amiri, Cairo, Cinzel } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { InviteNotices } from '@/components/account/InviteNotices';
 import { ClientBoot } from '@/components/ClientBoot';
 import { dirFor, isLocale } from '@/i18n/config';
 import './globals.css';
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <NextIntlClientProvider>
           <ClientBoot />
           {children}
+          <InviteNotices />
         </NextIntlClientProvider>
       </body>
     </html>

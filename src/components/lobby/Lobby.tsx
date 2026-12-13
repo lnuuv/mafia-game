@@ -9,6 +9,7 @@ import { QrCode } from '../QrCode';
 import { cx, ErrorNote, Spinner, Toggle, useConfirm } from '../ui';
 import { useRoomCtx } from '../game/context';
 import { BalancePanel } from './BalancePanel';
+import { FriendInvitePanel } from './FriendInvitePanel';
 import { SettingsPanel } from './SettingsPanel';
 import { CheckIcon, ClipboardIcon, CrownIcon, HourglassIcon, LinkIcon, MicIcon, PhoneIcon, PlayIcon, RepeatIcon, SpadeIcon } from '@/components/icons';
 
@@ -250,6 +251,7 @@ export function Lobby() {
       <main className={cx('mx-auto grid max-w-5xl gap-4 px-4 pt-5', view.me.canManage && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]')}>
         <div className="space-y-4">
           {view.me.canManage && !single && <InvitePanel large={director} />}
+          {!single && <FriendInvitePanel />}
           <PlayersPanel />
           {!view.me.canManage && (
             <p className="panel p-4 text-center text-muted">

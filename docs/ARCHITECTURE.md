@@ -68,3 +68,11 @@ The texts come from `messages/*.json` (`narrator.*`).
 - A line with names plays as part + name + part, back to back through Web Audio so there is no gap around the name. If a name cannot be fetched, the nameless version of the line plays instead; the subtitle still shows the name.
 - The service worker caches the recordings (`/assets/`), and the narrating device downloads them once in the background.
 - After editing a `narrator.*` message, run the script again; a test fails while a shipped recording no longer matches its text. It checks the month's remaining ElevenLabs credits first (`--dry-run` shows the cost; `--voices` and `--only` record part of it).
+
+## Accounts and friends
+
+- Accounts are optional; playing without one works as before. Sign-up, sign-in and the password reset code go through Supabase Auth, called by the server (`src/server/account.ts`). The server keeps its own sessions (`account_sessions`), so the browser never holds a Supabase token.
+- `src/lib/account.ts` holds the shared rules (username, password, age, friend ID) and API types; the forms and the API use the same zod schemas.
+- A signed-in player's username fills the name when creating or joining a room, and the seat remembers the account (`room_members.account_id`).
+- Friends (`src/server/friends.ts`): requests by friend ID, QR code or the `/f/<ID>` link; inviting a friend into a lobby creates a `room_friend_invites` row and pings the friend's own realtime channel (`user-<channel_id>`, payload-free like room pings). `InviteNotices` shows the invitation on any page; accepting joins the room under the username.
+- Pages: `/account` (sign in, sign up, profile), `/account/forgot` (reset code), `/friends`, `/f/[code]`.

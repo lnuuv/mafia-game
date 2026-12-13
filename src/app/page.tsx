@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { RecentRooms } from '@/components/RecentRooms';
 import { TopBar } from '@/components/TopBar';
 import { GAME_MODES } from '@/engine/types';
-import { BookIcon, MODE_ICONS, SlidersIcon } from '@/components/icons';
+import { BookIcon, MODE_ICONS, SlidersIcon, UsersIcon } from '@/components/icons';
 
 function ModeIcon({ mode, className }: { mode: (typeof GAME_MODES)[number]; className?: string }) {
   const Icon = MODE_ICONS[mode];
@@ -30,9 +30,12 @@ export default async function HomePage() {
                 {t('join')}
               </Link>
             </div>
-            <div className="flex justify-center gap-2 md:justify-start">
+            <div className="flex flex-wrap justify-center gap-2 md:justify-start">
               <Link href="/guide" className="btn btn-ghost btn-sm">
                 <BookIcon /> {t('howToPlay')}
+              </Link>
+              <Link href="/friends" className="btn btn-ghost btn-sm">
+                <UsersIcon /> {t('friends')}
               </Link>
               <Link href="/settings" className="btn btn-ghost btn-sm">
                 <SlidersIcon /> {t('settings')}

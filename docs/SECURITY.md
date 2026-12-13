@@ -14,6 +14,16 @@
 - **Rejoin codes**: 6 characters derived by HMAC, compared in constant time, and rate-limited. Rejoining rotates the session token, which logs out the old device.
 - Room codes use an unambiguous 31-character alphabet. Joining by code alone can be turned off (invite-only), and rooms can be locked.
 
+### Player accounts
+
+- Accounts are optional. **Supabase Auth** stores the email and a bcrypt hash of the password and sends the password reset code; the game never sees or stores a password.
+- The server signs in to Supabase on the player's behalf, then drops that Supabase session and opens its own: a random 256-bit token in an httpOnly cookie (`mf_account`, 180 days, extended weekly while used). Only its SHA-256 is stored (`account_sessions`). At most 20 sessions per account.
+- **Password reset**: a code from the email (6 digits by default, valid one hour) sets a new password and signs out every other device. The request answers the same whether or not the email has an account. The game allows 5 tries per email every 10 minutes, and Supabase limits tries per IP on top of that.
+- Deleting an account asks for the password again, then removes the Supabase user, which cascades to the profile, sessions, friends and invitations.
+- Name, age and email are visible only to their owner. Other players see the username and friend ID only. Looking up a friend ID requires being signed in.
+- Seats remember the account that took them, so a signed-in player who opens the room on another phone gets the same seat back (instead of using a rejoin code).
+- A friend's invitation to a room lets that one account in even when the room is invite-only; it expires after 3 hours or when used.
+
 ## Authorisation
 
 - Every command is checked twice: by the API (membership, host rights) and by the engine (permission matrix per mode and actor, phase, alive state, legal targets, uses left).
@@ -41,14 +51,19 @@ These limits are enforced in Postgres, so they work across serverless instances:
 | Commands | 120 / min / session |
 | Uploads | 20 / 10 min / host, 60 / hour / IP, 150 / day / IP |
 | Recorded names | 200 / 10 min / member; at most 150 new names a day and 800 in 30 days in total |
+| Sign up | 5 / hour / IP and 5 / hour / email |
+| Sign in | 20 / 10 min / IP and 10 / 10 min / email |
+| Reset code: send | 8 / hour / IP and 3 / hour / email |
+| Reset code: use | 10 / 10 min / IP and 5 / 10 min / email |
+| Friends | 60 actions / 10 min, 60 ID lookups / 10 min, 40 room invitations / 10 min per account |
 
-IP addresses are hashed before they are used as keys.
+IP addresses and emails are hashed before they are used as keys. Supabase Auth adds its own limits (see Authentication → Rate Limits).
 
 ## Database
 
 - RLS is on for every table, with server-only policies. The publishable key alone cannot read or write anything.
 - The server proves itself with `x-mafia-server-key`, whose hash is kept in a private schema that browsers cannot reach.
-- No personal data is collected beyond display names. Rooms and all their data expire after 2 days.
+- Without an account, no personal data is collected beyond display names. Rooms and all their data expire after 2 days. Accounts keep an email, username, name and age until the player deletes the account.
 - The API roles hold no `TRUNCATE`, `REFERENCES` or `TRIGGER` privileges (`TRUNCATE` would ignore RLS).
 - A game snapshot larger than 2 MB is refused (`games_state_size_chk`).
 
@@ -56,7 +71,7 @@ IP addresses are hashed before they are used as keys.
 
 These live in the Supabase and Vercel dashboards, not in migrations:
 
-- Supabase Authentication: turn off new sign-ups. The game has no accounts, and open sign-ups let anyone create users and trigger emails.
+- Supabase Authentication: sign-ups on, **Confirm email** off, the reset password template from `supabase/templates/reset-password.html`, and a custom SMTP sender (see DEPLOYMENT.md). All sign-ups go through the game server, which rate-limits them; the publishable key could also call Supabase Auth directly, so keep Supabase's own Auth rate limits on.
 - Supabase Database: enforce SSL, and block direct database connections in Network Restrictions (the app only uses the HTTPS API).
 - Vercel Firewall: enabled, with the AI bots ruleset set to deny, a rule that blocks scanner paths (`/.env`, `/.git`, `/wp-…`, `/phpmyadmin`, …), a limit of 30 room creations per 10 minutes per IP, and a limit of 1500 `/api/` requests per minute per IP. A full party on one WiFi peaks around 700 per minute, so the general limit stays well above it.
 

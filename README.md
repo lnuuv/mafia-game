@@ -41,6 +41,9 @@ A multiplayer **Mafia** party game for phones: four ways to play, fifteen roles 
   - Join by QR code, invitation link (an HMAC token) or room code.
   - Rejoin codes let a player move to another device.
   - Automatic reconnection.
+- **Accounts and friends** (optional)
+  - Sign up with an email, a username (your name in every game), your name and age. Passwords are hashed by Supabase Auth; a forgotten password is reset with a 6-digit code sent by email.
+  - Each account has a friend ID. Friends add each other by ID, QR code or link, and invite each other into a room with one tap.
 - **How to play**
   - A guide with a page for every role.
   - Device settings: sound, narrator, vibration, motion and keep-awake.

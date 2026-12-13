@@ -39,3 +39,16 @@ export function subscribeRoom(
     void sb.removeChannel(channel);
   };
 }
+
+/** Listens for pings on a signed-in player's own channel (friend requests, game invitations). */
+export function subscribeUser(channelId: string, onSync: () => void): () => void {
+  const sb = getClient();
+  if (!sb) return () => {};
+  const channel: RealtimeChannel = sb
+    .channel(`user-${channelId}`, { config: { broadcast: { self: false } } })
+    .on('broadcast', { event: 'sync' }, () => onSync())
+    .subscribe();
+  return () => {
+    void sb.removeChannel(channel);
+  };
+}

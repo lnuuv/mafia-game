@@ -34,6 +34,8 @@ export interface MemberRow {
   language: 'ar' | 'en';
   joined_at: string;
   last_seen_at: string;
+  /** Signed-in account that took this seat, if any. */
+  account_id: string | null;
 }
 
 export interface GameRow {
@@ -48,7 +50,7 @@ export interface GameRow {
 }
 
 const ROOM_COLS = 'id, code, channel_id, name, mode, status, locked, allow_join_by_code, settings, current_game_id, game_count, version, created_at, expires_at';
-const MEMBER_COLS = 'id, room_id, kind, display_name, name_key, is_host, seat, session_token_hash, language, joined_at, last_seen_at';
+const MEMBER_COLS = 'id, room_id, kind, display_name, name_key, is_host, seat, session_token_hash, language, joined_at, last_seen_at, account_id';
 
 export async function findRoomByCode(code: string): Promise<RoomRow | null> {
   const { data, error } = await db().from('rooms').select(ROOM_COLS).eq('code', code).neq('status', 'closed').maybeSingle();

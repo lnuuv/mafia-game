@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { useAccount } from '@/client/account';
 import { api, errorCode } from '@/client/api';
 import { rememberRoom } from '@/client/recent';
 import { unlockAudio } from '@/client/feedback';
@@ -23,9 +24,12 @@ export function CreateRoomForm() {
   const router = useRouter();
   const [mode, setMode] = useState<GameMode>('player_host');
   const [roomName, setRoomName] = useState('');
-  const [hostName, setHostName] = useState('');
+  // null until typed: a signed-in host plays under the account's username.
+  const [typedHostName, setHostName] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { account } = useAccount();
+  const hostName = typedHostName ?? account?.username ?? '';
 
   const needsName = mode === 'player_host';
   const canSubmit = !busy && (!needsName || hostName.trim().length > 0);

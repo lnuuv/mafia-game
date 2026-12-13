@@ -10,6 +10,7 @@ import java.util.Locale
  * (src/lib/scan.ts and src/lib/schemas.ts):
  *   /j/<invite token>   invitation link
  *   /room/<CODE>        room page
+ *   /f/<FRIEND ID>      add-friend link
  *   /join?code=<CODE>   join form prefilled with a code
  *   /                   home
  * Anything else is ignored, so a crafted link cannot steer the app elsewhere.
@@ -28,6 +29,7 @@ class LinkRouter(private val origin: WebOrigin, linkHost: String) {
         val path = uri.rawPath.orEmpty().ifEmpty { "/" }
         INVITE.matchEntire(path)?.let { return "${origin.value}/j/${it.groupValues[1]}" }
         ROOM.matchEntire(path)?.let { return "${origin.value}/room/${it.groupValues[1].uppercase(Locale.ROOT)}" }
+        FRIEND.matchEntire(path)?.let { return "${origin.value}/f/${it.groupValues[1].uppercase(Locale.ROOT)}" }
         if (path == "/join" || path == "/join/") {
             val code = queryParam(uri.rawQuery, "code")?.trim()?.uppercase(Locale.ROOT)
             return if (code != null && CODE.matches(code)) {
@@ -55,5 +57,7 @@ class LinkRouter(private val origin: WebOrigin, linkHost: String) {
         private val CODE = Regex("^[A-Z2-9]{6}$")
         private val INVITE = Regex("^/j/([A-Za-z0-9_-]{16,64})/?$")
         private val ROOM = Regex("^/room/([A-Za-z2-9]{6})/?$")
+        /** Friend IDs: 8 characters from the same alphabet. */
+        private val FRIEND = Regex("^/f/([A-Za-z2-9]{8})/?$")
     }
 }

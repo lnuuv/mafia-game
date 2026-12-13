@@ -51,6 +51,7 @@ export function JoinCodeForm({ initialCode }: { initialCode: string }) {
       }
       setScanError(null);
       if (parsed.invite) router.push(`/j/${parsed.invite}`);
+      else if (parsed.friend) router.push(`/f/${parsed.friend}`);
       else if (parsed.code) {
         setCode(parsed.code);
         void go(parsed.code);

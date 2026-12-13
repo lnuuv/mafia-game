@@ -44,3 +44,12 @@ export function roomTopic(channelId: string): string {
 export async function signalRoom(channelId: string, version: string): Promise<void> {
   await publisher.publish(roomTopic(channelId), 'sync', { v: version });
 }
+
+export function userTopic(channelId: string): string {
+  return `user-${channelId}`;
+}
+
+/** Pings a signed-in player's devices (friend requests and game invitations changed). */
+export async function signalUser(channelId: string): Promise<void> {
+  await publisher.publish(userTopic(channelId), 'sync', { v: Date.now().toString(36) });
+}

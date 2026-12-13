@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { useAccount } from '@/client/account';
 import { api, errorCode } from '@/client/api';
 import { unlockAudio } from '@/client/feedback';
 import { rememberRoom } from '@/client/recent';
@@ -14,6 +15,8 @@ interface Preview {
   code: string;
   joinByCode: boolean;
   isMember: boolean;
+  /** A friend invited this signed-in player (opens the room like the invitation link). */
+  friendInvite?: boolean;
   name?: string;
   mode?: GameMode;
   status?: 'lobby' | 'in_game' | 'finished' | 'closed';
@@ -34,12 +37,16 @@ export function JoinPanel({ code, invite, onJoined }: { code: string; invite?: s
   const locale = useLocale() as 'ar' | 'en';
   const [preview, setPreview] = useState<Preview | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [name, setName] = useState('');
+  // null until the player types: then the account's username is used.
+  const [typedName, setName] = useState<string | null>(null);
   const [rejoinName, setRejoinName] = useState('');
   const [rejoinCode, setRejoinCode] = useState('');
   const [busy, setBusy] = useState<'join' | 'rejoin' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [rejoinError, setRejoinError] = useState<string | null>(null);
+  const { account } = useAccount();
+  // Signed in: the username is the player's name, so there is nothing to type.
+  const name = typedName ?? account?.username ?? '';
 
   useEffect(() => {
     api<Preview>(`/api/rooms/${code}`)
@@ -61,11 +68,14 @@ export function JoinPanel({ code, invite, onJoined }: { code: string; invite?: s
   if (!preview) return <FullScreenLoader label={tc('loading')} />;
 
   const canJoinByName =
-    preview.mode !== 'single_device' && !preview.locked && preview.status !== 'in_game' && (preview.joinByCode || Boolean(invite));
+    preview.mode !== 'single_device' &&
+    !preview.locked &&
+    preview.status !== 'in_game' &&
+    (preview.joinByCode || Boolean(invite) || Boolean(preview.friendInvite));
   const blockedReason =
     preview.mode === 'single_device'
       ? t('singleDevice')
-      : !preview.joinByCode && !invite
+      : !preview.joinByCode && !invite && !preview.friendInvite
         ? t('inviteRequired')
         : preview.locked
           ? t('locked')
